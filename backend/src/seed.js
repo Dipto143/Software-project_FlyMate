@@ -128,6 +128,8 @@ function addDays(dateStr, days) {
 export function seedDatabase(db) {
   const rng = mulberry32(20261222);
   const reset = db.transaction(() => {
+    db.prepare('DELETE FROM payments').run();
+    db.prepare('DELETE FROM bookings').run();
     db.prepare('DELETE FROM saved_flights').run();
     db.prepare('DELETE FROM expenses').run();
     db.prepare('DELETE FROM trip_activities').run();
@@ -257,6 +259,16 @@ export function seedDatabase(db) {
     savedStmt.run(demoId, flightIds[num], ts);
   }
 
+  // Demo booking + mock payment (optional extension; clearly labelled demo data)
+  const demoBooking = db.prepare(
+    `INSERT INTO bookings (booking_ref, user_id, flight_id, passenger_name, seats, total_amount, currency, status, created_at)
+     VALUES ('FM-DEMO01', ?, ?, 'MONDOL DIPTO', 1, 680.00, 'USD', 'confirmed', '2026-12-21T09:00:00.000Z')`
+  ).run(demoId, flightIds.CA106);
+  db.prepare(
+    `INSERT INTO payments (payment_ref, booking_id, amount, currency, method, status, transaction_ref, paid_at, created_at)
+     VALUES ('PAY-DEMO01', ?, 680.00, 'USD', 'card', 'paid', 'MOCK-DEMO01', '2026-12-21T09:01:00.000Z', '2026-12-21T09:01:00.000Z')`
+  ).run(demoBooking.lastInsertRowid);
+
   return {
     users: db.prepare('SELECT COUNT(*) AS n FROM users').get().n,
     airlines: db.prepare('SELECT COUNT(*) AS n FROM airlines').get().n,
@@ -266,6 +278,8 @@ export function seedDatabase(db) {
     activities: db.prepare('SELECT COUNT(*) AS n FROM trip_activities').get().n,
     expenses: db.prepare('SELECT COUNT(*) AS n FROM expenses').get().n,
     savedFlights: db.prepare('SELECT COUNT(*) AS n FROM saved_flights').get().n,
+    bookings: db.prepare('SELECT COUNT(*) AS n FROM bookings').get().n,
+    payments: db.prepare('SELECT COUNT(*) AS n FROM payments').get().n,
     adminId, demoId, demoUserId: demoId,
   };
 }

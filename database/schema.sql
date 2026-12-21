@@ -162,3 +162,39 @@ WHEN EXISTS (SELECT 1 FROM trip_activities WHERE trip_id = NEW.id
 BEGIN
   SELECT RAISE(ABORT, 'trip date range conflicts with existing activities or expenses');
 END;
+
+-- ------------------------------------------------------------
+-- OPTIONAL PHASE 3 EXTENSION: demo booking and mock payment
+-- No real payment is processed and no real ticket is issued.
+-- ------------------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS bookings (
+  id             INTEGER PRIMARY KEY AUTOINCREMENT,
+  booking_ref    TEXT    NOT NULL UNIQUE,
+  user_id        INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE ON UPDATE CASCADE,
+  flight_id      INTEGER NOT NULL REFERENCES flights(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+  passenger_name TEXT    NOT NULL CHECK (length(trim(passenger_name)) BETWEEN 1 AND 120),
+  seats          INTEGER NOT NULL CHECK (seats BETWEEN 1 AND 4),
+  total_amount   NUMERIC NOT NULL CHECK (total_amount >= 0),
+  currency       TEXT    NOT NULL CHECK (length(currency) = 3),
+  status         TEXT    NOT NULL DEFAULT 'pending_payment'
+                         CHECK (status IN ('pending_payment', 'confirmed', 'cancelled')),
+  created_at     TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+
+CREATE TABLE IF NOT EXISTS payments (
+  id              INTEGER PRIMARY KEY AUTOINCREMENT,
+  payment_ref     TEXT    NOT NULL UNIQUE,
+  booking_id      INTEGER NOT NULL REFERENCES bookings(id) ON DELETE CASCADE ON UPDATE CASCADE,
+  amount          NUMERIC NOT NULL CHECK (amount >= 0),
+  currency        TEXT    NOT NULL CHECK (length(currency) = 3),
+  method          TEXT    NOT NULL CHECK (method IN ('card', 'bkash', 'paypal', 'bank_transfer')),
+  status          TEXT    NOT NULL CHECK (status IN ('paid', 'failed', 'refunded')),
+  transaction_ref TEXT    NOT NULL,
+  paid_at         TEXT,
+  created_at      TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_bookings_user ON bookings (user_id);
+CREATE INDEX IF NOT EXISTS idx_bookings_flight ON bookings (flight_id);
+CREATE INDEX IF NOT EXISTS idx_payments_booking ON payments (booking_id);

@@ -155,7 +155,8 @@ export function adminRouter(db) {
       const existing = db.prepare('SELECT id FROM flights WHERE id = ?').get(req.params.id);
       if (!existing) throw notFound('Flight not found', 'FLIGHT_NOT_FOUND');
       const referenced = db.prepare('SELECT 1 FROM saved_flights WHERE flight_id = ? LIMIT 1').get(existing.id);
-      if (referenced) throw conflict('Flight is referenced by saved flights and cannot be deleted', 'FLIGHT_REFERENCED');
+      const booked = db.prepare('SELECT 1 FROM bookings WHERE flight_id = ? LIMIT 1').get(existing.id);
+      if (referenced || booked) throw conflict('Flight is referenced by saved flights or bookings and cannot be deleted', 'FLIGHT_REFERENCED');
       db.prepare('DELETE FROM flights WHERE id = ?').run(existing.id);
       res.status(204).end();
     } catch (err) { next(err); }
