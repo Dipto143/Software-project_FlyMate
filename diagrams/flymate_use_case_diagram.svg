@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1180" viewBox="0 0 1800 1180" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1800" height="1180" fill="#ffffff"/>
+
+  <!-- System boundary -->
+  <rect x="290" y="70" width="1220" height="1040" rx="10" fill="#ffffff" stroke="#1F3864" stroke-width="3"/>
+  <text x="900" y="122" text-anchor="middle" font-size="34" font-weight="700" fill="#1F3864">FlyMate System</text>
+
+  <!-- Association lines (drawn under ellipses) -->
+  <g stroke="#5A6B7B" stroke-width="2.2" fill="none">
+    <!-- Visitor -->
+    <line x1="200" y1="300" x2="500" y2="392"/>
+    <path d="M 190 268 C 330 210, 560 180, 748 185"/>
+    <!-- Traveler -->
+    <line x1="205" y1="660" x2="485" y2="520"/>
+    <line x1="205" y1="660" x2="485" y2="630"/>
+    <line x1="205" y1="660" x2="485" y2="740"/>
+    <line x1="205" y1="660" x2="485" y2="850"/>
+    <line x1="205" y1="660" x2="485" y2="960"/>
+    <path d="M 205 660 C 230 330, 480 195, 752 185"/>
+    <!-- Administrator -->
+    <line x1="1615" y1="560" x2="1365" y2="385"/>
+    <line x1="1615" y1="560" x2="1365" y2="525"/>
+    <line x1="1615" y1="560" x2="1365" y2="665"/>
+    <line x1="1615" y1="560" x2="1365" y2="805"/>
+    <path d="M 1612 530 C 1580 300, 1370 185, 1048 185"/>
+  </g>
+
+  <!-- Use case ellipses -->
+  <g fill="#F2F6FB" stroke="#1F3864" stroke-width="2.4">
+    <!-- Shared login -->
+    <ellipse cx="900" cy="185" rx="150" ry="42"/>
+    <!-- Traveler / Visitor column -->
+    <ellipse cx="685" cy="400" rx="200" ry="45"/>
+    <ellipse cx="685" cy="512" rx="200" ry="45"/>
+    <ellipse cx="685" cy="624" rx="200" ry="45"/>
+    <ellipse cx="685" cy="736" rx="200" ry="45"/>
+    <ellipse cx="685" cy="848" rx="200" ry="45"/>
+    <ellipse cx="685" cy="960" rx="200" ry="45"/>
+    <!-- Administrator column -->
+    <ellipse cx="1180" cy="380" rx="185" ry="45"/>
+    <ellipse cx="1180" cy="520" rx="185" ry="45"/>
+    <ellipse cx="1180" cy="660" rx="185" ry="45"/>
+    <ellipse cx="1180" cy="800" rx="185" ry="45"/>
+  </g>
+
+  <!-- Use case labels -->
+  <g text-anchor="middle" fill="#111827">
+    <g font-size="23">
+      <text x="900" y="179">UC-02</text>
+      <text x="900" y="207">Log in / log out</text>
+    </g>
+    <g font-size="22">
+      <text x="685" y="394">UC-01</text>
+      <text x="685" y="422">Register account</text>
+
+      <text x="685" y="506">UC-03</text>
+      <text x="685" y="534">Search &amp; compare flights</text>
+
+      <text x="685" y="618">UC-04</text>
+      <text x="685" y="646">Save flights</text>
+
+      <text x="685" y="730">UC-05</text>
+      <text x="685" y="758">Manage trips &amp; itinerary</text>
+
+      <text x="685" y="842">UC-06</text>
+      <text x="685" y="870">Manage expenses &amp; budget</text>
+
+      <text x="685" y="954">UC-07</text>
+      <text x="685" y="982">Manage profile</text>
+
+      <text x="1180" y="374">UC-08</text>
+      <text x="1180" y="402">Manage flights</text>
+
+      <text x="1180" y="514">UC-09</text>
+      <text x="1180" y="542">Manage airlines &amp; airports</text>
+
+      <text x="1180" y="654">UC-10</text>
+      <text x="1180" y="682">Manage users</text>
+
+      <text x="1180" y="794">UC-11</text>
+      <text x="1180" y="822">View statistics</text>
+    </g>
+  </g>
+
+  <!-- Actors -->
+  <g stroke="#111827" stroke-width="3.5" fill="none" stroke-linecap="round">
+    <!-- Visitor -->
+    <circle cx="160" cy="272" r="24" fill="#ffffff"/>
+    <line x1="160" y1="296" x2="160" y2="338"/>
+    <line x1="128" y1="312" x2="192" y2="312"/>
+    <line x1="160" y1="338" x2="134" y2="372"/>
+    <line x1="160" y1="338" x2="186" y2="372"/>
+    <!-- Traveler -->
+    <circle cx="160" cy="620" r="24" fill="#ffffff"/>
+    <line x1="160" y1="644" x2="160" y2="686"/>
+    <line x1="128" y1="660" x2="192" y2="660"/>
+    <line x1="160" y1="686" x2="134" y2="720"/>
+    <line x1="160" y1="686" x2="186" y2="720"/>
+    <!-- Administrator -->
+    <circle cx="1660" cy="520" r="24" fill="#ffffff"/>
+    <line x1="1660" y1="544" x2="1660" y2="586"/>
+    <line x1="1628" y1="560" x2="1692" y2="560"/>
+    <line x1="1660" y1="586" x2="1634" y2="620"/>
+    <line x1="1660" y1="586" x2="1686" y2="620"/>
+  </g>
+  <g text-anchor="middle" font-size="26" font-weight="700" fill="#111827">
+    <text x="160" y="412">Visitor</text>
+    <text x="160" y="760">Traveler</text>
+    <text x="1660" y="660">Administrator</text>
+  </g>
+
+  <!-- Note -->
+  <text x="900" y="1072" text-anchor="middle" font-size="19" fill="#4B5563">Note: Protected use cases UC-03 to UC-11 require an authenticated session created through UC-02 (log in).</text>
+</svg>
