@@ -157,3 +157,13 @@ vite.config.ts.timestamp-*
 .nx/migrate-runs
 
 .DS_Store
+
+# FlyMate runtime data and environment files
+database/*.db
+database/*.db-journal
+database/*.db-wal
+database/*.db-shm
+backend/.env
+frontend/.env
+frontend/dist/
+node_modules/

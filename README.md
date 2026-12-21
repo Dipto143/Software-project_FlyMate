@@ -9,65 +9,145 @@
 
 | No. | Student name | Student ID | Proposed primary responsibility |
 | --- | --- | --- | --- |
-| 1 | Abrar Abdullah | 202353080124 | Requirements analysis and SRS documentation |
-| 2 | Mahamud Nadem | 202353080023 | Backend REST API and database design |
+| 1 | Abrar Abdullah | 202353080124 | Requirements, documentation and design review |
+| 2 | Mahamud Nadem | 202353080023 | Backend REST API and database implementation |
 | 3 | Sagor Anup Chandra | 202353080061 | Frontend UI/UX and API integration |
 | 4 | Mondol Dipto | 202353080143 | Testing, repository management and deployment |
 
 ## Project overview
 
-FlyMate is a full-stack web application that helps travelers search and compare flight records, save useful flights, plan trips and itineraries, record expenses and track trip budgets. Administrators manage the flight catalogue (flights, airlines, airports), user account status and aggregate statistics. Flight records and fares in the baseline are sample demonstration data; real ticket purchase and live airline inventory are out of scope.
+FlyMate is a full-stack web application that helps travelers search and compare flight records, save useful flights, plan trips and itineraries, record expenses and track trip budgets. Administrators manage the flight catalogue (flights, airlines, airports), user account status and aggregate statistics. Flight records and fares are sample demonstration data; real ticket purchase and live airline inventory are out of scope.
+
+## Technology stack
+
+- **Frontend:** React 18, Vite, Material UI (MUI 6), React Router, Axios
+- **Backend:** Node.js 20, Express.js 4, JWT (`jsonwebtoken`), bcryptjs, Zod validation, Swagger UI
+- **Database:** SQLite 3 (`better-sqlite3`) with `PRAGMA foreign_keys = ON`, 8 tables in 3NF, CHECK constraints and date-range triggers
+- **Testing:** Vitest + Supertest (6 unit tests, 14 API test suites / 20 total test cases)
+
+## Implemented features (Phase 3 — working app)
+
+- **Authentication & RBAC:** Traveler registration, login with JWT, logout, password hashing with bcrypt, blocked-account protection, role and ownership checks.
+- **Flight discovery:** Search by origin, destination and date; filter by airline, cabin class and price; sort; pagination; 2–4 flight side-by-side comparison with mixed-currency notice; save/remove saved flights.
+- **Trip planning:** Trip CRUD with date validation; itinerary activity CRUD within trip dates; expense CRUD with non-negative amounts; automatic budget summary (`remaining = planned − expenses`).
+- **Profile:** View and update own name/email; role and status changes rejected.
+- **Administration:** Flight CRUD with referential delete restrictions; airline and airport CRUD; user listing and block/unblock; aggregate statistics dashboard.
+- **Colourful UI:** gradient hero, gradient primary buttons, violet/blue brand, colour-coded stat and budget cards, pastel badges, role-specific sidebar navigation, loading/empty/error states, dialogs for forms and destructive confirmations.
+- **API docs:** 41 REST endpoints documented in the D-2 report and explorable in Swagger UI.
+
+## Quick start (local demo)
+
+Prerequisites: **Node.js 20+** and npm. No separate database server is required (SQLite).
+
+```bash
+# 1. Install dependencies
+cd backend && npm install && cd ..
+cd frontend && npm install && cd ..
+
+# 2. Create the demo database (4 users, 24 airlines, 86 airports, 500 flights, sample trips)
+cd backend && npm run seed && cd ..
+
+# 3. Start backend API (port 5050) and frontend (port 5173) in two terminals
+cd backend && npm start          # http://localhost:5050
+cd frontend && npm run dev       # http://127.0.0.1:5173
+```
+
+Or run `./start.sh` from the project root to start both servers (uses `/tmp/node20/bin` automatically if Node is not on PATH in this training environment).
+
+> Port note: the API uses **5050** because macOS AirPlay Receiver occupies port 5000 by default. Override with `PORT` in `backend/.env` (copy `backend/.env.example`).
+
+### Default credentials
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Administrator | `admin@flymate.com` | `Admin123!` |
+| Demo Traveler (MONDOL DIPTO) | `dipto@example.com` | `Traveler123` |
+| Demo Traveler | `mahamud@example.com` | `Traveler123` |
+| Blocked demo account | `blocked@example.com` | `Traveler123` |
+
+- Swagger UI: `http://localhost:5050/api/docs`
+- Health check: `http://localhost:5050/api/health`
+- Frontend routes: `/` landing/auth, `/flights`, `/flights/compare`, `/saved`, `/trips`, `/trips/:id/expenses`, `/profile`; admin routes `/admin`, `/admin/flights`, `/admin/catalogue`, `/admin/users`.
+
+## Project structure
+
+```
+FlyMate/
+├── backend/                 # Express REST API
+│   ├── src/
+│   │   ├── app.js, server.js, config.js, db.js, seed.js, swagger.js
+│   │   ├── middleware/      # auth, validation, error handling
+│   │   ├── routes/          # auth, profile, catalogue, flights, savedFlights, trips, admin
+│   │   ├── services/        # budget, flight mapping/query helpers
+│   │   └── utils/           # errors, validation helpers
+│   ├── tests/               # Vitest unit tests + Supertest API tests
+│   └── .env.example
+├── frontend/                # React 18 + Vite + MUI SPA
+│   ├── src/
+│   │   ├── api/             # Axios client + interceptors
+│   │   ├── components/      # Layout, ProtectedRoute, UI helpers
+│   │   ├── contexts/        # AuthContext
+│   │   ├── pages/           # Landing, FlightSearch, Compare, SavedFlights, Trips, Expenses, Profile, Admin pages
+│   │   ├── utils/           # formatting + constants
+│   │   ├── theme.js, index.css
+│   └── vite.config.js       # dev proxy /api -> http://localhost:5050
+├── database/
+│   ├── schema.sql           # 8-table 3NF SQLite schema (tested)
+│   └── flymate.db           # generated by seed script (ignored by Git)
+├── diagrams/                # use case, architecture and ER diagrams (SVG + PNG)
+├── wireframes/              # 9 colourful desktop wireframes (PNG + HTML source)
+├── FlyMate_D1_SRS.docx/.pdf           # Phase 1 D-1 SRS
+├── FlyMate_D2_Design_Report.docx/.pdf # Phase 2 D-2 design report
+├── start.sh
+└── README.md
+```
+
+## Testing
+
+```bash
+cd backend
+npm test        # 6 unit tests + 14 API test suites (TC-01 … TC-15 coverage), 20 passing
+```
+
+Frontend production build:
+
+```bash
+cd frontend
+npm run build
+```
 
 ## Phase 1 deliverable (D-1 — Requirements)
 
-Status: **Baseline v1.0 (complete, ready for team review and instructor feedback)**.
+Status: **Baseline v1.0 (complete)**.
 
 | Artifact | File |
 | --- | --- |
-| Software Requirements Specification (final, 13 pages) | `FlyMate_D1_SRS.docx` / `FlyMate_D1_SRS.pdf` |
+| Software Requirements Specification (13 pages) | `FlyMate_D1_SRS.docx` / `FlyMate_D1_SRS.pdf` |
 | Working draft (archive) | `FlyMate_D1_SRS_Draft.docx` |
-| Use case diagram (PNG) | `diagrams/flymate_use_case_diagram.png` |
-| Use case diagram (editable SVG) | `diagrams/flymate_use_case_diagram.svg` |
+| Use case diagram (PNG / editable SVG) | `diagrams/flymate_use_case_diagram.png` / `.svg` |
 
-The SRS contains:
-
-- Document control, team members, revision history and conventions
-- Project overview, objectives, scope boundaries and assumptions/constraints
-- Three roles (Visitor, Traveler, Administrator), permission matrix and access-control rules
-- 14 testable functional requirements (FR-01 to FR-14) and 9 business rules (BR-01 to BR-09)
-- 10 measurable non-functional requirements (NFR-01 to NFR-10) and baseline deliverables
-- Use case diagram with 11 use cases and 3 actors, use case catalogue and 11 complete scenarios
-- Logical data dictionary with 8 related tables in 3NF, relationships, deletion rules and data flows
-- Glossary, Phase 1 review checklist, references and a requirements traceability matrix
+The SRS contains document control, scope, 3 roles + permission matrix, 14 FR, 9 business rules, 10 NFR, 11 use cases with diagram and scenarios, 8-table data dictionary, glossary, checklist and traceability matrix.
 
 ## Phase 2 deliverable (D-2 — System Design)
 
-Status: **Baseline v1.0 (complete, ready for Phase 3 implementation)**.
+Status: **Baseline v1.0 (complete and implemented in Phase 3)**.
 
 | Artifact | File |
 | --- | --- |
 | System Design & Development Report (23 pages) | `FlyMate_D2_Design_Report.docx` / `FlyMate_D2_Design_Report.pdf` |
 | Three-tier architecture diagram | `diagrams/flymate_architecture_diagram.png` / `.svg` |
 | Logical ER diagram (8 tables, 3NF) | `diagrams/flymate_er_diagram.png` / `.svg` |
-| Physical SQLite schema (tested) | `database/schema.sql` |
+| Physical SQLite schema | `database/schema.sql` |
 | Nine colourful desktop wireframes (1280 × 900) | `wireframes/png/01_landing_login.png` … `09_admin_flights.png` |
 | Editable wireframe sources | `wireframes/src/*.html` |
 
-The D-2 report covers the selected stack (React 18 + Vite + MUI, Node.js + Express, SQLite), tier responsibilities, authentication/request flow, ER model and normalization, 41 REST API endpoints with request/response examples, 9 wireframes, security controls, performance design and the S6–S11 Phase 3 sprint plan.
-
 ### Visual direction
 
-The UI is designed to be **colourful and presentation-ready**, matching the energy of the project PPT: navy/blue base (`#1F3864`, `#2E75B6`) with violet (`#7C5CDB`), teal (`#14B8A6`), amber (`#F59E0B`), coral/pink (`#EC4899`) and green (`#10B981`) accents, soft page gradients, gradient primary buttons, colour-coded stat/budget cards and pastel badges. Colour tokens are defined in Section 5.5 of the D-2 report and will be implemented through the Material UI theme in Phase 3.
+The UI is **colourful and presentation-ready**, matching the energy of the project PPT: navy/blue base (`#1F3864`, `#2E75B6`) with violet (`#7C5CDB`), teal (`#14B8A6`), amber (`#F59E0B`), coral/pink (`#EC4899`) and green (`#10B981`) accents, soft page gradients, gradient primary buttons, colour-coded stat/budget cards and pastel badges (defined in D-2 Section 5.5 and implemented in `frontend/src/theme.js` + `index.css`).
 
-## Planned baseline scope (Phases 2–5)
+## Notes for the live defense
 
-- Frontend: separated SPA (Vue 3 or React 18) with at least 5 pages and real API integration
-- Backend: REST API with JWT authentication, bcrypt password hashing, role-based access and at least 12 endpoints
-- Database: 8 related tables with enforced foreign keys (users, airlines, airports, flights, trips, trip_activities, expenses, saved_flights)
-- Testing: at least 15 functional test cases and 5 unit tests
-- Collaboration: at least 20 meaningful commits with genuine contributions from all four members
-
-## Notes
-
-- Proposed role allocation in the SRS is a planning baseline and should be confirmed by the team.
-- Working draft `FlyMate_D1_SRS_Draft.docx` is kept for history; the final baseline is `FlyMate_D1_SRS.docx`.
+- Demo flight data is clearly labelled on the landing page, search results and comparison screens.
+- Default admin and traveler accounts are created by `npm run seed`; credentials are listed above and shown on the login card for convenience.
+- Run the backend and frontend side by side; Vite proxies `/api` requests to port 5050, so the browser uses a single origin during the demo.
+- Never commit `backend/.env` or database files; `.env.example` documents required variables.
