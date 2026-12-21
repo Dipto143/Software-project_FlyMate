@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1120" viewBox="0 0 1900 1120" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4B5563"/>
+    </marker>
+  </defs>
+  <rect width="1900" height="1120" fill="#ffffff"/>
+
+  <!-- Three tiers -->
+  <!-- Presentation -->
+  <rect x="60" y="80" width="540" height="800" rx="12" fill="#F7FAFD" stroke="#1F3864" stroke-width="2.5"/>
+  <rect x="60" y="80" width="540" height="112" rx="12" fill="#1F3864"/>
+  <rect x="60" y="164" width="540" height="28" fill="#1F3864"/>
+  <text x="330" y="125" text-anchor="middle" font-size="27" font-weight="700" fill="#ffffff">Presentation Tier</text>
+  <text x="330" y="162" text-anchor="middle" font-size="19" fill="#D6E4F5">React 18 SPA · Vite · Material UI</text>
+
+  <g font-size="19" fill="#111827">
+    <rect x="90" y="222" width="480" height="58" rx="8" fill="#ffffff" stroke="#7DA7D9" stroke-width="1.8"/>
+    <text x="330" y="257" text-anchor="middle">Landing, Login &amp; Registration</text>
+
+    <rect x="90" y="296" width="480" height="58" rx="8" fill="#ffffff" stroke="#7DA7D9" stroke-width="1.8"/>
+    <text x="330" y="331" text-anchor="middle">Flight Search, Filters &amp; Comparison</text>
+
+    <rect x="90" y="370" width="480" height="58" rx="8" fill="#ffffff" stroke="#7DA7D9" stroke-width="1.8"/>
+    <text x="330" y="405" text-anchor="middle">Saved Flights</text>
+
+    <rect x="90" y="444" width="480" height="58" rx="8" fill="#ffffff" stroke="#7DA7D9" stroke-width="1.8"/>
+    <text x="330" y="479" text-anchor="middle">Trips, Itinerary &amp; Expenses / Budget</text>
+
+    <rect x="90" y="518" width="480" height="58" rx="8" fill="#ffffff" stroke="#7DA7D9" stroke-width="1.8"/>
+    <text x="330" y="553" text-anchor="middle">Traveler Profile</text>
+
+    <rect x="90" y="592" width="480" height="58" rx="8" fill="#ffffff" stroke="#7DA7D9" stroke-width="1.8"/>
+    <text x="330" y="627" text-anchor="middle">Administrator Console</text>
+  </g>
+
+  <rect x="90" y="690" width="480" height="152" rx="8" fill="#EAF1FA" stroke="#7DA7D9" stroke-width="1.5"/>
+  <text x="330" y="722" text-anchor="middle" font-size="18" font-weight="700" fill="#1F3864">Client-side concerns</text>
+  <text x="330" y="754" text-anchor="middle" font-size="17" fill="#374151">Axios HTTP client · JWT storage</text>
+  <text x="330" y="782" text-anchor="middle" font-size="17" fill="#374151">Protected routes by role</text>
+  <text x="330" y="810" text-anchor="middle" font-size="17" fill="#374151">Loading states &amp; validation messages</text>
+  <text x="330" y="838" text-anchor="middle" font-size="17" fill="#374151">Desktop viewport ≥ 1280 px</text>
+
+  <!-- Application -->
+  <rect x="680" y="80" width="540" height="800" rx="12" fill="#F7FAFD" stroke="#2E75B6" stroke-width="2.5"/>
+  <rect x="680" y="80" width="540" height="112" rx="12" fill="#2E75B6"/>
+  <rect x="680" y="164" width="540" height="28" fill="#2E75B6"/>
+  <text x="950" y="125" text-anchor="middle" font-size="27" font-weight="700" fill="#ffffff">Application Tier</text>
+  <text x="950" y="162" text-anchor="middle" font-size="19" fill="#E4F0FC">Node.js · Express.js REST API</text>
+
+  <g font-size="18" fill="#111827">
+    <rect x="710" y="222" width="480" height="66" rx="8" fill="#ffffff" stroke="#7DA7D9" stroke-width="1.8"/>
+    <text x="950" y="248" text-anchor="middle" font-weight="700">Middleware</text>
+    <text x="950" y="274" text-anchor="middle" font-size="16.5">JWT auth · role guard · ownership check · validation</text>
+
+    <rect x="710" y="306" width="480" height="84" rx="8" fill="#ffffff" stroke="#7DA7D9" stroke-width="1.8"/>
+    <text x="950" y="333" text-anchor="middle" font-weight="700">REST Controllers / Routes</text>
+    <text x="950" y="359" text-anchor="middle" font-size="16.5">auth · flights · saved-flights · trips · activities</text>
+    <text x="950" y="381" text-anchor="middle" font-size="16.5">expenses · profile · admin (catalogue, users, stats)</text>
+
+    <rect x="710" y="408" width="480" height="84" rx="8" fill="#ffffff" stroke="#7DA7D9" stroke-width="1.8"/>
+    <text x="950" y="435" text-anchor="middle" font-weight="700">Business Services</text>
+    <text x="950" y="461" text-anchor="middle" font-size="16.5">flight search &amp; comparison · budget calculation</text>
+    <text x="950" y="483" text-anchor="middle" font-size="16.5">catalogue validation · user status control</text>
+
+    <rect x="710" y="510" width="480" height="58" rx="8" fill="#ffffff" stroke="#7DA7D9" stroke-width="1.8"/>
+    <text x="950" y="545" text-anchor="middle">Data Access Layer (parameterized SQL)</text>
+
+    <rect x="710" y="586" width="480" height="58" rx="8" fill="#ffffff" stroke="#7DA7D9" stroke-width="1.8"/>
+    <text x="950" y="621" text-anchor="middle">Swagger / OpenAPI documentation</text>
+  </g>
+
+  <rect x="710" y="690" width="480" height="152" rx="8" fill="#EAF1FA" stroke="#7DA7D9" stroke-width="1.5"/>
+  <text x="950" y="722" text-anchor="middle" font-size="18" font-weight="700" fill="#1F3864">Server-side security</text>
+  <text x="950" y="754" text-anchor="middle" font-size="17" fill="#374151">bcrypt password hashing</text>
+  <text x="950" y="782" text-anchor="middle" font-size="17" fill="#374151">Signed, expiring JWT tokens</text>
+  <text x="950" y="810" text-anchor="middle" font-size="17" fill="#374151">Centralized errors &amp; HTTP 4xx/5xx</text>
+  <text x="950" y="838" text-anchor="middle" font-size="17" fill="#374151">Secrets loaded from environment</text>
+
+  <!-- Data -->
+  <rect x="1300" y="80" width="540" height="800" rx="12" fill="#F7FAFD" stroke="#3C8D5A" stroke-width="2.5"/>
+  <rect x="1300" y="80" width="540" height="112" rx="12" fill="#2F6F4A"/>
+  <rect x="1300" y="164" width="540" height="28" fill="#2F6F4A"/>
+  <text x="1570" y="125" text-anchor="middle" font-size="27" font-weight="700" fill="#ffffff">Data Tier</text>
+  <text x="1570" y="162" text-anchor="middle" font-size="19" fill="#DDF2E4">SQLite relational database · 3NF</text>
+
+  <g font-size="19" fill="#111827">
+    <rect x="1330" y="222" width="480" height="160" rx="8" fill="#ffffff" stroke="#7FB894" stroke-width="1.8"/>
+    <text x="1570" y="252" text-anchor="middle" font-weight="700" font-size="18" fill="#2F6F4A">Account &amp; planning tables</text>
+    <text x="1570" y="284" text-anchor="middle">users · trips · trip_activities</text>
+    <text x="1570" y="310" text-anchor="middle">expenses · saved_flights</text>
+    <text x="1570" y="340" text-anchor="middle" font-size="16" fill="#374151">FK: users 1—N trips / saved_flights</text>
+    <text x="1570" y="364" text-anchor="middle" font-size="16" fill="#374151">trips 1—N activities / expenses</text>
+
+    <rect x="1330" y="398" width="480" height="160" rx="8" fill="#ffffff" stroke="#7FB894" stroke-width="1.8"/>
+    <text x="1570" y="428" text-anchor="middle" font-weight="700" font-size="18" fill="#2F6F4A">Flight catalogue tables</text>
+    <text x="1570" y="458" text-anchor="middle">airlines · airports · flights</text>
+    <text x="1570" y="488" text-anchor="middle" font-size="16" fill="#374151">FK: airlines 1—N flights</text>
+    <text x="1570" y="512" text-anchor="middle" font-size="16" fill="#374151">FK: airports 1—N flights (origin / destination)</text>
+    <text x="1570" y="538" text-anchor="middle" font-size="15.5" fill="#374151">UNIQUE (airline_id, flight_number, departure_at)</text>
+
+    <rect x="1330" y="576" width="480" height="50" rx="8" fill="#ffffff" stroke="#7FB894" stroke-width="1.8"/>
+    <text x="1570" y="608" text-anchor="middle" font-size="17.5">Foreign keys ON · CHECK constraints · indexes</text>
+
+    <rect x="1330" y="640" width="480" height="50" rx="8" fill="#ffffff" stroke="#7FB894" stroke-width="1.8"/>
+    <text x="1570" y="672" text-anchor="middle" font-size="17.5">database/schema.sql + seed data (500 flights)</text>
+  </g>
+
+  <rect x="1330" y="706" width="480" height="136" rx="8" fill="#E9F5EE" stroke="#7FB894" stroke-width="1.5"/>
+  <text x="1570" y="738" text-anchor="middle" font-size="18" font-weight="700" fill="#2F6F4A">Data integrity</text>
+  <text x="1570" y="768" text-anchor="middle" font-size="17" fill="#374151">Atomic transactions for multi-row deletes</text>
+  <text x="1570" y="796" text-anchor="middle" font-size="17" fill="#374151">Unique email, airline code, IATA code</text>
+  <text x="1570" y="824" text-anchor="middle" font-size="17" fill="#374151">Restrict deletion of referenced catalogue rows</text>
+
+  <!-- Arrows between tiers -->
+  <g stroke="#4B5563" stroke-width="3" fill="none" marker-end="url(#arrow)">
+    <line x1="610" y1="430" x2="672" y2="430"/>
+    <line x1="1230" y1="430" x2="1292" y2="430"/>
+  </g>
+  <g stroke="#4B5563" stroke-width="2.6" fill="none" marker-end="url(#arrow)">
+    <line x1="670" y1="470" x2="614" y2="470"/>
+    <line x1="1290" y1="470" x2="1234" y2="470"/>
+  </g>
+  <text x="641" y="404" text-anchor="middle" font-size="14" fill="#374151">HTTPS</text>
+  <text x="641" y="420" text-anchor="middle" font-size="14" fill="#374151">JSON + JWT</text>
+  <text x="641" y="497" text-anchor="middle" font-size="14" fill="#374151">JSON response</text>
+  <text x="1261" y="404" text-anchor="middle" font-size="14" fill="#374151">SQL</text>
+  <text x="1261" y="420" text-anchor="middle" font-size="14" fill="#374151">queries</text>
+  <text x="1261" y="497" text-anchor="middle" font-size="14" fill="#374151">rows / changes</text>
+
+  <!-- Cross-cutting bar -->
+  <rect x="60" y="916" width="1780" height="96" rx="10" fill="#EEF2F7" stroke="#9FB3C8" stroke-width="1.8"/>
+  <text x="950" y="952" text-anchor="middle" font-size="20" font-weight="700" fill="#1F3864">Cross-cutting concerns</text>
+  <text x="950" y="988" text-anchor="middle" font-size="18" fill="#374151">JWT authentication &amp; RBAC · input validation · consistent HTTP error handling · responsive desktop UI · ≥ 15 functional test cases &amp; ≥ 5 unit tests · Swagger/Postman API testing</text>
+
+  <text x="950" y="1064" text-anchor="middle" font-size="17" fill="#4B5563">Request flow: React page → Axios call with Bearer token → Express middleware (auth, role, ownership, validation) → controller/service → SQLite → JSON response → UI update</text>
+</svg>
