@@ -1,0 +1,282 @@
+import bcrypt from 'bcryptjs';
+import { config } from './config.js';
+import { openDb, initSchema } from './db.js';
+
+export const AIRPORTS = [
+  ['DAC', 'Hazrat Shahjalal International Airport', 'Dhaka', 'Bangladesh', 'Asia/Dhaka'],
+  ['CGP', 'Shah Amanat International Airport', 'Chattogram', 'Bangladesh', 'Asia/Dhaka'],
+  ['CXB', 'Cox\'s Bazar Airport', 'Cox\'s Bazar', 'Bangladesh', 'Asia/Dhaka'],
+  ['ZYL', 'Osmani International Airport', 'Sylhet', 'Bangladesh', 'Asia/Dhaka'],
+  ['KUL', 'Kuala Lumpur International Airport', 'Kuala Lumpur', 'Malaysia', 'Asia/Kuala_Lumpur'],
+  ['SIN', 'Changi Airport', 'Singapore', 'Singapore', 'Asia/Singapore'],
+  ['BKK', 'Suvarnabhumi Airport', 'Bangkok', 'Thailand', 'Asia/Bangkok'],
+  ['HKT', 'Phuket International Airport', 'Phuket', 'Thailand', 'Asia/Bangkok'],
+  ['CGK', 'Soekarno-Hatta International Airport', 'Jakarta', 'Indonesia', 'Asia/Jakarta'],
+  ['DPS', 'Ngurah Rai International Airport', 'Denpasar', 'Indonesia', 'Asia/Makassar'],
+  ['MNL', 'Ninoy Aquino International Airport', 'Manila', 'Philippines', 'Asia/Manila'],
+  ['HAN', 'Noi Bai International Airport', 'Hanoi', 'Vietnam', 'Asia/Ho_Chi_Minh'],
+  ['SGN', 'Tan Son Nhat International Airport', 'Ho Chi Minh City', 'Vietnam', 'Asia/Ho_Chi_Minh'],
+  ['ICN', 'Incheon International Airport', 'Seoul', 'South Korea', 'Asia/Seoul'],
+  ['NRT', 'Narita International Airport', 'Tokyo', 'Japan', 'Asia/Tokyo'],
+  ['HND', 'Haneda Airport', 'Tokyo', 'Japan', 'Asia/Tokyo'],
+  ['KIX', 'Kansai International Airport', 'Osaka', 'Japan', 'Asia/Tokyo'],
+  ['DEL', 'Indira Gandhi International Airport', 'New Delhi', 'India', 'Asia/Kolkata'],
+  ['BOM', 'Chhatrapati Shivaji Maharaj International Airport', 'Mumbai', 'India', 'Asia/Kolkata'],
+  ['BLR', 'Kempegowda International Airport', 'Bengaluru', 'India', 'Asia/Kolkata'],
+  ['MAA', 'Chennai International Airport', 'Chennai', 'India', 'Asia/Kolkata'],
+  ['CCU', 'Netaji Subhas Chandra Bose International Airport', 'Kolkata', 'India', 'Asia/Kolkata'],
+  ['KTM', 'Tribhuvan International Airport', 'Kathmandu', 'Nepal', 'Asia/Kathmandu'],
+  ['CMB', 'Bandaranaike International Airport', 'Colombo', 'Sri Lanka', 'Asia/Colombo'],
+  ['MLE', 'Velana International Airport', 'Male', 'Maldives', 'Indian/Maldives'],
+  ['KHI', 'Jinnah International Airport', 'Karachi', 'Pakistan', 'Asia/Karachi'],
+  ['PEK', 'Beijing Capital International Airport', 'Beijing', 'China', 'Asia/Shanghai'],
+  ['PVG', 'Shanghai Pudong International Airport', 'Shanghai', 'China', 'Asia/Shanghai'],
+  ['CAN', 'Guangzhou Baiyun International Airport', 'Guangzhou', 'China', 'Asia/Shanghai'],
+  ['SZX', 'Shenzhen Bao\'an International Airport', 'Shenzhen', 'China', 'Asia/Shanghai'],
+  ['CTU', 'Chengdu Shuangliu International Airport', 'Chengdu', 'China', 'Asia/Shanghai'],
+  ['XIY', 'Xi\'an Xianyang International Airport', 'Xi\'an', 'China', 'Asia/Shanghai'],
+  ['CKG', 'Chongqing Jiangbei International Airport', 'Chongqing', 'China', 'Asia/Shanghai'],
+  ['KMG', 'Kunming Changshui International Airport', 'Kunming', 'China', 'Asia/Shanghai'],
+  ['HGH', 'Hangzhou Xiaoshan International Airport', 'Hangzhou', 'China', 'Asia/Shanghai'],
+  ['NKG', 'Nanjing Lukou International Airport', 'Nanjing', 'China', 'Asia/Shanghai'],
+  ['WUH', 'Wuhan Tianhe International Airport', 'Wuhan', 'China', 'Asia/Shanghai'],
+  ['XMN', 'Xiamen Gaoqi International Airport', 'Xiamen', 'China', 'Asia/Shanghai'],
+  ['HKG', 'Hong Kong International Airport', 'Hong Kong', 'Hong Kong', 'Asia/Hong_Kong'],
+  ['TPE', 'Taiwan Taoyuan International Airport', 'Taipei', 'Taiwan', 'Asia/Taipei'],
+  ['DXB', 'Dubai International Airport', 'Dubai', 'United Arab Emirates', 'Asia/Dubai'],
+  ['AUH', 'Zayed International Airport', 'Abu Dhabi', 'United Arab Emirates', 'Asia/Dubai'],
+  ['DOH', 'Hamad International Airport', 'Doha', 'Qatar', 'Asia/Qatar'],
+  ['RUH', 'King Khalid International Airport', 'Riyadh', 'Saudi Arabia', 'Asia/Riyadh'],
+  ['JED', 'King Abdulaziz International Airport', 'Jeddah', 'Saudi Arabia', 'Asia/Riyadh'],
+  ['KWI', 'Kuwait International Airport', 'Kuwait City', 'Kuwait', 'Asia/Kuwait'],
+  ['BAH', 'Bahrain International Airport', 'Manama', 'Bahrain', 'Asia/Bahrain'],
+  ['MCT', 'Muscat International Airport', 'Muscat', 'Oman', 'Asia/Muscat'],
+  ['AMM', 'Queen Alia International Airport', 'Amman', 'Jordan', 'Asia/Amman'],
+  ['IST', 'Istanbul Airport', 'Istanbul', 'Turkey', 'Europe/Istanbul'],
+  ['SAW', 'Sabiha Gokcen International Airport', 'Istanbul', 'Turkey', 'Europe/Istanbul'],
+  ['CAI', 'Cairo International Airport', 'Cairo', 'Egypt', 'Africa/Cairo'],
+  ['ADD', 'Addis Ababa Bole International Airport', 'Addis Ababa', 'Ethiopia', 'Africa/Addis_Ababa'],
+  ['NBO', 'Jomo Kenyatta International Airport', 'Nairobi', 'Kenya', 'Africa/Nairobi'],
+  ['LHR', 'Heathrow Airport', 'London', 'United Kingdom', 'Europe/London'],
+  ['LGW', 'Gatwick Airport', 'London', 'United Kingdom', 'Europe/London'],
+  ['CDG', 'Charles de Gaulle Airport', 'Paris', 'France', 'Europe/Paris'],
+  ['AMS', 'Amsterdam Airport Schiphol', 'Amsterdam', 'Netherlands', 'Europe/Amsterdam'],
+  ['FRA', 'Frankfurt Airport', 'Frankfurt', 'Germany', 'Europe/Berlin'],
+  ['MUC', 'Munich Airport', 'Munich', 'Germany', 'Europe/Berlin'],
+  ['BER', 'Berlin Brandenburg Airport', 'Berlin', 'Germany', 'Europe/Berlin'],
+  ['ZRH', 'Zurich Airport', 'Zurich', 'Switzerland', 'Europe/Zurich'],
+  ['VIE', 'Vienna International Airport', 'Vienna', 'Austria', 'Europe/Vienna'],
+  ['BRU', 'Brussels Airport', 'Brussels', 'Belgium', 'Europe/Brussels'],
+  ['CPH', 'Copenhagen Airport', 'Copenhagen', 'Denmark', 'Europe/Copenhagen'],
+  ['ARN', 'Stockholm Arlanda Airport', 'Stockholm', 'Sweden', 'Europe/Stockholm'],
+  ['OSL', 'Oslo Gardermoen Airport', 'Oslo', 'Norway', 'Europe/Oslo'],
+  ['HEL', 'Helsinki-Vantaa Airport', 'Helsinki', 'Finland', 'Europe/Helsinki'],
+  ['DUB', 'Dublin Airport', 'Dublin', 'Ireland', 'Europe/Dublin'],
+  ['MAD', 'Adolfo Suarez Madrid-Barajas Airport', 'Madrid', 'Spain', 'Europe/Madrid'],
+  ['BCN', 'Barcelona-El Prat Airport', 'Barcelona', 'Spain', 'Europe/Madrid'],
+  ['FCO', 'Leonardo da Vinci-Fiumicino Airport', 'Rome', 'Italy', 'Europe/Rome'],
+  ['JFK', 'John F. Kennedy International Airport', 'New York', 'United States', 'America/New_York'],
+  ['EWR', 'Newark Liberty International Airport', 'Newark', 'United States', 'America/New_York'],
+  ['LAX', 'Los Angeles International Airport', 'Los Angeles', 'United States', 'America/Los_Angeles'],
+  ['SFO', 'San Francisco International Airport', 'San Francisco', 'United States', 'America/Los_Angeles'],
+  ['ORD', 'O\'Hare International Airport', 'Chicago', 'United States', 'America/Chicago'],
+  ['ATL', 'Hartsfield-Jackson Atlanta International Airport', 'Atlanta', 'United States', 'America/New_York'],
+  ['MIA', 'Miami International Airport', 'Miami', 'United States', 'America/New_York'],
+  ['YYZ', 'Toronto Pearson International Airport', 'Toronto', 'Canada', 'America/Toronto'],
+  ['YVR', 'Vancouver International Airport', 'Vancouver', 'Canada', 'America/Vancouver'],
+  ['GRU', 'Sao Paulo-Guarulhos International Airport', 'Sao Paulo', 'Brazil', 'America/Sao_Paulo'],
+  ['MEX', 'Mexico City International Airport', 'Mexico City', 'Mexico', 'America/Mexico_City'],
+  ['SYD', 'Sydney Kingsford Smith Airport', 'Sydney', 'Australia', 'Australia/Sydney'],
+  ['MEL', 'Melbourne Airport', 'Melbourne', 'Australia', 'Australia/Melbourne'],
+  ['AKL', 'Auckland Airport', 'Auckland', 'New Zealand', 'Pacific/Auckland'],
+];
+
+export const AIRLINES = [
+  ['CA', 'Air China'], ['CZ', 'China Southern Airlines'], ['MU', 'China Eastern Airlines'], ['HU', 'Hainan Airlines'],
+  ['BG', 'Biman Bangladesh Airlines'], ['SQ', 'Singapore Airlines'], ['EK', 'Emirates'], ['QR', 'Qatar Airways'],
+  ['EY', 'Etihad Airways'], ['TK', 'Turkish Airlines'], ['TG', 'Thai Airways'], ['MH', 'Malaysia Airlines'],
+  ['CX', 'Cathay Pacific'], ['KE', 'Korean Air'], ['NH', 'All Nippon Airways'], ['JL', 'Japan Airlines'],
+  ['AI', 'Air India'], ['6E', 'IndiGo'], ['LH', 'Lufthansa'], ['AF', 'Air France'],
+  ['KL', 'KLM Royal Dutch Airlines'], ['BA', 'British Airways'], ['DL', 'Delta Air Lines'], ['UA', 'United Airlines'],
+];
+
+function mulberry32(seed) {
+  let a = seed;
+  return () => {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const pad2 = (n) => String(n).padStart(2, '0');
+
+function isoAt(dateStr, minutes) {
+  // dateStr YYYY-MM-DD + minutes from midnight UTC
+  const base = new Date(`${dateStr}T00:00:00.000Z`);
+  const dt = new Date(base.getTime() + minutes * 60000);
+  return dt.toISOString();
+}
+
+function addDays(dateStr, days) {
+  const d = new Date(`${dateStr}T00:00:00.000Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+export function seedDatabase(db) {
+  const rng = mulberry32(20261222);
+  const reset = db.transaction(() => {
+    db.prepare('DELETE FROM saved_flights').run();
+    db.prepare('DELETE FROM expenses').run();
+    db.prepare('DELETE FROM trip_activities').run();
+    db.prepare('DELETE FROM trips').run();
+    db.prepare('DELETE FROM flights').run();
+    db.prepare('DELETE FROM airports').run();
+    db.prepare('DELETE FROM airlines').run();
+    db.prepare('DELETE FROM users').run();
+    try { db.prepare('DELETE FROM sqlite_sequence').run(); } catch { /* no sqlite_sequence yet */ }
+  });
+  reset();
+
+  const adminHash = bcrypt.hashSync(config.adminPassword, config.bcryptRounds);
+  const demoHash = bcrypt.hashSync(config.demoPassword, config.bcryptRounds);
+  const now = new Date().toISOString();
+  const adminId = db.prepare(
+    `INSERT INTO users (name, email, password_hash, role, status, created_at) VALUES (?, ?, ?, 'admin', 'active', ?)`
+  ).run('FlyMate Administrator', config.adminEmail, adminHash, now).lastInsertRowid;
+  const demoId = db.prepare(
+    `INSERT INTO users (name, email, password_hash, role, status, created_at) VALUES (?, ?, ?, 'traveler', 'active', ?)`
+  ).run('MONDOL DIPTO', config.demoEmail, demoHash, now).lastInsertRowid;
+  db.prepare(
+    `INSERT INTO users (name, email, password_hash, role, status, created_at) VALUES (?, ?, ?, 'traveler', 'active', ?)`
+  ).run('Mahamud Nadem', 'mahamud@example.com', demoHash, now);
+  db.prepare(
+    `INSERT INTO users (name, email, password_hash, role, status, created_at) VALUES (?, ?, ?, 'traveler', 'blocked', ?)`
+  ).run('Blocked Demo User', 'blocked@example.com', demoHash, now);
+
+  const airlineIds = {};
+  const airlineStmt = db.prepare('INSERT INTO airlines (code, name) VALUES (?, ?)');
+  for (const [code, name] of AIRLINES) airlineIds[code] = airlineStmt.run(code, name).lastInsertRowid;
+
+  const airportIds = {};
+  const airportStmt = db.prepare('INSERT INTO airports (iata_code, name, city, country, timezone) VALUES (?, ?, ?, ?, ?)');
+  for (const [code, name, city, country, tz] of AIRPORTS) airportIds[code] = airportStmt.run(code, name, city, country, tz).lastInsertRowid;
+
+  const flightStmt = db.prepare(
+    `INSERT INTO flights (airline_id, origin_airport_id, destination_airport_id, flight_number, departure_at, arrival_at, cabin_class, base_fare, currency)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+  );
+
+  // Specific demo flights matching the wireframes/demo scenarios
+  const featured = [
+    ['CA', 'DAC', 'PEK', 'CA106', '2026-12-28', 9 * 60 + 20, 385, 'Economy', 680.0],
+    ['CZ', 'DAC', 'PEK', 'CZ392', '2026-12-28', 10 * 60 + 10, 440, 'Economy', 645.0],
+    ['MU', 'DAC', 'PEK', 'MU564', '2026-12-28', 13 * 60 + 5, 435, 'Economy', 712.5],
+    ['BG', 'DAC', 'PEK', 'BG087', '2026-12-28', 15 * 60 + 40, 445, 'Business', 1140.0],
+    ['CA', 'DAC', 'PEK', 'CA102', '2026-12-28', 19 * 60 + 30, 385, 'Economy', 698.0],
+    ['SQ', 'DAC', 'SIN', 'SQ447', '2027-01-03', 23 * 60 + 55, 265, 'Economy', 420.0],
+    ['EK', 'DAC', 'DXB', 'EK585', '2027-01-12', 20 * 60 + 15, 340, 'Business', 890.0],
+    ['CA', 'PEK', 'DAC', 'CA105', '2027-01-05', 10 * 60 + 0, 390, 'Economy', 665.0],
+  ];
+  const flightIds = {};
+  for (const [airline, origin, dest, number, date, depMin, durationMin, cabin, fare] of featured) {
+    const info = flightStmt.run(airlineIds[airline], airportIds[origin], airportIds[dest], number, isoAt(date, depMin), isoAt(date, depMin + durationMin), cabin, fare, 'USD');
+    flightIds[number] = info.lastInsertRowid;
+  }
+
+  // Generate 500 total flights deterministically
+  const cabinPool = ['Economy', 'Economy', 'Economy', 'Economy', 'Economy', 'Economy', 'Economy', 'Business', 'Business', 'Premium Economy', 'First'];
+  const codes = AIRPORTS.map((a) => a[0]);
+  const airlineCodes = AIRLINES.map((a) => a[0]);
+  const dates = [];
+  for (let d = 0; d < 100; d += 1) dates.push(addDays('2026-12-22', d));
+  const used = new Set();
+  for (const f of featured) used.add(`${airlineIds[f[0]]}|${f[3]}|${isoAt(f[4], f[5])}`);
+  const hubWeights = ['DAC', 'PEK', 'PVG', 'CAN', 'HKG', 'SIN', 'BKK', 'KUL', 'DXB', 'DOH', 'IST', 'LHR', 'CDG', 'FRA', 'NRT', 'ICN', 'DEL', 'JFK', 'SYD'];
+  while (Object.keys(flightIds).length < 500) {
+    let origin; let dest;
+    if (rng() < 0.35) {
+      origin = hubWeights[Math.floor(rng() * hubWeights.length)];
+      dest = hubWeights[Math.floor(rng() * hubWeights.length)];
+    } else {
+      origin = codes[Math.floor(rng() * codes.length)];
+      dest = codes[Math.floor(rng() * codes.length)];
+    }
+    if (origin === dest) continue;
+    const airline = airlineCodes[Math.floor(rng() * airlineCodes.length)];
+    const date = dates[Math.floor(rng() * dates.length)];
+    const depMin = (6 * 60) + Math.floor(rng() * 18 * 60);
+    const durationMin = 90 + Math.floor(rng() * 11 * 60);
+    const flightNumber = `${airline}${100 + Math.floor(rng() * 800)}`;
+    const key = `${airlineIds[airline]}|${flightNumber}|${isoAt(date, depMin)}`;
+    if (used.has(key)) continue;
+    const cabin = cabinPool[Math.floor(rng() * cabinPool.length)];
+    let fare = 140 + durationMin * 0.55 + rng() * 220;
+    if (cabin === 'Business') fare *= 2.4;
+    if (cabin === 'First') fare *= 3.8;
+    if (cabin === 'Premium Economy') fare *= 1.45;
+    fare = Math.round(fare * 100) / 100;
+    const info = flightStmt.run(airlineIds[airline], airportIds[origin], airportIds[dest], flightNumber, isoAt(date, depMin), isoAt(date, depMin + durationMin), cabin, fare, 'USD');
+    used.add(key);
+    flightIds[`gen-${info.lastInsertRowid}`] = info.lastInsertRowid;
+  }
+
+  // Demo trip, activities, expenses and saved flights for the demo Traveler
+  const tripInfo = db.prepare(
+    `INSERT INTO trips (user_id, title, destination, start_date, end_date, planned_budget, currency)
+     VALUES (?, 'Winter in Beijing', 'Beijing, China', '2026-12-28', '2027-01-05', 1500.00, 'USD')`
+  ).run(demoId);
+  const tripId = tripInfo.lastInsertRowid;
+  db.prepare(
+    `INSERT INTO trips (user_id, title, destination, start_date, end_date, planned_budget, currency)
+     VALUES (?, 'Spring Break in Seoul', 'Seoul, South Korea', '2027-03-20', '2027-03-27', 1100.00, 'USD')`
+  ).run(demoId);
+  db.prepare(
+    `INSERT INTO trips (user_id, title, destination, start_date, end_date, planned_budget, currency)
+     VALUES (?, 'Summer in Tokyo', 'Tokyo, Japan', '2027-07-10', '2027-07-18', 2000.00, 'USD')`
+  ).run(demoId);
+
+  const actStmt = db.prepare('INSERT INTO trip_activities (trip_id, title, activity_date, start_time, location, notes) VALUES (?, ?, ?, ?, ?, ?)');
+  actStmt.run(tripId, 'Arrive at Beijing Capital Airport', '2026-12-28', '17:45', 'Terminal 3', 'Flight CA 106');
+  actStmt.run(tripId, 'Forbidden City & Tiananmen Square', '2026-12-29', '09:00', 'Dongcheng District', 'Book tickets in advance');
+  actStmt.run(tripId, 'Great Wall at Mutianyu', '2026-12-30', '07:30', 'Huairou District', 'Bring a warm jacket');
+  actStmt.run(tripId, 'New Year lunch at Houhai', '2027-01-01', '12:30', 'Xicheng District', 'Reservation for 4');
+
+  const expStmt = db.prepare('INSERT INTO expenses (trip_id, category, description, amount, expense_date) VALUES (?, ?, ?, ?, ?)');
+  expStmt.run(tripId, 'Transport', 'Airport taxi to hotel', 45.0, '2026-12-28');
+  expStmt.run(tripId, 'Accommodation', 'Hotel check-in 2 nights', 320.0, '2026-12-28');
+  expStmt.run(tripId, 'Tickets', 'Forbidden City entry', 20.0, '2026-12-29');
+  expStmt.run(tripId, 'Food', 'Breakfast and lunch', 34.0, '2026-12-30');
+  expStmt.run(tripId, 'Tickets', 'Mutianyu Great Wall tour', 115.0, '2026-12-30');
+  expStmt.run(tripId, 'Food', 'Peking duck dinner', 86.0, '2026-12-30');
+
+  const savedStmt = db.prepare('INSERT INTO saved_flights (user_id, flight_id, saved_at) VALUES (?, ?, ?)');
+  for (const [num, ts] of [['CA106', '2026-12-21T10:00:00.000Z'], ['CZ392', '2026-12-21T10:05:00.000Z'], ['SQ447', '2026-12-20T08:30:00.000Z'], ['EK585', '2026-12-19T14:15:00.000Z']]) {
+    savedStmt.run(demoId, flightIds[num], ts);
+  }
+
+  return {
+    users: db.prepare('SELECT COUNT(*) AS n FROM users').get().n,
+    airlines: db.prepare('SELECT COUNT(*) AS n FROM airlines').get().n,
+    airports: db.prepare('SELECT COUNT(*) AS n FROM airports').get().n,
+    flights: db.prepare('SELECT COUNT(*) AS n FROM flights').get().n,
+    trips: db.prepare('SELECT COUNT(*) AS n FROM trips').get().n,
+    activities: db.prepare('SELECT COUNT(*) AS n FROM trip_activities').get().n,
+    expenses: db.prepare('SELECT COUNT(*) AS n FROM expenses').get().n,
+    savedFlights: db.prepare('SELECT COUNT(*) AS n FROM saved_flights').get().n,
+    adminId, demoId, demoUserId: demoId,
+  };
+}
+
+const isMain = process.argv[1] && process.argv[1].endsWith('seed.js');
+if (isMain) {
+  const db = openDb();
+  initSchema(db);
+  const counts = seedDatabase(db);
+  console.log('FlyMate database seeded:', counts);
+  console.log(`Admin login: ${config.adminEmail} / ${config.adminPassword}`);
+  console.log(`Demo traveler login: ${config.demoEmail} / ${config.demoPassword}`);
+  db.close();
+}
