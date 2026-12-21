@@ -1,0 +1,160 @@
+import { useState } from 'react';
+import { Navigate, useLocation, useNavigate } from 'react-router-dom';
+import {
+  Alert, Box, Button, Card, CardContent, Chip, MenuItem, Tab, Tabs, TextField, Typography,
+} from '@mui/material';
+import { useAuth } from '../contexts/AuthContext.jsx';
+import { getApiError } from '../api/client.js';
+import { LoadingBox } from '../components/UI.jsx';
+
+const AIRPORTS_QUICK = [
+  { code: 'DAC', city: 'Dhaka' }, { code: 'PEK', city: 'Beijing' }, { code: 'SIN', city: 'Singapore' },
+  { code: 'DXB', city: 'Dubai' }, { code: 'LHR', city: 'London' }, { code: 'NRT', city: 'Tokyo' },
+];
+
+export default function LandingPage() {
+  const { user, initializing, login, register } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [tab, setTab] = useState(location.pathname === '/register' ? 1 : 0);
+  const [form, setForm] = useState({ name: '', email: '', password: '' });
+  const [loginForm, setLoginForm] = useState({ email: '', password: '' });
+  const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [quick, setQuick] = useState({ origin: 'DAC', destination: 'PEK', date: '2026-12-28' });
+
+  if (initializing) return <LoadingBox label="Loading FlyMate…" />;
+  if (user) return <Navigate to={user.role === 'admin' ? '/admin' : '/flights'} replace />;
+
+  const submitLogin = async (e) => {
+    e.preventDefault();
+    setError('');
+    setBusy(true);
+    try {
+      const loggedIn = await login(loginForm.email, loginForm.password);
+      navigate(loggedIn.role === 'admin' ? '/admin' : '/flights');
+    } catch (err) {
+      setError(getApiError(err, 'Login failed'));
+    } finally { setBusy(false); }
+  };
+
+  const submitRegister = async (e) => {
+    e.preventDefault();
+    setError('');
+    setNotice('');
+    setBusy(true);
+    try {
+      await register(form);
+      setNotice('Account created! You can now log in as a Traveler.');
+      setLoginForm({ email: form.email, password: '' });
+      setForm({ name: '', email: '', password: '' });
+      setTab(0);
+    } catch (err) {
+      setError(getApiError(err, 'Registration failed'));
+    } finally { setBusy(false); }
+  };
+
+  const quickSearch = () => {
+    sessionStorage.setItem('flymate_quick_search', JSON.stringify(quick));
+    setNotice('Sign in to view matching demo flights.');
+    setTab(0);
+  };
+
+  return (
+    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <Box sx={{ height: 64, bgcolor: 'rgba(255,255,255,0.94)', borderBottom: '1px solid #D8E2F2', display: 'flex', alignItems: 'center', px: 4, gap: 2, boxShadow: '0 4px 18px rgba(46,105,180,0.06)' }}>
+        <Typography className="brand-gradient" sx={{ fontSize: 26, fontWeight: 900 }}>FlyMate</Typography>
+        <Box sx={{ flexGrow: 1 }} />
+        <Typography sx={{ fontSize: 13.5, color: '#475569' }}>Explore flights</Typography>
+        <Typography sx={{ fontSize: 13.5, color: '#475569' }}>How it works</Typography>
+        <Chip label="Demo data" size="small" sx={{ bgcolor: '#E6F0FF', color: '#1F4E9C' }} />
+      </Box>
+
+      <Box className="hero-bg" sx={{ flex: 1, display: 'flex', minHeight: 'calc(100vh - 64px)' }}>
+        <Box sx={{ width: '55%', px: 4, py: 5 }}>
+          <Chip label="T-15 · Flight & Travel Planning Assistant" size="small" sx={{ bgcolor: '#DBEAFE', color: '#1E40AF', mb: 2 }} />
+          <Typography variant="h2" sx={{ fontSize: 44, fontWeight: 900, lineHeight: 1.12, mb: 1.5 }}>
+            <Box component="span" className="brand-gradient">Compare flights.<br />Plan smarter trips.</Box>
+          </Typography>
+          <Typography sx={{ fontSize: 15.5, color: '#475569', lineHeight: 1.6, maxWidth: 540, mb: 3.5 }}>
+            Search sample flights, compare fares side by side, save favourites and organise every trip, activity and expense in one place.
+          </Typography>
+
+          <Card sx={{ p: 2, border: 'none', borderTop: '4px solid #2E75B6', boxShadow: '0 12px 30px rgba(46,117,182,0.16)', maxWidth: 650 }}>
+            <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr auto', gap: 1.5, alignItems: 'end' }}>
+              <TextField select label="From" value={quick.origin} onChange={(e) => setQuick({ ...quick, origin: e.target.value })}>
+                {AIRPORTS_QUICK.map((a) => <MenuItem key={a.code} value={a.code}>{a.city} ({a.code})</MenuItem>)}
+              </TextField>
+              <TextField select label="To" value={quick.destination} onChange={(e) => setQuick({ ...quick, destination: e.target.value })}>
+                {AIRPORTS_QUICK.map((a) => <MenuItem key={a.code} value={a.code}>{a.city} ({a.code})</MenuItem>)}
+              </TextField>
+              <TextField label="Departure date" type="date" InputLabelProps={{ shrink: true }} value={quick.date} onChange={(e) => setQuick({ ...quick, date: e.target.value })} />
+              <Button variant="contained" onClick={quickSearch} sx={{ height: 40 }}>Search</Button>
+            </Box>
+          </Card>
+
+          <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 2, mt: 4, maxWidth: 650 }}>
+            {[
+              { icon: '🔍', title: 'Search & filter', text: 'Route, date, airline, cabin class and max price.', bg: '#E0F2FE', color: '#0369A1' },
+              { icon: '⚖️', title: 'Compare side by side', text: 'Fare, duration, airline and departure time.', bg: '#EDE9FE', color: '#6D28D9' },
+              { icon: '💰', title: 'Plan budgets', text: 'Trips, itinerary activities and expense tracking.', bg: '#FEF3C7', color: '#B45309' },
+            ].map((f) => (
+              <Box key={f.title} sx={{ p: 1.5, borderRadius: 3, bgcolor: 'rgba(255,255,255,0.6)' }}>
+                <Box sx={{ width: 36, height: 36, borderRadius: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', bgcolor: f.bg, fontSize: 18, mb: 1 }}>{f.icon}</Box>
+                <Typography sx={{ fontSize: 13.5, fontWeight: 800, color: '#1F3864', mb: 0.5 }}>{f.title}</Typography>
+                <Typography sx={{ fontSize: 12.5, color: '#475569', lineHeight: 1.45 }}>{f.text}</Typography>
+              </Box>
+            ))}
+          </Box>
+          <Typography sx={{ fontSize: 11.5, color: '#64748B', mt: 3.5 }}>
+            All flight records and prices shown are demonstration data — not live availability or booking prices.
+          </Typography>
+        </Box>
+
+        <Box sx={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', px: 2 }}>
+          <Card sx={{ width: 380, p: 3, border: 'none', borderTop: '5px solid #7C5CDB', boxShadow: '0 14px 36px rgba(124,92,219,0.15)' }}>
+            <Typography sx={{ fontSize: 21, fontWeight: 800, color: '#1F3864' }}>Welcome to FlyMate</Typography>
+            <Typography sx={{ fontSize: 12.5, color: '#64748B', mb: 1.5 }}>Sign in to manage your trips and saved flights.</Typography>
+            <Tabs value={tab} onChange={(e, v) => { setTab(v); setError(''); }} sx={{ mb: 2, borderBottom: '1px solid #E2E8F0' }}>
+              <Tab label="Log in" sx={{ flex: 1, fontWeight: 800 }} />
+              <Tab label="Register" sx={{ flex: 1, fontWeight: 800 }} />
+            </Tabs>
+
+            {error && <Alert severity="error" sx={{ mb: 2, borderRadius: 2.5 }}>{error}</Alert>}
+            {notice && <Alert severity="success" sx={{ mb: 2, borderRadius: 2.5 }}>{notice}</Alert>}
+
+            {tab === 0 ? (
+              <Box component="form" onSubmit={submitLogin} sx={{ display: 'flex', flexDirection: 'column', gap: 1.6 }}>
+                <TextField label="Email address" type="email" required value={loginForm.email} onChange={(e) => setLoginForm({ ...loginForm, email: e.target.value })} />
+                <TextField label="Password" type="password" required value={loginForm.password} onChange={(e) => setLoginForm({ ...loginForm, password: e.target.value })} />
+                <Button type="submit" variant="contained" disabled={busy} sx={{ mt: 0.5, height: 42 }}>{busy ? 'Signing in…' : 'Log in'}</Button>
+                <Typography sx={{ textAlign: 'center', fontSize: 12, color: '#64748B' }}>
+                  New here? <Box component="span" onClick={() => setTab(1)} sx={{ color: '#2E75B6', fontWeight: 700, cursor: 'pointer' }}>Create a Traveler account</Box>
+                </Typography>
+              </Box>
+            ) : (
+              <Box component="form" onSubmit={submitRegister} sx={{ display: 'flex', flexDirection: 'column', gap: 1.6 }}>
+                <TextField label="Full name" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+                <TextField label="Email address" type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+                <TextField label="Password" type="password" required helperText="8–72 characters with at least one letter and one digit" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
+                <Button type="submit" variant="contained" disabled={busy} sx={{ mt: 0.5, height: 42 }}>{busy ? 'Creating account…' : 'Register as Traveler'}</Button>
+              </Box>
+            )}
+
+            <Box sx={{ mt: 2.5, p: 1.5, borderRadius: 2.5, bgcolor: '#F5F8FC', border: '1px solid #E2E8F0' }}>
+              <Typography sx={{ fontSize: 11, fontWeight: 800, color: '#1F3864', mb: 0.5, textTransform: 'uppercase', letterSpacing: '.04em' }}>Demo accounts</Typography>
+              <Typography sx={{ fontSize: 11.5, color: '#64748B', lineHeight: 1.65 }}>
+                Traveler: dipto@example.com / Traveler123<br />
+                Admin: admin@flymate.com / Admin123!
+              </Typography>
+            </Box>
+            <Typography sx={{ textAlign: 'center', fontSize: 11, color: '#94A3B8', mt: 2 }}>
+              Administrator accounts are provisioned by the seed script.
+            </Typography>
+          </Card>
+        </Box>
+      </Box>
+    </Box>
+  );
+}

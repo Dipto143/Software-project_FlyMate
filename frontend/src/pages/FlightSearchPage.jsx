@@ -1,0 +1,235 @@
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import {
+  Alert, Box, Button, Card, Checkbox, Chip, MenuItem, Table, TableBody, TableCell,
+  TableContainer, TableHead, TableRow, TextField, Typography,
+} from '@mui/material';
+import api, { getApiError } from '../api/client.js';
+import { PageHeader, LoadingBox, EmptyState } from '../components/UI.jsx';
+import { CABIN_CLASSES, formatCurrency, formatDate, formatDuration, formatTime, formatDateTimeParts } from '../utils/format.js';
+
+const DEFAULT_FORM = { origin: 'DAC', destination: 'PEK', date: '2026-12-28', airline: '', cabinClass: '', maxPrice: '', sort: 'departure_asc' };
+
+const cabinChip = (cabin) => {
+  const map = {
+    Economy: { bg: '#E6F0FF', color: '#1F4E9C' },
+    'Premium Economy': { bg: '#EDE9FE', color: '#6D28D9' },
+    Business: { bg: '#FFF0D5', color: '#A15C07' },
+    First: { bg: '#FFE1E9', color: '#BE185D' },
+  };
+  const s = map[cabin] || map.Economy;
+  return <Chip label={cabin} size="small" sx={{ bgcolor: s.bg, color: s.color, fontSize: 11 }} />;
+};
+
+export default function FlightSearchPage() {
+  const navigate = useNavigate();
+  const [airports, setAirports] = useState([]);
+  const [airlines, setAirlines] = useState([]);
+  const [form, setForm] = useState(DEFAULT_FORM);
+  const [results, setResults] = useState([]);
+  const [pagination, setPagination] = useState({ page: 1, limit: 10, total: 0, totalPages: 0 });
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [message, setMessage] = useState('');
+  const [selectedIds, setSelectedIds] = useState([]);
+  const [savingId, setSavingId] = useState(null);
+
+  const runSearch = async (criteria, page = 1) => {
+    setLoading(true);
+    setError('');
+    setMessage('');
+    try {
+      const params = { page, limit: 10, sort: criteria.sort || 'departure_asc' };
+      ['origin', 'destination', 'date', 'airline', 'cabinClass', 'maxPrice'].forEach((key) => {
+        if (criteria[key] !== '' && criteria[key] !== null && criteria[key] !== undefined) params[key] = criteria[key];
+      });
+      const { data } = await api.get('/flights', { params });
+      setResults(data.data);
+      setPagination(data.pagination);
+      setSelectedIds([]);
+    } catch (err) {
+      setError(getApiError(err, 'Could not load flights'));
+      setResults([]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const [airportsRes, airlinesRes] = await Promise.all([api.get('/airports'), api.get('/airlines')]);
+        if (!cancelled) { setAirports(airportsRes.data.data); setAirlines(airlinesRes.data.data); }
+      } catch { /* catalogue failure should not block flight search */ }
+    })();
+    let initial = { ...DEFAULT_FORM };
+    try {
+      const raw = sessionStorage.getItem('flymate_quick_search');
+      if (raw) {
+        const q = JSON.parse(raw);
+        initial = { ...initial, origin: q.origin || initial.origin, destination: q.destination || initial.destination, date: q.date || initial.date };
+        sessionStorage.removeItem('flymate_quick_search');
+      }
+    } catch { /* ignore */ }
+    setForm(initial);
+    runSearch(initial, 1);
+    return () => { cancelled = true; };
+  }, []);
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+    runSearch(form, 1);
+  };
+
+  const toggleCompare = (id) => {
+    setMessage('');
+    setSelectedIds((prev) => {
+      if (prev.includes(id)) return prev.filter((x) => x !== id);
+      if (prev.length >= 4) {
+        setMessage('You can compare up to 4 flights at a time.');
+        return prev;
+      }
+      return [...prev, id];
+    });
+  };
+
+  const saveFlight = async (flight) => {
+    setSavingId(flight.id);
+    setMessage('');
+    try {
+      await api.post('/saved-flights', { flightId: flight.id });
+      setMessage(`Saved ${flight.airline.name} ${flight.flightNumber} to your saved flights.`);
+    } catch (err) {
+      setMessage(getApiError(err, 'Could not save flight'));
+    } finally {
+      setSavingId(null);
+    }
+  };
+
+  const compareSelected = () => {
+    if (selectedIds.length < 2) {
+      setMessage('Select at least two flights to compare.');
+      return;
+    }
+    navigate(`/flights/compare?ids=${selectedIds.join(',')}`);
+  };
+
+  return (
+    <Box>
+      <PageHeader title="Search flights" subtitle="Demo flight catalogue · sample fares, not live availability" />
+
+      <Card sx={{ p: 2, mb: 2.5 }}>
+        <Box component="form" onSubmit={handleSearch} sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 1.2, alignItems: 'end' }}>
+          <TextField select label="Origin" value={form.origin} onChange={(e) => setForm({ ...form, origin: e.target.value })}>
+            {airports.map((a) => <MenuItem key={a.id} value={a.iataCode}>{a.city} ({a.iataCode})</MenuItem>)}
+          </TextField>
+          <TextField select label="Destination" value={form.destination} onChange={(e) => setForm({ ...form, destination: e.target.value })}>
+            {airports.map((a) => <MenuItem key={a.id} value={a.iataCode}>{a.city} ({a.iataCode})</MenuItem>)}
+          </TextField>
+          <TextField label="Departure date" type="date" InputLabelProps={{ shrink: true }} value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} />
+          <TextField select label="Airline" value={form.airline} onChange={(e) => setForm({ ...form, airline: e.target.value })}>
+            <MenuItem value="">Any airline</MenuItem>
+            {airlines.map((a) => <MenuItem key={a.id} value={a.code}>{a.name}</MenuItem>)}
+          </TextField>
+          <TextField select label="Cabin class" value={form.cabinClass} onChange={(e) => setForm({ ...form, cabinClass: e.target.value })}>
+            <MenuItem value="">Any cabin</MenuItem>
+            {CABIN_CLASSES.map((c) => <MenuItem key={c} value={c}>{c}</MenuItem>)}
+          </TextField>
+          <TextField label="Max fare (USD)" type="number" inputProps={{ min: 0 }} value={form.maxPrice} onChange={(e) => setForm({ ...form, maxPrice: e.target.value })} />
+          <Button type="submit" variant="contained" sx={{ height: 40 }}>Search</Button>
+        </Box>
+      </Card>
+
+      {error && <Alert severity="error" sx={{ mb: 2, borderRadius: 3 }}>{error}</Alert>}
+      {message && <Alert severity={message.toLowerCase().includes('could not') || message.includes('up to') || message.includes('at least') ? 'warning' : 'success'} sx={{ mb: 2, borderRadius: 3 }}>{message}</Alert>}
+
+      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1.2 }}>
+        <Typography sx={{ fontSize: 14 }}>
+          <Box component="span" sx={{ fontWeight: 800, color: '#1F3864' }}>{pagination.total} flights found</Box>
+          <Box component="span" sx={{ color: '#64748B', fontSize: 12, ml: 1 }}>· sample demonstration data</Box>
+        </Typography>
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, alignItems: 'center' }}>
+          <TextField select label="Sort" value={form.sort} onChange={(e) => { const next = { ...form, sort: e.target.value }; setForm(next); runSearch(next, 1); }} sx={{ width: 180 }}>
+            <MenuItem value="departure_asc">Departure (earliest)</MenuItem>
+            <MenuItem value="departure_desc">Departure (latest)</MenuItem>
+            <MenuItem value="price_asc">Fare (lowest)</MenuItem>
+            <MenuItem value="price_desc">Fare (highest)</MenuItem>
+          </TextField>
+        </Box>
+      </Box>
+
+      <Card sx={{ overflow: 'hidden' }}>
+        {loading ? <LoadingBox label="Searching demo flights…" /> : results.length === 0 ? (
+          <EmptyState title="No flights match your filters" subtitle="Try another route, date, cabin class or increase the maximum fare." />
+        ) : (
+          <TableContainer>
+            <Table size="small">
+              <TableHead>
+                <TableRow>
+                  <TableCell padding="checkbox">Compare</TableCell>
+                  <TableCell>Airline / Flight</TableCell>
+                  <TableCell>Route</TableCell>
+                  <TableCell>Departure</TableCell>
+                  <TableCell>Arrival</TableCell>
+                  <TableCell>Duration</TableCell>
+                  <TableCell>Cabin</TableCell>
+                  <TableCell align="right">Fare</TableCell>
+                  <TableCell align="right">Actions</TableCell>
+                </TableRow>
+              </TableHead>
+              <TableBody>
+                {results.map((f) => {
+                  const dep = formatDateTimeParts(f.departureAt);
+                  const arr = formatDateTimeParts(f.arrivalAt);
+                  const nextDay = formatDate(f.departureAt) !== formatDate(f.arrivalAt);
+                  return (
+                    <TableRow key={f.id} hover>
+                      <TableCell padding="checkbox">
+                        <Checkbox checked={selectedIds.includes(f.id)} onChange={() => toggleCompare(f.id)} size="small" />
+                      </TableCell>
+                      <TableCell>
+                        <Typography sx={{ fontSize: 13, fontWeight: 800, color: '#1F2937' }}>{f.airline.name}</Typography>
+                        <Typography sx={{ fontSize: 11.5, color: '#64748B' }}>{f.flightNumber}</Typography>
+                      </TableCell>
+                      <TableCell sx={{ fontWeight: 600 }}>{f.origin.iataCode} → {f.destination.iataCode}</TableCell>
+                      <TableCell>
+                        <Typography sx={{ fontSize: 12.5, fontWeight: 700 }}>{formatTime(f.departureAt)}</Typography>
+                        <Typography sx={{ fontSize: 11, color: '#64748B' }}>{formatDate(f.departureAt)}</Typography>
+                      </TableCell>
+                      <TableCell>
+                        <Typography sx={{ fontSize: 12.5, fontWeight: 700 }}>{formatTime(f.arrivalAt)}{nextDay ? ' +1' : ''}</Typography>
+                        <Typography sx={{ fontSize: 11, color: '#64748B' }}>{formatDate(f.arrivalAt)}</Typography>
+                      </TableCell>
+                      <TableCell>{formatDuration(f.durationMinutes)}</TableCell>
+                      <TableCell>{cabinChip(f.cabinClass)}</TableCell>
+                      <TableCell align="right"><Typography sx={{ fontWeight: 800, color: '#1F3864' }}>{formatCurrency(f.baseFare, f.currency)}</Typography></TableCell>
+                      <TableCell align="right">
+                        <Button size="small" variant="outlined" onClick={() => saveFlight(f)} disabled={savingId === f.id}>
+                          {savingId === f.id ? 'Saving…' : 'Save'}
+                        </Button>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
+              </TableBody>
+            </Table>
+          </TableContainer>
+        )}
+      </Card>
+
+      {!loading && results.length > 0 && (
+        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5, justifyContent: 'space-between', alignItems: 'center', mt: 2 }}>
+          <Typography sx={{ fontSize: 12.5, color: '#64748B' }}>{selectedIds.length} flight(s) selected for comparison</Typography>
+          <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, alignItems: 'center' }}>
+            <Button size="small" variant="text" onClick={() => setSelectedIds([])} disabled={selectedIds.length === 0}>Clear selection</Button>
+            <Button size="small" variant="outlined" disabled={pagination.page <= 1} onClick={() => runSearch(form, pagination.page - 1)}>Previous</Button>
+            <Typography sx={{ fontSize: 12.5, color: '#64748B' }}>Page {pagination.page} of {Math.max(pagination.totalPages, 1)}</Typography>
+            <Button size="small" variant="outlined" disabled={pagination.page >= pagination.totalPages} onClick={() => runSearch(form, pagination.page + 1)}>Next</Button>
+            <Button variant="contained" onClick={compareSelected} disabled={selectedIds.length < 2}>Compare selected ({selectedIds.length})</Button>
+          </Box>
+        </Box>
+      )}
+    </Box>
+  );
+}
