@@ -40,6 +40,25 @@ The SRS contains:
 - Logical data dictionary with 8 related tables in 3NF, relationships, deletion rules and data flows
 - Glossary, Phase 1 review checklist, references and a requirements traceability matrix
 
+## Phase 2 deliverable (D-2 — System Design)
+
+Status: **Baseline v1.0 (complete, ready for Phase 3 implementation)**.
+
+| Artifact | File |
+| --- | --- |
+| System Design & Development Report (23 pages) | `FlyMate_D2_Design_Report.docx` / `FlyMate_D2_Design_Report.pdf` |
+| Three-tier architecture diagram | `diagrams/flymate_architecture_diagram.png` / `.svg` |
+| Logical ER diagram (8 tables, 3NF) | `diagrams/flymate_er_diagram.png` / `.svg` |
+| Physical SQLite schema (tested) | `database/schema.sql` |
+| Nine colourful desktop wireframes (1280 × 900) | `wireframes/png/01_landing_login.png` … `09_admin_flights.png` |
+| Editable wireframe sources | `wireframes/src/*.html` |
+
+The D-2 report covers the selected stack (React 18 + Vite + MUI, Node.js + Express, SQLite), tier responsibilities, authentication/request flow, ER model and normalization, 41 REST API endpoints with request/response examples, 9 wireframes, security controls, performance design and the S6–S11 Phase 3 sprint plan.
+
+### Visual direction
+
+The UI is designed to be **colourful and presentation-ready**, matching the energy of the project PPT: navy/blue base (`#1F3864`, `#2E75B6`) with violet (`#7C5CDB`), teal (`#14B8A6`), amber (`#F59E0B`), coral/pink (`#EC4899`) and green (`#10B981`) accents, soft page gradients, gradient primary buttons, colour-coded stat/budget cards and pastel badges. Colour tokens are defined in Section 5.5 of the D-2 report and will be implemented through the Material UI theme in Phase 3.
+
 ## Planned baseline scope (Phases 2–5)
 
 - Frontend: separated SPA (Vue 3 or React 18) with at least 5 pages and real API integration
