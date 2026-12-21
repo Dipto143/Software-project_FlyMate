@@ -107,6 +107,23 @@ describe('TC-05 / TC-06 flight search, filters and comparison', () => {
     expect(res.body.comparable).toBe(true);
     const bad = await request(app).get('/api/flights/compare?ids=1').set(auth(demoToken));
     expect(bad.status).toBe(400);
+
+    // Mixed currencies must not be ranked as directly comparable
+    const airline = db.prepare("SELECT id FROM airlines WHERE code = 'TG'").get();
+    const dac = db.prepare("SELECT id FROM airports WHERE iata_code = 'DAC'").get();
+    const pek = db.prepare("SELECT id FROM airports WHERE iata_code = 'PEK'").get();
+    const eurFlight = await request(app).post('/api/admin/flights').set(auth(adminToken)).send({
+      airlineId: airline.id, originAirportId: dac.id, destinationAirportId: pek.id,
+      flightNumber: 'TG777', departureAt: '2027-02-10T08:00:00.000Z', arrivalAt: '2027-02-10T14:00:00.000Z',
+      cabinClass: 'Economy', baseFare: 500, currency: 'EUR',
+    });
+    expect(eurFlight.status).toBe(201);
+    const mixed = await request(app).get(`/api/flights/compare?ids=${rows[0].id},${eurFlight.body.flight.id}`).set(auth(demoToken));
+    expect(mixed.status).toBe(200);
+    expect(mixed.body.sameCurrency).toBe(false);
+    expect(mixed.body.comparable).toBe(false);
+    expect(mixed.body.currencies.sort()).toEqual(['EUR', 'USD']);
+    await request(app).delete(`/api/admin/flights/${eurFlight.body.flight.id}`).set(auth(adminToken));
   });
 });
 
