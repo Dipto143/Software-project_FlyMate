@@ -1,0 +1,277 @@
+import { describe, it, expect, beforeAll } from 'vitest';
+import request from 'supertest';
+import { openDb, initSchema } from '../src/db.js';
+import { seedDatabase } from '../src/seed.js';
+import { createApp } from '../src/app.js';
+import { config } from '../src/config.js';
+
+let db;
+let app;
+let adminToken;
+let demoToken;
+let blockedTokenMaybe;
+
+const auth = (token) => ({ Authorization: `Bearer ${token}` });
+
+async function login(email, password) {
+  const res = await request(app).post('/api/auth/login').send({ email, password });
+  return res;
+}
+
+beforeAll(async () => {
+  db = openDb(':memory:');
+  initSchema(db);
+  seedDatabase(db);
+  app = createApp(db, { corsOrigin: '*' });
+  const admin = await login(config.adminEmail, config.adminPassword);
+  adminToken = admin.body.token;
+  const demo = await login(config.demoEmail, config.demoPassword);
+  demoToken = demo.body.token;
+});
+
+describe('TC-01 registration', () => {
+  it('creates a Traveler account and rejects duplicate email', async () => {
+    const res = await request(app).post('/api/auth/register').send({ name: 'New Traveler', email: 'new.traveler@example.com', password: 'NewPass123' });
+    expect(res.status).toBe(201);
+    expect(res.body.user.role).toBe('traveler');
+    expect(res.body.user).not.toHaveProperty('password_hash');
+    const dup = await request(app).post('/api/auth/register').send({ name: 'Duplicate', email: 'new.traveler@example.com', password: 'NewPass123' });
+    expect(dup.status).toBe(409);
+    const weak = await request(app).post('/api/auth/register').send({ name: 'Weak', email: 'weak@example.com', password: 'abc' });
+    expect(weak.status).toBe(400);
+  });
+});
+
+describe('TC-02 / TC-03 authentication and logout', () => {
+  it('logs in an active user, rejects wrong password and blocked account', async () => {
+    const ok = await login(config.demoEmail, config.demoPassword);
+    expect(ok.status).toBe(200);
+    expect(ok.body.token).toBeTruthy();
+    const wrong = await login(config.demoEmail, 'WrongPass123');
+    expect(wrong.status).toBe(401);
+    const blocked = await login('blocked@example.com', config.demoPassword);
+    expect(blocked.status).toBe(403);
+  });
+
+  it('rejects missing token and allows logout/me with valid token', async () => {
+    const noToken = await request(app).get('/api/trips');
+    expect(noToken.status).toBe(401);
+    const me = await request(app).get('/api/auth/me').set(auth(demoToken));
+    expect(me.status).toBe(200);
+    expect(me.body.user.email).toBe(config.demoEmail);
+    const logout = await request(app).post('/api/auth/logout').set(auth(demoToken));
+    expect(logout.status).toBe(204);
+  });
+});
+
+describe('TC-04 role-based access and ownership', () => {
+  it('blocks Traveler from admin APIs and other users\' trips', async () => {
+    const adminAttempt = await request(app).get('/api/admin/stats').set(auth(demoToken));
+    expect(adminAttempt.status).toBe(403);
+    const other = await request(app).post('/api/auth/register').send({ name: 'Other Traveler', email: 'other@example.com', password: 'Other1234' });
+    expect(other.status).toBe(201);
+    const otherLogin = await login('other@example.com', 'Other1234');
+    const otherToken = otherLogin.body.token;
+    const tripId = db.prepare('SELECT id FROM trips WHERE user_id = ? LIMIT 1').get(other.body.user.id);
+    expect(tripId).toBeUndefined();
+    const demoTrip = db.prepare('SELECT id FROM trips LIMIT 1').get();
+    const response = await request(app).get(`/api/trips/${demoTrip.id}`).set(auth(otherToken));
+    expect(response.status).toBe(403);
+    const editAttempt = await request(app).put(`/api/trips/${demoTrip.id}`).set(auth(otherToken)).send({ title: 'Hacked' });
+    expect(editAttempt.status).toBe(403);
+  });
+});
+
+describe('TC-05 / TC-06 flight search, filters and comparison', () => {
+  it('searches DAC to PEK on 2026-12-28 and filters by cabin', async () => {
+    const res = await request(app).get('/api/flights?origin=DAC&destination=PEK&date=2026-12-28').set(auth(demoToken));
+    expect(res.status).toBe(200);
+    expect(res.body.data.length).toBe(5);
+    expect(res.body.pagination.total).toBe(5);
+    const business = await request(app).get('/api/flights?origin=DAC&destination=PEK&date=2026-12-28&cabinClass=Business').set(auth(demoToken));
+    expect(business.body.data.length).toBe(1);
+    expect(business.body.data[0].flightNumber).toBe('BG087');
+    const none = await request(app).get('/api/flights?origin=DAC&destination=PEK&date=2027-01-01').set(auth(demoToken));
+    expect(none.body.data.length).toBe(0);
+    const badDate = await request(app).get('/api/flights?date=bad').set(auth(demoToken));
+    expect(badDate.status).toBe(400);
+  });
+
+  it('compares multiple flights and reports currency comparability', async () => {
+    const rows = db.prepare("SELECT id FROM flights WHERE flight_number IN ('CA106','CZ392','CA102') ORDER BY flight_number").all();
+    const ids = rows.map((r) => r.id).join(',');
+    const res = await request(app).get(`/api/flights/compare?ids=${ids}`).set(auth(demoToken));
+    expect(res.status).toBe(200);
+    expect(res.body.flights.length).toBe(3);
+    expect(res.body.sameCurrency).toBe(true);
+    expect(res.body.comparable).toBe(true);
+    const bad = await request(app).get('/api/flights/compare?ids=1').set(auth(demoToken));
+    expect(bad.status).toBe(400);
+  });
+});
+
+describe('TC-07 saved flights', () => {
+  it('adds, rejects duplicate, lists and removes a saved flight', async () => {
+    const flight = db.prepare("SELECT id FROM flights WHERE flight_number = 'BG087'").get();
+    const create = await request(app).post('/api/saved-flights').set(auth(demoToken)).send({ flightId: flight.id });
+    expect(create.status).toBe(201);
+    const duplicate = await request(app).post('/api/saved-flights').set(auth(demoToken)).send({ flightId: flight.id });
+    expect(duplicate.status).toBe(409);
+    const list = await request(app).get('/api/saved-flights').set(auth(demoToken));
+    expect(list.body.data.some((f) => f.id === flight.id)).toBe(true);
+    const remove = await request(app).delete(`/api/saved-flights/${flight.id}`).set(auth(demoToken));
+    expect(remove.status).toBe(204);
+    const removeAgain = await request(app).delete(`/api/saved-flights/${flight.id}`).set(auth(demoToken));
+    expect(removeAgain.status).toBe(404);
+  });
+});
+
+describe('TC-08 / TC-09 trips, itinerary and cascade', () => {
+  it('creates, updates, rejects invalid dates, and deletes a trip with its children', async () => {
+    const invalid = await request(app).post('/api/trips').set(auth(demoToken)).send({ title: 'Bad Trip', destination: 'Nowhere', startDate: '2027-02-10', endDate: '2027-02-01', plannedBudget: 100, currency: 'USD' });
+    expect(invalid.status).toBe(400);
+    const created = await request(app).post('/api/trips').set(auth(demoToken)).send({ title: 'Test Trip', destination: 'Dubai', startDate: '2027-02-01', endDate: '2027-02-10', plannedBudget: 800, currency: 'USD' });
+    expect(created.status).toBe(201);
+    const tripId = created.body.trip.id;
+    const updated = await request(app).put(`/api/trips/${tripId}`).set(auth(demoToken)).send({ title: 'Updated Test Trip', plannedBudget: 900 });
+    expect(updated.status).toBe(200);
+    expect(updated.body.trip.title).toBe('Updated Test Trip');
+    const activity = await request(app).post(`/api/trips/${tripId}/activities`).set(auth(demoToken)).send({ title: 'Desert safari', activityDate: '2027-02-03', startTime: '15:00', location: 'Dubai Desert' });
+    expect(activity.status).toBe(201);
+    const badActivity = await request(app).post(`/api/trips/${tripId}/activities`).set(auth(demoToken)).send({ title: 'Late', activityDate: '2027-02-20' });
+    expect(badActivity.status).toBe(400);
+    const activityUpdate = await request(app).put(`/api/activities/${activity.body.activity.id}`).set(auth(demoToken)).send({ title: 'Sunset desert safari' });
+    expect(activityUpdate.status).toBe(200);
+    const expense = await request(app).post(`/api/trips/${tripId}/expenses`).set(auth(demoToken)).send({ category: 'Food', description: 'Dinner', amount: 50, expenseDate: '2027-02-04' });
+    expect(expense.status).toBe(201);
+    const del = await request(app).delete(`/api/trips/${tripId}`).set(auth(demoToken));
+    expect(del.status).toBe(204);
+    expect(db.prepare('SELECT COUNT(*) AS n FROM trip_activities WHERE trip_id = ?').get(tripId).n).toBe(0);
+    expect(db.prepare('SELECT COUNT(*) AS n FROM expenses WHERE trip_id = ?').get(tripId).n).toBe(0);
+  });
+});
+
+describe('TC-10 / TC-11 expenses and budget calculations', () => {
+  it('rejects negative amounts and out-of-range dates, recalculates budget on CRUD', async () => {
+    const trip = db.prepare("SELECT id FROM trips WHERE title = 'Spring Break in Seoul'").get();
+    const negative = await request(app).post(`/api/trips/${trip.id}/expenses`).set(auth(demoToken)).send({ category: 'Food', description: 'Bad', amount: -5, expenseDate: '2027-03-21' });
+    expect(negative.status).toBe(400);
+    const outOfRange = await request(app).post(`/api/trips/${trip.id}/expenses`).set(auth(demoToken)).send({ category: 'Food', description: 'Out', amount: 10, expenseDate: '2027-04-01' });
+    expect(outOfRange.status).toBe(400);
+    const created = await request(app).post(`/api/trips/${trip.id}/expenses`).set(auth(demoToken)).send({ category: 'Food', description: 'Lunch', amount: 25.5, expenseDate: '2027-03-21' });
+    expect(created.status).toBe(201);
+    const expenseId = created.body.expense.id;
+    const budget1 = await request(app).get(`/api/trips/${trip.id}/budget`).set(auth(demoToken));
+    expect(budget1.body.totalExpenses).toBe(25.5);
+    expect(budget1.body.remaining).toBe(1074.5);
+    const updated = await request(app).put(`/api/expenses/${expenseId}`).set(auth(demoToken)).send({ amount: 100 });
+    expect(updated.status).toBe(200);
+    const budget2 = await request(app).get(`/api/trips/${trip.id}/budget`).set(auth(demoToken));
+    expect(budget2.body.remaining).toBe(1000);
+    const deleted = await request(app).delete(`/api/expenses/${expenseId}`).set(auth(demoToken));
+    expect(deleted.status).toBe(204);
+    const budget3 = await request(app).get(`/api/trips/${trip.id}/budget`).set(auth(demoToken));
+    expect(budget3.body.totalExpenses).toBe(0);
+  });
+
+  it('returns seeded demo trip budget 1500 - 620 = 880', async () => {
+    const trip = db.prepare("SELECT id FROM trips WHERE title = 'Winter in Beijing'").get();
+    const res = await request(app).get(`/api/trips/${trip.id}/budget`).set(auth(demoToken));
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ currency: 'USD', plannedBudget: 1500, totalExpenses: 620, remaining: 880 });
+  });
+});
+
+describe('TC-12 admin flight CRUD', () => {
+  it('creates, rejects invalid dates/duplicates, updates and safely deletes flights', async () => {
+    const airline = db.prepare("SELECT id FROM airlines WHERE code = 'TG'").get();
+    const dac = db.prepare("SELECT id FROM airports WHERE iata_code = 'DAC'").get();
+    const pek = db.prepare("SELECT id FROM airports WHERE iata_code = 'PEK'").get();
+    const payload = {
+      airlineId: airline.id, originAirportId: dac.id, destinationAirportId: pek.id,
+      flightNumber: 'TG999', departureAt: '2027-01-15T08:00:00.000Z', arrivalAt: '2027-01-15T14:00:00.000Z',
+      cabinClass: 'Economy', baseFare: 500, currency: 'USD',
+    };
+    const created = await request(app).post('/api/admin/flights').set(auth(adminToken)).send(payload);
+    expect(created.status).toBe(201);
+    const id = created.body.flight.id;
+    const duplicate = await request(app).post('/api/admin/flights').set(auth(adminToken)).send(payload);
+    expect(duplicate.status).toBe(409);
+    const sameAirport = await request(app).post('/api/admin/flights').set(auth(adminToken)).send({ ...payload, flightNumber: 'TG998', destinationAirportId: dac.id });
+    expect(sameAirport.status).toBe(400);
+    const badTimes = await request(app).post('/api/admin/flights').set(auth(adminToken)).send({ ...payload, flightNumber: 'TG997', arrivalAt: '2027-01-15T07:00:00.000Z' });
+    expect(badTimes.status).toBe(400);
+    const updated = await request(app).put(`/api/admin/flights/${id}`).set(auth(adminToken)).send({ baseFare: 550 });
+    expect(updated.status).toBe(200);
+    expect(updated.body.flight.baseFare).toBe(550);
+    const del = await request(app).delete(`/api/admin/flights/${id}`).set(auth(adminToken));
+    expect(del.status).toBe(204);
+    const savedFlight = db.prepare('SELECT flight_id FROM saved_flights LIMIT 1').get();
+    const restricted = await request(app).delete(`/api/admin/flights/${savedFlight.flight_id}`).set(auth(adminToken));
+    expect(restricted.status).toBe(409);
+  });
+});
+
+describe('TC-13 admin airlines and airports', () => {
+  it('manages catalogue records and blocks deletion of referenced rows', async () => {
+    const airline = await request(app).post('/api/admin/airlines').set(auth(adminToken)).send({ code: 'ZZ', name: 'Test Airlines' });
+    expect(airline.status).toBe(201);
+    const dup = await request(app).post('/api/admin/airlines').set(auth(adminToken)).send({ code: 'ZZ', name: 'Duplicate' });
+    expect(dup.status).toBe(409);
+    const delAirline = await request(app).delete(`/api/admin/airlines/${airline.body.airline.id}`).set(auth(adminToken));
+    expect(delAirline.status).toBe(204);
+    const airlineCa = db.prepare("SELECT id FROM airlines WHERE code = 'CA'").get();
+    const referenced = await request(app).delete(`/api/admin/airlines/${airlineCa.id}`).set(auth(adminToken));
+    expect(referenced.status).toBe(409);
+
+    const airport = await request(app).post('/api/admin/airports').set(auth(adminToken)).send({ iataCode: 'ZZZ', name: 'Test Airport', city: 'Test City', country: 'Testland', timezone: 'UTC' });
+    expect(airport.status).toBe(201);
+    const dupAirport = await request(app).post('/api/admin/airports').set(auth(adminToken)).send({ iataCode: 'ZZZ', name: 'Again', city: 'X', country: 'Y', timezone: 'UTC' });
+    expect(dupAirport.status).toBe(409);
+    const delAirport = await request(app).delete(`/api/admin/airports/${airport.body.airport.id}`).set(auth(adminToken));
+    expect(delAirport.status).toBe(204);
+    const dac = db.prepare("SELECT id FROM airports WHERE iata_code = 'DAC'").get();
+    const refAirport = await request(app).delete(`/api/admin/airports/${dac.id}`).set(auth(adminToken));
+    expect(refAirport.status).toBe(409);
+  });
+});
+
+describe('TC-14 admin users and statistics', () => {
+  it('lists users, blocks/unblocks accounts and returns aggregate counts', async () => {
+    const users = await request(app).get('/api/admin/users?search=blocked').set(auth(adminToken));
+    expect(users.status).toBe(200);
+    expect(users.body.data.length).toBeGreaterThanOrEqual(1);
+    expect(users.body.data[0]).not.toHaveProperty('password_hash');
+    const blockedUser = db.prepare("SELECT id FROM users WHERE email = 'blocked@example.com'").get();
+    const unblock = await request(app).patch(`/api/admin/users/${blockedUser.id}/status`).set(auth(adminToken)).send({ status: 'active' });
+    expect(unblock.status).toBe(200);
+    const loginAfter = await login('blocked@example.com', config.demoPassword);
+    expect(loginAfter.status).toBe(200);
+    const blockAgain = await request(app).patch(`/api/admin/users/${blockedUser.id}/status`).set(auth(adminToken)).send({ status: 'blocked' });
+    expect(blockAgain.status).toBe(200);
+    const loginBlocked = await login('blocked@example.com', config.demoPassword);
+    expect(loginBlocked.status).toBe(403);
+
+    const stats = await request(app).get('/api/admin/stats').set(auth(adminToken));
+    expect(stats.status).toBe(200);
+    expect(stats.body.flights).toBe(500);
+    expect(stats.body.airports).toBe(86);
+    expect(stats.body.airlines).toBe(24);
+    expect(stats.body.users.total).toBeGreaterThanOrEqual(4);
+  });
+});
+
+describe('TC-15 profile', () => {
+  it('views and updates own profile while rejecting role escalation and duplicate email', async () => {
+    const me = await request(app).get('/api/profile').set(auth(demoToken));
+    expect(me.status).toBe(200);
+    expect(me.body.user.role).toBe('traveler');
+    const rejected = await request(app).put('/api/profile').set(auth(demoToken)).send({ name: 'Abrar', email: config.demoEmail, role: 'admin' });
+    expect(rejected.status).toBe(400);
+    const duplicate = await request(app).put('/api/profile').set(auth(demoToken)).send({ name: 'Abrar', email: 'admin@flymate.com' });
+    expect(duplicate.status).toBe(409);
+    const updated = await request(app).put('/api/profile').set(auth(demoToken)).send({ name: 'Abrar Abdullah', email: config.demoEmail });
+    expect(updated.status).toBe(200);
+    expect(updated.body.user.role).toBe('traveler');
+  });
+});
