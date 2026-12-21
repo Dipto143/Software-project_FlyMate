@@ -1,0 +1,133 @@
+<!doctype html><html><head><meta charset='utf-8'><style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: Helvetica, Arial, sans-serif; }
+body { width: 1280px; height: 900px; background: #EEF2F7; color: #1F2937; overflow: hidden; }
+.topbar { height: 64px; background: #fff; border-bottom: 1px solid #CBD5E1; display: flex; align-items: center; padding: 0 28px; gap: 26px; }
+.brand { font-size: 24px; font-weight: 800; color: #1F3864; letter-spacing: -0.3px; }
+.brand span { color: #2E75B6; }
+.navlinks { display: flex; gap: 22px; font-size: 13.5px; color: #475569; margin-left: auto; align-items: center; }
+.navlinks .active { color: #1F3864; font-weight: 700; }
+.avatar { width: 34px; height: 34px; border-radius: 50%; background: #DBE7F5; color: #1F3864; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; }
+.shell { display: flex; height: 836px; }
+.sidebar { width: 220px; background: #fff; border-right: 1px solid #CBD5E1; padding: 20px 14px; }
+.sidebar h4 { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #94A3B8; margin: 14px 10px 8px; font-weight: 800; }
+.sideitem { padding: 10px 12px; border-radius: 8px; font-size: 13.5px; color: #334155; margin-bottom: 4px; display: flex; gap: 10px; align-items: center; }
+.sideitem.active { background: #E8F0FA; color: #1F3864; font-weight: 700; }
+.sideitem .dot { width: 15px; height: 15px; border: 1.8px solid currentColor; border-radius: 4px; flex: none; opacity: .8; }
+.main { flex: 1; padding: 22px 28px; overflow: hidden; }
+h1 { font-size: 22px; font-weight: 800; color: #1F3864; margin-bottom: 3px; }
+.sub { font-size: 12.5px; color: #64748B; margin-bottom: 16px; }
+.card { background: #fff; border: 1px solid #CBD5E1; border-radius: 12px; padding: 16px; }
+.label { font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; color: #64748B; font-weight: 800; margin-bottom: 5px; display: block; }
+.input, .select { height: 38px; border: 1px solid #94A3B8; border-radius: 8px; background: #fff; padding: 0 12px; display: flex; align-items: center; color: #64748B; font-size: 12.5px; }
+.input.filled, .select.filled { color: #1F2937; }
+.btn { height: 38px; padding: 0 18px; border-radius: 8px; background: #1F3864; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; border: none; white-space: nowrap; }
+.btn.secondary { background: #fff; color: #1F3864; border: 1px solid #1F3864; }
+.btn.danger { background: #fff; color: #B91C1C; border: 1px solid #FCA5A5; }
+.btn.sm { height: 30px; padding: 0 12px; font-size: 11.5px; border-radius: 6px; }
+.badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700; background: #E8F0FA; color: #1F3864; white-space: nowrap; }
+.badge.green { background: #E8F5EE; color: #2F6F4A; }
+.badge.amber { background: #FEF3C7; color: #92400E; }
+.badge.red { background: #FEE2E2; color: #991B1B; }
+.table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.table th { text-align: left; padding: 9px 9px; background: #F1F5F9; color: #475569; font-size: 10.5px; text-transform: uppercase; letter-spacing: .04em; border-bottom: 1px solid #CBD5E1; white-space: nowrap; }
+.table td { padding: 10px 9px; border-bottom: 1px solid #E2E8F0; vertical-align: middle; }
+.note { font-size: 11px; color: #64748B; }
+.row { display: flex; gap: 14px; }
+.muted { color: #64748B; }
+.checkbox { width: 15px; height: 15px; border: 1.8px solid #64748B; border-radius: 3px; display: inline-block; vertical-align: middle; }
+.checkbox.checked { background: #1F3864; border-color: #1F3864; position: relative; }
+.checkbox.checked:after { content: "✓"; color: #fff; font-size: 11px; position: absolute; left: 2px; top: -2px; }
+
+body { background: linear-gradient(135deg,#EEF4FF 0%,#F7F1FF 50%,#FFF6EC 100%); }
+.topbar { background: rgba(255,255,255,.94); border-bottom: 1px solid #D8E2F2; box-shadow: 0 4px 18px rgba(46,105,180,.06); }
+.brand { background: linear-gradient(90deg,#1F3864 0%,#2E75B6 45%,#7C5CDB 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.sidebar { background: linear-gradient(180deg,#FFFFFF 0%,#F7FAFF 100%); }
+.sideitem { color:#334155; }
+.sideitem.active { background: linear-gradient(90deg,#E3EEFF 0%,#EFE8FF 100%); color:#1F3864; box-shadow: inset 4px 0 0 #2E75B6; }
+.sideitem .dot { border-color:#7C9CC4; }
+.sideitem.active .dot { border-color:#2E75B6; background:#2E75B6; }
+.card { border-color:#D6E0EE; box-shadow: 0 6px 18px rgba(31,56,100,.05); }
+.btn { background: linear-gradient(135deg,#1F3864 0%,#2E75B6 55%,#5B6FD8 100%); box-shadow: 0 4px 12px rgba(46,117,182,.22); }
+.btn.secondary { background:#fff; color:#1F3864; border:1.5px solid #8FB4E3; box-shadow:none; }
+.btn.danger { background:#FFF5F5; color:#C02626; border:1px solid #F7B4B4; box-shadow:none; }
+.badge { background:#E6F0FF; color:#1F4E9C; }
+.badge.green { background:#DCF7EA; color:#0F7A4F; }
+.badge.amber { background:#FFF0D5; color:#A15C07; }
+.badge.red { background:#FFE1E1; color:#B42318; }
+.avatar { background: linear-gradient(135deg,#2E75B6,#7C5CDB); color:#fff; }
+.table th { background: linear-gradient(180deg,#EEF4FF,#E6EEFB); color:#1F3864; border-bottom:1px solid #C7D7EE; }
+.table tr:nth-child(even) td { background:#FAFCFF; }
+.hero { background: linear-gradient(135deg,#E7F1FF 0%,#F1EAFF 52%,#FFF1E3 100%); }
+.hero h1 { background: linear-gradient(90deg,#1F3864 0%,#2E75B6 48%,#7C5CDB 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.searchbox { border:none; border-top:4px solid #2E75B6; box-shadow: 0 12px 30px rgba(46,117,182,.16); }
+.authcard { border-top:5px solid #7C5CDB; box-shadow: 0 14px 36px rgba(124,92,219,.15); }
+.tab.active { border-bottom:2px solid #2E75B6; color:#1F3864; }
+.stat { border:none; border-top:5px solid #2E75B6; box-shadow:0 6px 18px rgba(31,56,100,.06); }
+.stat:nth-child(1){border-top-color:#2E75B6;background:linear-gradient(180deg,#F5FAFF,#fff)} .stat:nth-child(1) .num{color:#2E75B6}
+.stat:nth-child(2){border-top-color:#14B8A6;background:linear-gradient(180deg,#F1FCFA,#fff)} .stat:nth-child(2) .num{color:#0F8F82}
+.stat:nth-child(3){border-top-color:#F59E0B;background:linear-gradient(180deg,#FFF9EE,#fff)} .stat:nth-child(3) .num{color:#C77A05}
+.stat:nth-child(4){border-top-color:#7C5CDB;background:linear-gradient(180deg,#F7F3FF,#fff)} .stat:nth-child(4) .num{color:#6A48C9}
+.stat:nth-child(5){border-top-color:#EC4899;background:linear-gradient(180deg,#FFF2F8,#fff)} .stat:nth-child(5) .num{color:#C72E7A}
+.stat:nth-child(6){border-top-color:#10B981;background:linear-gradient(180deg,#F0FCF5,#fff)} .stat:nth-child(6) .num{color:#0C8A61}
+.quick { border-color:#D6E0EE; box-shadow:0 6px 18px rgba(31,56,100,.05); }
+.quick:nth-child(2){border-top:4px solid #2E75B6} .quick:nth-child(3){border-top:4px solid #F59E0B}
+.sumcard:nth-child(1){border-top:4px solid #2E75B6;background:linear-gradient(180deg,#F6FAFF,#fff)} .sumcard:nth-child(1) div[style*="font-size:22px"]{color:#2E75B6 !important}
+.sumcard:nth-child(2){border-top:4px solid #F59E0B;background:linear-gradient(180deg,#FFF9EE,#fff)} .sumcard:nth-child(2) div[style*="font-size:22px"]{color:#C77A05 !important}
+.sumcard:nth-child(3){border-top:4px solid #10B981;background:linear-gradient(180deg,#F0FCF5,#fff)} .sumcard:nth-child(3) div[style*="font-size:22px"]{color:#0C8A61 !important}
+.trip-card.active { border-color:#2E75B6; background:linear-gradient(135deg,#EEF6FF,#F4EEFF); box-shadow:0 6px 16px rgba(46,117,182,.12); }
+.tl-item:before { background: linear-gradient(135deg,#2E75B6,#7C5CDB); }
+div[style*="background:#DBE7F5"] { background: linear-gradient(135deg,#2E75B6,#7C5CDB) !important; color:#fff !important; }
+
+.landing { display: flex; min-height: 836px; }
+.hero { width: 700px; padding: 64px 56px; background: linear-gradient(160deg, #F5F9FE 0%, #E6EFFA 100%); }
+.hero h1 { font-size: 38px; line-height: 1.15; margin: 18px 0 12px; }
+.hero p.lead { font-size: 15px; color: #475569; line-height: 1.5; margin-bottom: 26px; max-width: 520px; }
+.searchbox { background: #fff; border: 1px solid #CBD5E1; border-radius: 14px; padding: 16px; display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 10px; align-items: end; box-shadow: 0 8px 24px rgba(31,56,100,.08); }
+.feats { display: flex; gap: 22px; margin-top: 34px; }
+.feat { font-size: 12.5px; color: #475569; line-height: 1.45; }
+.feat b { display: block; color: #1F3864; margin-bottom: 3px; font-size: 13px; }
+.auth-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px; }
+.authcard { width: 390px; background: #fff; border: 1px solid #CBD5E1; border-radius: 16px; padding: 30px; box-shadow: 0 10px 30px rgba(31,56,100,.08); }
+.tabs { display: flex; border-bottom: 1px solid #E2E8F0; margin-bottom: 20px; }
+.tab { flex: 1; text-align: center; padding: 10px; font-size: 13px; font-weight: 700; color: #64748B; }
+.tab.active { color: #1F3864; border-bottom: 2px solid #1F3864; }
+.field { margin-bottom: 14px; }
+</style></head>
+<body>
+  <div class="topbar">
+    <div class="brand">Fly<span>Mate</span></div>
+    <div class="navlinks"><span>Explore flights</span><span>How it works</span><span class="badge">Demo data</span></div>
+  </div>
+  <div class="landing">
+    <div class="hero">
+      <span class="badge">T-15 · Flight &amp; Travel Planning Assistant</span>
+      <h1>Compare flights.<br>Plan smarter trips.</h1>
+      <p class="lead">Search sample flights, compare fares side by side, save favourites and organise every trip, activity and expense in one place.</p>
+      <div class="searchbox">
+        <div><span class="label">From</span><div class="input filled">Dhaka (DAC)</div></div>
+        <div><span class="label">To</span><div class="input filled">Beijing (PEK)</div></div>
+        <div><span class="label">Departure date</span><div class="input filled">28 Dec 2026</div></div>
+        <div class="btn" style="height:38px">Search</div>
+      </div>
+      <div class="feats">
+        <div class="feat"><b>Search &amp; filter</b>Route, date, airline, cabin class and max price.</div>
+        <div class="feat"><b>Compare side by side</b>Fare, duration, airline and departure time.</div>
+        <div class="feat"><b>Plan budgets</b>Trips, itinerary activities and expense tracking.</div>
+      </div>
+      <p class="note" style="margin-top:26px">All flight records and prices shown are demonstration data — not live availability or booking prices.</p>
+    </div>
+    <div class="auth-wrap">
+      <div class="authcard">
+        <h1 style="font-size:21px;margin-bottom:4px">Welcome to FlyMate</h1>
+        <p class="sub">Sign in to manage your trips and saved flights.</p>
+        <div class="tabs"><div class="tab active">Log in</div><div class="tab">Register</div></div>
+        <div class="field"><span class="label">Email address</span><div class="input filled">abrar@example.com</div></div>
+        <div class="field"><span class="label">Password</span><div class="input">••••••••</div></div>
+        <div class="btn" style="width:100%;margin-top:6px">Log in</div>
+        <p class="note" style="text-align:center;margin-top:14px">New here? Create a Traveler account</p>
+        <p class="note" style="text-align:center;margin-top:20px;color:#94A3B8">Administrator accounts are provisioned by a seed script.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
