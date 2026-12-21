@@ -292,3 +292,70 @@ describe('TC-15 profile', () => {
     expect(updated.body.user.role).toBe('traveler');
   });
 });
+
+describe('TC-21 / TC-22 demo booking and mock payment extension', () => {
+  it('creates a booking, supports ownership and mock payment failure/success/refund flows', async () => {
+    const flight = db.prepare("SELECT id FROM flights WHERE flight_number = 'CZ392'").get();
+    const created = await request(app).post('/api/bookings').set(auth(demoToken)).send({ flightId: flight.id, passengerName: 'MONDOL DIPTO', seats: 2 });
+    expect(created.status).toBe(201);
+    expect(created.body.booking.status).toBe('pending_payment');
+    expect(created.body.booking.totalAmount).toBe(1290);
+    expect(created.body.booking.currency).toBe('USD');
+    expect(created.body.booking.bookingRef).toMatch(/^FM-[A-F0-9]{8}$/);
+    const bookingId = created.body.booking.id;
+
+    const list = await request(app).get('/api/bookings').set(auth(demoToken));
+    expect(list.status).toBe(200);
+    expect(list.body.data.some((b) => b.id === bookingId)).toBe(true);
+    expect(list.body.data.some((b) => b.bookingRef === 'FM-DEMO01' && b.payment?.status === 'paid')).toBe(true);
+
+    const other = await request(app).post('/api/auth/register').send({ name: 'Other Booker', email: 'other.booker@example.com', password: 'Booker1234' });
+    expect(other.status).toBe(201);
+    const otherLogin = await login('other.booker@example.com', 'Booker1234');
+    const otherToken = otherLogin.body.token;
+    const foreignGet = await request(app).get(`/api/bookings/${bookingId}`).set(auth(otherToken));
+    expect(foreignGet.status).toBe(403);
+    const foreignPay = await request(app).post(`/api/bookings/${bookingId}/pay`).set(auth(otherToken)).send({ method: 'card' });
+    expect(foreignPay.status).toBe(403);
+
+    const failed = await request(app).post(`/api/bookings/${bookingId}/pay`).set(auth(demoToken)).send({ method: 'card', simulateFailure: true });
+    expect(failed.status).toBe(402);
+    expect(failed.body.error.code).toBe('PAYMENT_FAILED');
+    const afterFail = await request(app).get(`/api/bookings/${bookingId}`).set(auth(demoToken));
+    expect(afterFail.body.booking.status).toBe('pending_payment');
+    expect(afterFail.body.booking.payment.status).toBe('failed');
+
+    const paid = await request(app).post(`/api/bookings/${bookingId}/pay`).set(auth(demoToken)).send({ method: 'bkash' });
+    expect(paid.status).toBe(200);
+    expect(paid.body.booking.status).toBe('confirmed');
+    expect(paid.body.payment.status).toBe('paid');
+    expect(paid.body.payment.method).toBe('bkash');
+    expect(paid.body.payment.transactionRef).toMatch(/^MOCK-/);
+    expect(paid.body.booking.payments.length).toBe(2);
+
+    const payAgain = await request(app).post(`/api/bookings/${bookingId}/pay`).set(auth(demoToken)).send({ method: 'card' });
+    expect(payAgain.status).toBe(409);
+
+    const cancelled = await request(app).post(`/api/bookings/${bookingId}/cancel`).set(auth(demoToken));
+    expect(cancelled.status).toBe(200);
+    expect(cancelled.body.booking.status).toBe('cancelled');
+    expect(cancelled.body.booking.payment.status).toBe('refunded');
+    const cancelAgain = await request(app).post(`/api/bookings/${bookingId}/cancel`).set(auth(demoToken));
+    expect(cancelAgain.status).toBe(409);
+  });
+
+  it('validates booking input and restricts deletion of booked flights', async () => {
+    const flight = db.prepare("SELECT id FROM flights WHERE flight_number = 'MU564'").get();
+    const noSeats = await request(app).post('/api/bookings').set(auth(demoToken)).send({ flightId: flight.id, passengerName: 'Test', seats: 0 });
+    expect(noSeats.status).toBe(400);
+    const tooManySeats = await request(app).post('/api/bookings').set(auth(demoToken)).send({ flightId: flight.id, passengerName: 'Test', seats: 5 });
+    expect(tooManySeats.status).toBe(400);
+    const missingFlight = await request(app).post('/api/bookings').set(auth(demoToken)).send({ flightId: 999999, passengerName: 'Test', seats: 1 });
+    expect(missingFlight.status).toBe(404);
+    const badMethod = await request(app).post(`/api/bookings/${db.prepare("SELECT id FROM bookings WHERE booking_ref = 'FM-DEMO01'").get().id}/pay`).set(auth(demoToken)).send({ method: 'bitcoin' });
+    expect(badMethod.status).toBe(400);
+    const demoFlight = db.prepare("SELECT flight_id FROM bookings WHERE booking_ref = 'FM-DEMO01'").get().flight_id;
+    const restricted = await request(app).delete(`/api/admin/flights/${demoFlight}`).set(auth(adminToken));
+    expect(restricted.status).toBe(409);
+  });
+});
