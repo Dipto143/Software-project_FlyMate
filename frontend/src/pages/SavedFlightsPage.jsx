@@ -95,7 +95,10 @@ export default function SavedFlightsPage() {
                     <TableCell align="right"><Typography sx={{ fontWeight: 800, color: '#1F3864' }}>{formatCurrency(f.baseFare, f.currency)}</Typography></TableCell>
                     <TableCell sx={{ fontSize: 12, color: '#64748B' }}>{formatDate(f.savedAt)}</TableCell>
                     <TableCell align="right">
-                      <Button size="small" variant="outlined" color="error" onClick={() => setRemoveTarget(f)}>Remove</Button>
+                      <Box sx={{ display: 'flex', gap: 0.6, justifyContent: 'flex-end' }}>
+                        <Button size="small" variant="contained" onClick={() => navigate(`/bookings/new?flightId=${f.id}`)}>Book</Button>
+                        <Button size="small" variant="outlined" color="error" onClick={() => setRemoveTarget(f)}>Remove</Button>
+                      </Box>
                     </TableCell>
                   </TableRow>
                 ))}

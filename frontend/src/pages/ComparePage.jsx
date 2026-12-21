@@ -105,9 +105,14 @@ export default function ComparePage() {
                 <TableCell sx={{ fontWeight: 800, color: '#1F3864', bgcolor: '#F8FAFD' }}>Actions</TableCell>
                 {flights.map((f) => (
                   <TableCell key={f.id}>
-                    <Button size="small" variant="outlined" disabled={savingId === f.id} onClick={() => saveFlight(f)}>
-                      {savingId === f.id ? 'Saving…' : 'Save flight'}
-                    </Button>
+                    <Box sx={{ display: 'flex', gap: 0.8, flexWrap: 'wrap' }}>
+                      <Button size="small" variant="outlined" disabled={savingId === f.id} onClick={() => saveFlight(f)}>
+                        {savingId === f.id ? 'Saving…' : 'Save flight'}
+                      </Button>
+                      <Button size="small" variant="contained" onClick={() => navigate(`/bookings/new?flightId=${f.id}`)}>
+                        Book (Demo)
+                      </Button>
+                    </Box>
                   </TableCell>
                 ))}
               </TableRow>

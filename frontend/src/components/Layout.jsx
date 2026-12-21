@@ -8,6 +8,7 @@ import { useAuth } from '../contexts/AuthContext.jsx';
 const TRAVELER_NAV = [
   { to: '/flights', label: 'Search Flights', icon: '✈️' },
   { to: '/saved', label: 'Saved Flights', icon: '🔖' },
+  { to: '/bookings', label: 'My Bookings', icon: '🎫' },
   { to: '/trips', label: 'Trips & Itinerary', icon: '🧳' },
   { to: '/profile', label: 'My Profile', icon: '👤' },
 ];

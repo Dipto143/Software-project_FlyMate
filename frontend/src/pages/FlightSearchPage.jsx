@@ -205,9 +205,14 @@ export default function FlightSearchPage() {
                       <TableCell>{cabinChip(f.cabinClass)}</TableCell>
                       <TableCell align="right"><Typography sx={{ fontWeight: 800, color: '#1F3864' }}>{formatCurrency(f.baseFare, f.currency)}</Typography></TableCell>
                       <TableCell align="right">
-                        <Button size="small" variant="outlined" onClick={() => saveFlight(f)} disabled={savingId === f.id}>
-                          {savingId === f.id ? 'Saving…' : 'Save'}
-                        </Button>
+                        <Box sx={{ display: 'flex', gap: 0.6, justifyContent: 'flex-end' }}>
+                          <Button size="small" variant="outlined" onClick={() => saveFlight(f)} disabled={savingId === f.id}>
+                            {savingId === f.id ? 'Saving…' : 'Save'}
+                          </Button>
+                          <Button size="small" variant="contained" onClick={() => navigate(`/bookings/new?flightId=${f.id}`)}>
+                            Book
+                          </Button>
+                        </Box>
                       </TableCell>
                     </TableRow>
                   );
