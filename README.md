@@ -35,7 +35,7 @@ FlyMate is a full-stack web application that helps travelers search and compare 
 - **Modern OTA-inspired features (demo data only — no live third-party API):** **Popular flight deals** strip on landing page, **7-day price calendar** on flight search, **Policy Center** (`/policies`, 5 seeded policies), refund & flight-change policies, and a **colourful blue/teal/green/purple/orange multi-accent theme matching the training requirement deck**. See `docs/OTA_INSPIRED_FEATURES.md`.
 - **Administration:** Flight CRUD with referential delete restrictions; airline and airport CRUD; user listing and block/unblock; aggregate statistics dashboard.
 - **Colourful UI:** gradient hero, gradient primary buttons, violet/blue brand, colour-coded stat and budget cards, pastel badges, role-specific sidebar navigation, loading/empty/error states, dialogs for forms and destructive confirmations.
-- **API docs:** 53 REST endpoints (41 baseline in D-2 + 12 extension endpoints documented in addenda) explorable in Swagger UI at `/api/docs`.
+- **API docs:** all 53 REST endpoints (41 baseline + 12 extension endpoints) documented in D-2 Design Report v1.1 and explorable in Swagger UI at `/api/docs`.
 
 ## Quick start (local demo)
 
@@ -136,13 +136,14 @@ The SRS contains document control, scope, 3 roles + permission matrix, 14 FR, 9 
 
 ## Phase 2 deliverable (D-2 — System Design)
 
-Status: **Baseline v1.0 (complete and implemented in Phase 3)**.
+Status: **v1.1 — updated to match the final implemented application** (11 tables, 53 endpoints, extension ER, passport/mock payment/refund/change/policies/deals/calendar design and final colourful UI).
 
 | Artifact | File |
 | --- | --- |
-| System Design & Development Report (23 pages) | `FlyMate_D2_Design_Report.docx` / `FlyMate_D2_Design_Report.pdf` |
+| System Design & Development Report (v1.1, 29 pages) | `FlyMate_D2_Design_Report.docx` / `FlyMate_D2_Design_Report.pdf` |
 | Three-tier architecture diagram | `diagrams/flymate_architecture_diagram.png` / `.svg` |
-| Logical ER diagram (8 tables, 3NF) | `diagrams/flymate_er_diagram.png` / `.svg` |
+| Logical ER diagram (8 baseline tables, 3NF) | `diagrams/flymate_er_diagram.png` / `.svg` |
+| Extension ER diagram (bookings, payments, policies) | `diagrams/flymate_er_extension.png` / `.svg` |
 | Physical SQLite schema | `database/schema.sql` |
 | Nine colourful desktop wireframes (1280 × 900) | `wireframes/png/01_landing_login.png` … `09_admin_flights.png` |
 | Editable wireframe sources | `wireframes/src/*.html` |

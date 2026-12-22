@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1170" viewBox="0 0 1800 1170" font-family="Helvetica, Arial, sans-serif">
+<rect width="1800" height="1170" fill="#ffffff"/>
+<text x="900.0" y="55" text-anchor="middle" font-size="29" font-weight="700" fill="#10254F">FlyMate Extension ER Diagram — bookings, payments &amp; policies (11 tables total)</text>
+<polyline points="330,585 805,585 805,290 860,290" fill="none" stroke="#4B5563" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="358" cy="585" r="16" fill="#2363EA"/>
+<text x="358" y="591" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">1</text>
+<circle cx="834" cy="266" r="16" fill="#0FBA82"/>
+<text x="834" y="272" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">N</text>
+<polyline points="770,585 860,585" fill="none" stroke="#4B5563" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="790" cy="585" r="16" fill="#2363EA"/>
+<text x="790" y="591" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">1</text>
+<circle cx="836" cy="585" r="16" fill="#0FBA82"/>
+<text x="836" y="591" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">N</text>
+<polyline points="1330,360 1390,360" fill="none" stroke="#4B5563" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="1344" cy="360" r="16" fill="#2363EA"/>
+<text x="1344" y="366" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">1</text>
+<circle cx="1376" cy="360" r="16" fill="#0FBA82"/>
+<text x="1376" y="366" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">N</text>
+<g>
+<rect x="30" y="470" width="300" height="240" rx="8" fill="#ffffff" stroke="#10254F" stroke-width="2.2"/>
+<path d="M 38 470 H 322 Q 330 470 330 478 V 518 H 30 V 478 Q 30 470 38 470 Z" fill="#10254F"/>
+<text x="44" y="502" font-size="22" font-weight="700" fill="#ffffff">users</text>
+<text x="44" y="538" font-size="17" fill="#10254F">id</text>
+<rect x="286" y="523" width="34" height="21" rx="4" fill="#D97706"/>
+<text x="303.0" y="538" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">PK</text>
+<text x="44" y="564" font-size="17" fill="#10254F">name</text>
+<text x="44" y="590" font-size="17" fill="#10254F">email</text>
+<rect x="286" y="575" width="34" height="21" rx="4" fill="#8C5BF4"/>
+<text x="303.0" y="590" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">UQ</text>
+<text x="44" y="616" font-size="17" fill="#10254F">password_hash</text>
+<text x="44" y="642" font-size="17" fill="#10254F">role</text>
+<text x="44" y="668" font-size="17" fill="#10254F">status</text>
+<text x="44" y="694" font-size="17" fill="#10254F">created_at</text>
+</g>
+<g>
+<rect x="380" y="430" width="390" height="318" rx="8" fill="#ffffff" stroke="#10254F" stroke-width="2.2"/>
+<path d="M 388 430 H 762 Q 770 430 770 438 V 478 H 380 V 438 Q 380 430 388 430 Z" fill="#10254F"/>
+<text x="394" y="462" font-size="22" font-weight="700" fill="#ffffff">flights</text>
+<text x="394" y="498" font-size="17" fill="#10254F">id</text>
+<rect x="726" y="483" width="34" height="21" rx="4" fill="#D97706"/>
+<text x="743.0" y="498" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">PK</text>
+<text x="394" y="524" font-size="17" fill="#10254F">airline_id</text>
+<rect x="726" y="509" width="34" height="21" rx="4" fill="#2363EA"/>
+<text x="743.0" y="524" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">FK</text>
+<text x="394" y="550" font-size="17" fill="#10254F">origin_airport_id</text>
+<rect x="726" y="535" width="34" height="21" rx="4" fill="#2363EA"/>
+<text x="743.0" y="550" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">FK</text>
+<text x="394" y="576" font-size="17" fill="#10254F">destination_airport_id</text>
+<rect x="726" y="561" width="34" height="21" rx="4" fill="#2363EA"/>
+<text x="743.0" y="576" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">FK</text>
+<text x="394" y="602" font-size="17" fill="#10254F">flight_number</text>
+<text x="394" y="628" font-size="17" fill="#10254F">departure_at</text>
+<text x="394" y="654" font-size="17" fill="#10254F">arrival_at</text>
+<text x="394" y="680" font-size="17" fill="#10254F">cabin_class</text>
+<text x="394" y="706" font-size="17" fill="#10254F">base_fare</text>
+<text x="394" y="732" font-size="17" fill="#10254F">currency</text>
+</g>
+<g>
+<rect x="860" y="190" width="470" height="552" rx="8" fill="#ffffff" stroke="#10254F" stroke-width="2.2"/>
+<path d="M 868 190 H 1322 Q 1330 190 1330 198 V 238 H 860 V 198 Q 860 190 868 190 Z" fill="#10254F"/>
+<text x="874" y="222" font-size="22" font-weight="700" fill="#ffffff">bookings</text>
+<text x="874" y="258" font-size="17" fill="#10254F">id</text>
+<rect x="1286" y="243" width="34" height="21" rx="4" fill="#D97706"/>
+<text x="1303.0" y="258" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">PK</text>
+<text x="874" y="284" font-size="17" fill="#10254F">booking_ref</text>
+<rect x="1286" y="269" width="34" height="21" rx="4" fill="#8C5BF4"/>
+<text x="1303.0" y="284" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">UQ</text>
+<text x="874" y="310" font-size="17" fill="#10254F">user_id</text>
+<rect x="1286" y="295" width="34" height="21" rx="4" fill="#2363EA"/>
+<text x="1303.0" y="310" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">FK</text>
+<text x="874" y="336" font-size="17" fill="#10254F">flight_id</text>
+<rect x="1286" y="321" width="34" height="21" rx="4" fill="#2363EA"/>
+<text x="1303.0" y="336" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">FK</text>
+<text x="874" y="362" font-size="17" fill="#10254F">passenger_name</text>
+<text x="874" y="388" font-size="17" fill="#10254F">passport_number</text>
+<text x="874" y="414" font-size="17" fill="#10254F">passport_expiry</text>
+<text x="874" y="440" font-size="17" fill="#10254F">nationality</text>
+<text x="874" y="466" font-size="17" fill="#10254F">seats</text>
+<text x="874" y="492" font-size="17" fill="#10254F">total_amount</text>
+<text x="874" y="518" font-size="17" fill="#10254F">currency</text>
+<text x="874" y="544" font-size="17" fill="#10254F">status</text>
+<text x="874" y="570" font-size="17" fill="#10254F">refund_amount</text>
+<text x="874" y="596" font-size="17" fill="#10254F">refund_fee</text>
+<text x="874" y="622" font-size="17" fill="#10254F">refund_ref</text>
+<text x="874" y="648" font-size="17" fill="#10254F">change_count</text>
+<text x="874" y="674" font-size="17" fill="#10254F">change_fee_total</text>
+<text x="874" y="700" font-size="17" fill="#10254F">updated_at</text>
+<text x="874" y="726" font-size="17" fill="#10254F">created_at</text>
+</g>
+<g>
+<rect x="1390" y="240" width="380" height="318" rx="8" fill="#ffffff" stroke="#10254F" stroke-width="2.2"/>
+<path d="M 1398 240 H 1762 Q 1770 240 1770 248 V 288 H 1390 V 248 Q 1390 240 1398 240 Z" fill="#10254F"/>
+<text x="1404" y="272" font-size="22" font-weight="700" fill="#ffffff">payments</text>
+<text x="1404" y="308" font-size="17" fill="#10254F">id</text>
+<rect x="1726" y="293" width="34" height="21" rx="4" fill="#D97706"/>
+<text x="1743.0" y="308" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">PK</text>
+<text x="1404" y="334" font-size="17" fill="#10254F">payment_ref</text>
+<rect x="1726" y="319" width="34" height="21" rx="4" fill="#8C5BF4"/>
+<text x="1743.0" y="334" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">UQ</text>
+<text x="1404" y="360" font-size="17" fill="#10254F">booking_id</text>
+<rect x="1726" y="345" width="34" height="21" rx="4" fill="#2363EA"/>
+<text x="1743.0" y="360" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">FK</text>
+<text x="1404" y="386" font-size="17" fill="#10254F">amount</text>
+<text x="1404" y="412" font-size="17" fill="#10254F">currency</text>
+<text x="1404" y="438" font-size="17" fill="#10254F">method</text>
+<text x="1404" y="464" font-size="17" fill="#10254F">status</text>
+<text x="1404" y="490" font-size="17" fill="#10254F">transaction_ref</text>
+<text x="1404" y="516" font-size="17" fill="#10254F">paid_at</text>
+<text x="1404" y="542" font-size="17" fill="#10254F">created_at</text>
+</g>
+<g>
+<rect x="1390" y="650" width="380" height="214" rx="8" fill="#ffffff" stroke="#10254F" stroke-width="2.2"/>
+<path d="M 1398 650 H 1762 Q 1770 650 1770 658 V 698 H 1390 V 658 Q 1390 650 1398 650 Z" fill="#10254F"/>
+<text x="1404" y="682" font-size="22" font-weight="700" fill="#ffffff">policies</text>
+<text x="1404" y="718" font-size="17" fill="#10254F">id</text>
+<rect x="1726" y="703" width="34" height="21" rx="4" fill="#D97706"/>
+<text x="1743.0" y="718" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">PK</text>
+<text x="1404" y="744" font-size="17" fill="#10254F">slug</text>
+<rect x="1726" y="729" width="34" height="21" rx="4" fill="#8C5BF4"/>
+<text x="1743.0" y="744" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">UQ</text>
+<text x="1404" y="770" font-size="17" fill="#10254F">title</text>
+<text x="1404" y="796" font-size="17" fill="#10254F">summary</text>
+<text x="1404" y="822" font-size="17" fill="#10254F">content</text>
+<text x="1404" y="848" font-size="17" fill="#10254F">updated_at</text>
+</g>
+<rect x="30" y="880" width="1740" height="255" rx="12" fill="#F4F8FF" stroke="#BBD6FF" stroke-width="1.8"/>
+<text x="54" y="918" font-size="22" font-weight="700" fill="#10254F">Extension tables &amp; key rules</text>
+<text x="54" y="948" font-size="16.5" fill="#34455E">• bookings: 1—N per user and per flight; flight deletion restricted while referenced by bookings. booking_ref / refund_ref unique (FM-, RFD-).</text>
+<text x="54" y="972" font-size="16.5" fill="#34455E">• payments: 1—N attempts per booking (failed attempts kept for retry history; paid → refunded on cancellation). Mock/demo checkout only.</text>
+<text x="54" y="996" font-size="16.5" fill="#34455E">• bookings stores passport_number, passport_expiry (valid on/after departure) and nationality, seats 1–4, cabin-based refund fields,</text>
+<text x="54" y="1020" font-size="16.5" fill="#34455E">  and up to 2 flight changes (change_count, change_fee_total).</text>
+<text x="54" y="1044" font-size="16.5" fill="#34455E">• policies: independent public policy-center content (5 seeded documents: refund, flight change, baggage, booking/payment, privacy).</text>
+<text x="54" y="1068" font-size="16.5" fill="#34455E">• Fees: refund First 0% · Business 10% · Premium Economy 20% · Economy 30%; change First $0 · Business $20 · Premium Economy $35 · Economy $50.</text>
+<text x="54" y="1092" font-size="16.5" fill="#34455E">• Physical schema: database/schema.sql + ensureMigrations(). Total: 11 tables in 3NF (8 baseline + bookings, payments, policies).</text>
+</svg>

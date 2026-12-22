@@ -22,13 +22,13 @@
     <text x="330" y="331" text-anchor="middle">Flight Search, Filters &amp; Comparison</text>
 
     <rect x="90" y="370" width="480" height="58" rx="8" fill="#ffffff" stroke="#7DA7D9" stroke-width="1.8"/>
-    <text x="330" y="405" text-anchor="middle">Saved Flights</text>
+    <text x="330" y="405" text-anchor="middle">Saved Flights &amp; My Bookings</text>
 
     <rect x="90" y="444" width="480" height="58" rx="8" fill="#ffffff" stroke="#7DA7D9" stroke-width="1.8"/>
     <text x="330" y="479" text-anchor="middle">Trips, Itinerary &amp; Expenses / Budget</text>
 
     <rect x="90" y="518" width="480" height="58" rx="8" fill="#ffffff" stroke="#7DA7D9" stroke-width="1.8"/>
-    <text x="330" y="553" text-anchor="middle">Traveler Profile</text>
+    <text x="330" y="553" text-anchor="middle">Profile &amp; Policies Center</text>
 
     <rect x="90" y="592" width="480" height="58" rx="8" fill="#ffffff" stroke="#7DA7D9" stroke-width="1.8"/>
     <text x="330" y="627" text-anchor="middle">Administrator Console</text>
@@ -55,13 +55,13 @@
 
     <rect x="710" y="306" width="480" height="84" rx="8" fill="#ffffff" stroke="#7DA7D9" stroke-width="1.8"/>
     <text x="950" y="333" text-anchor="middle" font-weight="700">REST Controllers / Routes</text>
-    <text x="950" y="359" text-anchor="middle" font-size="16.5">auth · flights · saved-flights · trips · activities</text>
-    <text x="950" y="381" text-anchor="middle" font-size="16.5">expenses · profile · admin (catalogue, users, stats)</text>
+    <text x="950" y="359" text-anchor="middle" font-size="16.5">auth · flights · deals / price-calendar · bookings</text>
+    <text x="950" y="381" text-anchor="middle" font-size="16.5">saved-flights · trips · activities · expenses · profile</text>
 
     <rect x="710" y="408" width="480" height="84" rx="8" fill="#ffffff" stroke="#7DA7D9" stroke-width="1.8"/>
     <text x="950" y="435" text-anchor="middle" font-weight="700">Business Services</text>
-    <text x="950" y="461" text-anchor="middle" font-size="16.5">flight search &amp; comparison · budget calculation</text>
-    <text x="950" y="483" text-anchor="middle" font-size="16.5">catalogue validation · user status control</text>
+    <text x="950" y="461" text-anchor="middle" font-size="16.5">flight search/comparison · budget · mock payment</text>
+    <text x="950" y="483" text-anchor="middle" font-size="16.5">refund/change policy · catalogue &amp; user controls</text>
 
     <rect x="710" y="510" width="480" height="58" rx="8" fill="#ffffff" stroke="#7DA7D9" stroke-width="1.8"/>
     <text x="950" y="545" text-anchor="middle">Data Access Layer (parameterized SQL)</text>
@@ -85,12 +85,12 @@
   <text x="1570" y="162" text-anchor="middle" font-size="19" fill="#DDF2E4">SQLite relational database · 3NF</text>
 
   <g font-size="19" fill="#111827">
-    <rect x="1330" y="222" width="480" height="160" rx="8" fill="#ffffff" stroke="#7FB894" stroke-width="1.8"/>
-    <text x="1570" y="252" text-anchor="middle" font-weight="700" font-size="18" fill="#2F6F4A">Account &amp; planning tables</text>
-    <text x="1570" y="284" text-anchor="middle">users · trips · trip_activities</text>
-    <text x="1570" y="310" text-anchor="middle">expenses · saved_flights</text>
-    <text x="1570" y="340" text-anchor="middle" font-size="16" fill="#374151">FK: users 1—N trips / saved_flights</text>
-    <text x="1570" y="364" text-anchor="middle" font-size="16" fill="#374151">trips 1—N activities / expenses</text>
+    <rect x="1330" y="218" width="480" height="168" rx="8" fill="#ffffff" stroke="#7FB894" stroke-width="1.8"/>
+    <text x="1570" y="252" text-anchor="middle" font-weight="700" font-size="17" fill="#2F6F4A">Account, planning &amp; extension tables</text>
+    <text x="1570" y="284" text-anchor="middle" font-size="16.5">users · trips · trip_activities · expenses</text>
+    <text x="1570" y="310" text-anchor="middle" font-size="16.5">saved_flights · bookings · payments · policies</text>
+    <text x="1570" y="340" text-anchor="middle" font-size="15.5" fill="#374151">FK: users 1—N trips / saved_flights / bookings</text>
+    <text x="1570" y="364" text-anchor="middle" font-size="15.5" fill="#374151">trips 1—N activities/expenses · bookings 1—N payments</text>
 
     <rect x="1330" y="398" width="480" height="160" rx="8" fill="#ffffff" stroke="#7FB894" stroke-width="1.8"/>
     <text x="1570" y="428" text-anchor="middle" font-weight="700" font-size="18" fill="#2F6F4A">Flight catalogue tables</text>
@@ -100,10 +100,10 @@
     <text x="1570" y="538" text-anchor="middle" font-size="15.5" fill="#374151">UNIQUE (airline_id, flight_number, departure_at)</text>
 
     <rect x="1330" y="576" width="480" height="50" rx="8" fill="#ffffff" stroke="#7FB894" stroke-width="1.8"/>
-    <text x="1570" y="608" text-anchor="middle" font-size="17.5">Foreign keys ON · CHECK constraints · indexes</text>
+    <text x="1570" y="608" text-anchor="middle" font-size="17.5">11 tables · foreign keys ON · CHECK constraints · triggers</text>
 
     <rect x="1330" y="640" width="480" height="50" rx="8" fill="#ffffff" stroke="#7FB894" stroke-width="1.8"/>
-    <text x="1570" y="672" text-anchor="middle" font-size="17.5">database/schema.sql + seed data (500 flights)</text>
+    <text x="1570" y="672" text-anchor="middle" font-size="17.5">schema.sql + seed (500 flights, policies, demo booking)</text>
   </g>
 
   <rect x="1330" y="706" width="480" height="136" rx="8" fill="#E9F5EE" stroke="#7FB894" stroke-width="1.5"/>
