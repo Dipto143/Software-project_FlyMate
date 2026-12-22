@@ -35,18 +35,60 @@ export default function FlightSearchPage() {
   const [selectedIds, setSelectedIds] = useState([]);
   const [savingId, setSavingId] = useState(null);
   const [calendar, setCalendar] = useState([]);
+  const [fallbackNotice, setFallbackNotice] = useState('');
+
+  const buildFlightParams = (criteria, page, keys) => {
+    const params = { page, limit: 10, sort: criteria.sort || 'departure_asc' };
+    keys.forEach((key) => {
+      if (criteria[key] !== '' && criteria[key] !== null && criteria[key] !== undefined) params[key] = criteria[key];
+    });
+    return params;
+  };
 
   const runSearch = async (criteria, page = 1) => {
     setLoading(true);
     setError('');
     setMessage('');
+    setFallbackNotice('');
     try {
-      const params = { page, limit: 10, sort: criteria.sort || 'departure_asc' };
-      ['origin', 'destination', 'date', 'airline', 'cabinClass', 'maxPrice'].forEach((key) => {
-        if (criteria[key] !== '' && criteria[key] !== null && criteria[key] !== undefined) params[key] = criteria[key];
-      });
-      const { data } = await api.get('/flights', { params });
-      setResults(data.data);
+      const exactParams = buildFlightParams(criteria, page, ['origin', 'destination', 'date', 'airline', 'cabinClass', 'maxPrice']);
+      const { data } = await api.get('/flights', { params: exactParams });
+
+      if (data.data.length > 0 || data.pagination.total > 0) {
+        setResults(data.data);
+        setPagination(data.pagination);
+        setSelectedIds([]);
+        return;
+      }
+
+      // No exact match: first retry with route + date only (relax airline / cabin / max fare)
+      const hasExtraFilters = Boolean(criteria.airline || criteria.cabinClass || criteria.maxPrice !== '');
+      if (hasExtraFilters && criteria.origin && criteria.destination) {
+        const relaxedParams = buildFlightParams(criteria, page, ['origin', 'destination', 'date']);
+        const relaxed = await api.get('/flights', { params: relaxedParams });
+        if (relaxed.data.data.length > 0) {
+          setResults(relaxed.data.data);
+          setPagination(relaxed.data.pagination);
+          setSelectedIds([]);
+          setFallbackNotice(`No exact match for the selected Airline / Cabin class / Max fare filters. Showing all ${relaxed.data.pagination.total} demo flight(s) for ${criteria.origin} → ${criteria.destination} on ${criteria.date} instead.`);
+          return;
+        }
+      }
+
+      // Still empty: show available flights for the same route on other demo dates
+      if (criteria.origin && criteria.destination) {
+        const anyDateParams = { origin: criteria.origin, destination: criteria.destination, page, limit: 10, sort: criteria.sort || 'departure_asc' };
+        const anyDate = await api.get('/flights', { params: anyDateParams });
+        if (anyDate.data.data.length > 0) {
+          setResults(anyDate.data.data);
+          setPagination(anyDate.data.pagination);
+          setSelectedIds([]);
+          setFallbackNotice(`No demo flights found for ${criteria.date || 'the selected date'} on ${criteria.origin} → ${criteria.destination}. Showing ${anyDate.data.pagination.total} available flight(s) on this route across other demo dates — use the price calendar to pick a date.`);
+          return;
+        }
+      }
+
+      setResults([]);
       setPagination(data.pagination);
       setSelectedIds([]);
     } catch (err) {
@@ -195,6 +237,28 @@ export default function FlightSearchPage() {
         </Box>
       </Card>
 
+      {fallbackNotice && (
+        <Alert
+          severity="info"
+          sx={{ mb: 2, borderRadius: 3, background: 'linear-gradient(90deg,#E7EFFF,#E4FAF6)', color: '#10254F' }}
+          action={(
+            <Button
+              color="inherit"
+              size="small"
+              onClick={() => {
+                const next = { ...form, airline: '', cabinClass: '', maxPrice: '' };
+                setForm(next);
+                runSearch(next, 1);
+                loadCalendar(next);
+              }}
+            >
+              Reset airline / cabin / fare
+            </Button>
+          )}
+        >
+          {fallbackNotice}
+        </Alert>
+      )}
       {error && <Alert severity="error" sx={{ mb: 2, borderRadius: 3 }}>{error}</Alert>}
       {message && <Alert severity={message.toLowerCase().includes('could not') || message.includes('up to') || message.includes('at least') ? 'warning' : 'success'} sx={{ mb: 2, borderRadius: 3 }}>{message}</Alert>}
 

@@ -23,7 +23,7 @@ FlyMate is a full-stack web application that helps travelers search and compare 
 - **Frontend:** React 18, Vite, Material UI (MUI 6), React Router, Axios
 - **Backend:** Node.js 20, Express.js 4, JWT (`jsonwebtoken`), bcryptjs, Zod validation, Swagger UI
 - **Database:** SQLite 3 (`better-sqlite3`) with `PRAGMA foreign_keys = ON`, 11 tables in 3NF (8 baseline + bookings/payments + policies), CHECK constraints and date-range triggers
-- **Testing:** Vitest + Supertest (8 unit tests, 20 API test suites / 28 tests, 231 assertions; 26 functional test cases)
+- **Testing:** Vitest + Supertest (8 unit tests, 20 API test suites / 28 tests, 236 assertions; 26 functional test cases)
 
 ## Implemented features (Phase 3 — working app)
 
@@ -112,7 +112,7 @@ FlyMate/
 
 ```bash
 cd backend
-npm test        # 8 unit tests + 20 API test suites (28 tests, 231 assertions), all passing
+npm test        # 8 unit tests + 20 API test suites (28 tests, 236 assertions), all passing
 ```
 
 Frontend production build:
@@ -156,7 +156,7 @@ Status: **Final v1.0 (complete)**.
 | Test Report (16 pages) | `FlyMate_D3_Test_Report.docx` / `FlyMate_D3_Test_Report.pdf` |
 | UI evidence screenshots (1280 × 900) | `docs/screenshots/01_landing_login.jpeg` … `17_change_flight.jpeg` |
 
-Test results: **28/28 automated tests passed** (8 unit tests with 34 assertions + 20 API test suites with 197 assertions), **26/26 functional test cases passed** (TC-01 to TC-26, including demo booking/refund/change and OTA-inspired deals/price calendar/policies), 14/14 functional requirements covered, NFR-04 performance target met (20/20 search requests within 2 s; average 3.3 ms, p95 4.2 ms on 500 seeded flights), 10 bugs logged (3 High fixed, 6 Low fixed, 1 Low accepted limitation), 0 open Critical/High defects. Database `PRAGMA integrity_check` = ok and no foreign key violations.
+Test results: **28/28 automated tests passed** (8 unit tests with 34 assertions + 20 API test suites with 202 assertions), **26/26 functional test cases passed** (TC-01 to TC-26, including demo booking/refund/change and OTA-inspired deals/price calendar/policies), 14/14 functional requirements covered, NFR-04 performance target met (20/20 search requests within 2 s; average 3.3 ms, p95 4.2 ms on 500 seeded flights), 10 bugs logged (3 High fixed, 6 Low fixed, 1 Low accepted limitation), 0 open Critical/High defects. Database `PRAGMA integrity_check` = ok and no foreign key violations.
 
 ### Visual direction
 

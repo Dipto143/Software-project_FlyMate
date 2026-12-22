@@ -95,6 +95,14 @@ describe('TC-05 / TC-06 flight search, filters and comparison', () => {
     expect(none.body.data.length).toBe(0);
     const badDate = await request(app).get('/api/flights?date=bad').set(auth(demoToken));
     expect(badDate.status).toBe(400);
+    // Popular Dhaka -> Nanjing route seeded for the demo date (matches screenshot search)
+    const nkg = await request(app).get('/api/flights?origin=DAC&destination=NKG&date=2026-12-28&airline=CA&cabinClass=Economy&maxPrice=645').set(auth(demoToken));
+    expect(nkg.status).toBe(200);
+    expect(nkg.body.pagination.total).toBe(1);
+    expect(nkg.body.data[0].flightNumber).toBe('CA701');
+    expect(nkg.body.data[0].baseFare).toBe(620);
+    const nkgAll = await request(app).get('/api/flights?origin=DAC&destination=NKG&date=2026-12-28').set(auth(demoToken));
+    expect(nkgAll.body.pagination.total).toBe(3);
   });
 
   it('compares multiple flights and reports currency comparability', async () => {

@@ -259,6 +259,28 @@ export function seedDatabase(db) {
     ['SQ', 'DAC', 'SIN', 'SQ447', '2027-01-03', 23 * 60 + 55, 265, 'Economy', 420.0],
     ['EK', 'DAC', 'DXB', 'EK585', '2027-01-12', 20 * 60 + 15, 340, 'Business', 890.0],
     ['CA', 'PEK', 'DAC', 'CA105', '2027-01-05', 10 * 60 + 0, 390, 'Economy', 665.0],
+    // Popular Dhaka routes for international students (28 Dec 2026 demo date)
+    ['CA', 'DAC', 'NKG', 'CA701', '2026-12-28', 9 * 60 + 15, 505, 'Economy', 620.0],
+    ['MU', 'DAC', 'NKG', 'MU2821', '2026-12-28', 10 * 60 + 30, 490, 'Economy', 598.0],
+    ['CZ', 'DAC', 'NKG', 'CZ6517', '2026-12-28', 13 * 60 + 20, 515, 'Economy', 635.0],
+    ['CA', 'DAC', 'NKG', 'CA703', '2026-12-29', 9 * 60 + 25, 500, 'Economy', 640.0],
+    ['MU', 'DAC', 'PVG', 'MU540', '2026-12-28', 9 * 60 + 40, 345, 'Economy', 530.0],
+    ['CA', 'DAC', 'PVG', 'CA731', '2026-12-28', 14 * 60 + 10, 360, 'Economy', 575.0],
+    ['CZ', 'DAC', 'CAN', 'CZ612', '2026-12-28', 11 * 60 + 5, 350, 'Economy', 560.0],
+    ['CA', 'DAC', 'CAN', 'CA1531', '2026-12-28', 16 * 60 + 20, 370, 'Economy', 590.0],
+    ['CA', 'DAC', 'CTU', 'CA430', '2026-12-28', 10 * 60 + 15, 320, 'Economy', 540.0],
+    ['MU', 'DAC', 'XIY', 'MU2030', '2026-12-28', 12 * 60 + 40, 330, 'Economy', 520.0],
+    ['MU', 'DAC', 'KMG', 'MU5708', '2026-12-28', 14 * 60 + 0, 310, 'Economy', 545.0],
+    ['CA', 'DAC', 'HGH', 'CA715', '2026-12-28', 9 * 60 + 50, 340, 'Economy', 565.0],
+    ['CZ', 'DAC', 'WUH', 'CZ8318', '2026-12-28', 15 * 60 + 10, 325, 'Economy', 550.0],
+    ['CX', 'DAC', 'HKG', 'CX912', '2026-12-28', 8 * 60 + 55, 245, 'Economy', 480.0],
+    ['KE', 'DAC', 'ICN', 'KE654', '2026-12-28', 11 * 60 + 30, 390, 'Economy', 620.0],
+    ['JL', 'DAC', 'NRT', 'JL732', '2026-12-28', 23 * 60 + 10, 410, 'Economy', 780.0],
+    ['MH', 'DAC', 'KUL', 'MH193', '2026-12-28', 10 * 60 + 20, 235, 'Economy', 430.0],
+    ['TG', 'DAC', 'BKK', 'TG322', '2026-12-28', 13 * 60 + 15, 225, 'Economy', 420.0],
+    ['BA', 'DAC', 'LHR', 'BA212', '2026-12-28', 20 * 60 + 5, 680, 'Economy', 980.0],
+    ['CA', 'NKG', 'DAC', 'CA702', '2027-01-05', 10 * 60 + 20, 500, 'Economy', 610.0],
+    ['MU', 'NKG', 'DAC', 'MU2822', '2027-01-05', 12 * 60 + 35, 490, 'Economy', 590.0],
   ];
   const flightIds = {};
   for (const [airline, origin, dest, number, date, depMin, durationMin, cabin, fare] of featured) {
