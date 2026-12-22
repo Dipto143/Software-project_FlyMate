@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="430" viewBox="0 0 760 430" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <linearGradient id="planeBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D9E8FF"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#A9C8FF"/>
+    </linearGradient>
+    <linearGradient id="tealTail" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14B7A5"/>
+      <stop offset="1" stop-color="#00A8C8"/>
+    </linearGradient>
+    <linearGradient id="suitYellow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFC43D"/>
+      <stop offset="1" stop-color="#F97216"/>
+    </linearGradient>
+    <linearGradient id="suitTeal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#37D6C3"/>
+      <stop offset="1" stop-color="#0F8E9E"/>
+    </linearGradient>
+    <linearGradient id="suitPurple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A984FF"/>
+      <stop offset="1" stop-color="#6D3FD6"/>
+    </linearGradient>
+    <linearGradient id="shirtBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3B82F6"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="shirtCoral" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF8A65"/>
+      <stop offset="1" stop-color="#E8590C"/>
+    </linearGradient>
+    <linearGradient id="shirtPurple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9B7BFF"/>
+      <stop offset="1" stop-color="#5B3FD6"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFF3B0"/>
+      <stop offset="1" stop-color="#FFB703"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Sun / glow -->
+  <circle cx="672" cy="74" r="52" fill="url(#sun)" opacity="0.95"/>
+  <circle cx="672" cy="74" r="72" fill="#FFD166" opacity="0.16"/>
+
+  <!-- Clouds -->
+  <g fill="#FFFFFF">
+    <g opacity="0.27">
+      <circle cx="520" cy="52" r="26"/><circle cx="552" cy="42" r="34"/><circle cx="590" cy="54" r="25"/>
+      <rect x="505" y="52" width="102" height="28" rx="14"/>
+    </g>
+    <g opacity="0.20">
+      <circle cx="88" cy="70" r="22"/><circle cx="116" cy="58" r="30"/><circle cx="150" cy="72" r="22"/>
+      <rect x="74" y="70" width="94" height="25" rx="12"/>
+    </g>
+    <g opacity="0.18">
+      <circle cx="608" cy="218" r="20"/><circle cx="632" cy="208" r="26"/><circle cx="660" cy="220" r="19"/>
+      <rect x="596" y="218" width="80" height="21" rx="10"/>
+    </g>
+  </g>
+
+  <!-- Dotted flight trail -->
+  <path d="M 18 356 C 120 300, 140 180, 260 148 C 330 132, 390 140, 452 168" fill="none" stroke="#FFE3C2" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 14" opacity="0.9"/>
+  <path d="M 38 368 C 152 328, 190 228, 288 204" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 12" opacity="0.45"/>
+
+  <!-- Paper plane accent -->
+  <g transform="translate(246 46) rotate(18)">
+    <path d="M 0 18 L 44 0 L 30 34 L 20 22 Z" fill="#FFD166"/>
+    <path d="M 20 22 L 44 0 L 18 16 Z" fill="#F97216"/>
+  </g>
+
+  <!-- Airplane -->
+  <g transform="translate(318 86) rotate(-7)">
+    <!-- far wing -->
+    <path d="M 150 118 L 94 34 C 88 25 98 17 106 24 L 214 108 Z" fill="#C9DCFF" opacity="0.85"/>
+    <!-- tail -->
+    <path d="M 62 112 L 44 36 C 42 25 56 20 65 29 L 120 96 Z" fill="url(#tealTail)"/>
+    <path d="M 70 132 L 10 166 C 2 170 5 178 15 176 L 100 158 Z" fill="#0FA3B1"/>
+    <!-- fuselage -->
+    <path d="M 32 142 C 78 102, 230 82, 342 76 L 414 64 C 438 61 452 78 434 94 L 356 112 C 268 158, 138 178 48 174 C 20 173 12 156 32 142 Z" fill="url(#planeBody)" stroke="#C7DCFF" stroke-width="2"/>
+    <!-- blue stripe -->
+    <path d="M 70 152 C 150 140, 270 116, 414 92 L 428 84 C 300 108, 165 134, 76 156 Z" fill="#2363EA" opacity="0.92"/>
+    <!-- cockpit window -->
+    <path d="M 382 74 C 398 70, 418 68, 430 72 C 426 82, 410 88, 392 92 Z" fill="#10254F"/>
+    <path d="M 396 76 C 406 73, 417 72, 424 74 C 421 80, 411 84, 400 86 Z" fill="#5BC0FF" opacity="0.9"/>
+    <!-- windows -->
+    <g fill="#10254F">
+      <rect x="236" y="104" width="17" height="12" rx="5" transform="rotate(-10 236 104)"/>
+      <rect x="264" y="99" width="17" height="12" rx="5" transform="rotate(-10 264 99)"/>
+      <rect x="292" y="94" width="17" height="12" rx="5" transform="rotate(-10 292 94)"/>
+      <rect x="320" y="89" width="17" height="12" rx="5" transform="rotate(-10 320 89)"/>
+      <rect x="348" y="84" width="17" height="12" rx="5" transform="rotate(-10 348 84)"/>
+    </g>
+    <!-- FlyMate text on fuselage -->
+    <text x="112" y="137" font-size="20" font-weight="800" fill="#10254F" transform="rotate(-9 112 137)">FlyMate</text>
+    <!-- near wing -->
+    <path d="M 214 136 L 250 248 C 253 261 273 264 281 251 L 336 154 C 300 160 256 152 214 136 Z" fill="url(#wing)" stroke="#BBD4FF" stroke-width="1.5"/>
+    <!-- engine -->
+    <rect x="262" y="200" width="42" height="24" rx="12" fill="#10254F" transform="rotate(20 262 200)"/>
+    <rect x="268" y="204" width="16" height="16" rx="8" fill="#5BC0FF" transform="rotate(20 268 204)"/>
+  </g>
+
+  <!-- ============ TRAVELERS WITH LUGGAGE ============ -->
+
+  <!-- Traveler 1 (left woman with yellow suitcase) -->
+  <g>
+    <!-- legs -->
+    <rect x="74" y="336" width="19" height="68" rx="9" fill="#213A6B"/>
+    <rect x="102" y="336" width="19" height="68" rx="9" fill="#1B315C"/>
+    <rect x="70" y="397" width="27" height="13" rx="6" fill="#FFFFFF"/>
+    <rect x="101" y="397" width="27" height="13" rx="6" fill="#F1F6FF"/>
+    <!-- body -->
+    <path d="M 70 294 C 72 278 84 270 98 270 C 114 270 126 280 128 296 L 122 344 L 74 344 Z" fill="url(#shirtBlue)"/>
+    <!-- arm holding luggage handle -->
+    <path d="M 122 296 C 136 302 148 314 156 328" fill="none" stroke="#F2C29B" stroke-width="11" stroke-linecap="round"/>
+    <!-- head -->
+    <circle cx="99" cy="252" r="23" fill="#F6C9A4"/>
+    <path d="M 76 250 C 74 228 92 218 108 224 C 124 230 126 246 121 258 C 112 246 92 242 78 250 Z" fill="#3B2416"/>
+    <circle cx="120" cy="230" r="10" fill="#3B2416"/>
+    <!-- face details -->
+    <circle cx="92" cy="254" r="2.2" fill="#2A1A12"/><circle cx="106" cy="254" r="2.2" fill="#2A1A12"/>
+    <path d="M 94 262 Q 99 267 105 262" fill="none" stroke="#B05A46" stroke-width="2" stroke-linecap="round"/>
+    <!-- neck -->
+    <rect x="93" y="270" width="13" height="8" rx="4" fill="#E7B48D"/>
+    <!-- suitcase yellow -->
+    <rect x="136" y="330" width="62" height="78" rx="10" fill="url(#suitYellow)"/>
+    <rect x="142" y="338" width="50" height="6" rx="3" fill="#FFFFFF" opacity="0.45"/>
+    <rect x="146" y="352" width="8" height="46" rx="4" fill="#FFFFFF" opacity="0.28"/>
+    <!-- suitcase handle -->
+    <path d="M 152 330 L 152 306 Q 152 298 160 298 L 174 298 Q 182 298 182 306 L 182 330" fill="none" stroke="#7A4208" stroke-width="4" stroke-linecap="round"/>
+    <rect x="148" y="296" width="38" height="8" rx="4" fill="#7A4208"/>
+    <!-- wheels -->
+    <circle cx="148" cy="412" r="7" fill="#10254F"/><circle cx="186" cy="412" r="7" fill="#10254F"/>
+    <circle cx="148" cy="412" r="2.5" fill="#C7D6EE"/><circle cx="186" cy="412" r="2.5" fill="#C7D6EE"/>
+    <!-- luggage tag -->
+    <path d="M 166 320 L 171 300" stroke="#FFFFFF" stroke-width="2"/>
+    <rect x="164" y="300" width="16" height="10" rx="3" fill="#FFFFFF" transform="rotate(-12 164 300)"/>
+  </g>
+
+  <!-- Traveler 2 (middle man with backpack & teal suitcase) -->
+  <g>
+    <!-- backpack behind -->
+    <rect x="230" y="280" width="42" height="66" rx="14" fill="#F97216"/>
+    <rect x="238" y="296" width="26" height="22" rx="7" fill="#FFD166"/>
+    <!-- legs -->
+    <rect x="264" y="348" width="20" height="58" rx="9" fill="#3B4A62"/>
+    <rect x="290" y="348" width="20" height="58" rx="9" fill="#2D3B50"/>
+    <rect x="260" y="399" width="29" height="14" rx="6" fill="#FFFFFF"/>
+    <rect x="290" y="399" width="29" height="14" rx="6" fill="#EAF2FF"/>
+    <!-- body hoodie -->
+    <path d="M 256 302 C 258 284 272 276 288 276 C 304 276 318 286 320 304 L 314 354 L 260 354 Z" fill="url(#shirtPurple)"/>
+    <path d="M 280 278 L 294 278 L 300 300 L 288 309 L 275 300 Z" fill="#6D48D8"/>
+    <!-- arm holding passport/ticket -->
+    <path d="M 314 306 C 328 302 342 292 348 280" fill="none" stroke="#C68642" stroke-width="11" stroke-linecap="round"/>
+    <!-- ticket in hand -->
+    <rect x="344" y="256" width="34" height="22" rx="4" fill="#FFFFFF" transform="rotate(-15 344 256)"/>
+    <rect x="348" y="261" width="10" height="12" rx="2" fill="#14B7A5" transform="rotate(-15 348 261)"/>
+    <line x1="363" y1="264" x2="373" y2="261" stroke="#8C5BF4" stroke-width="2"/>
+    <line x1="365" y1="270" x2="375" y2="267" stroke="#2363EA" stroke-width="2"/>
+    <!-- head -->
+    <circle cx="287" cy="256" r="23" fill="#C68642"/>
+    <path d="M 263 252 C 264 230 280 222 296 226 C 311 230 316 246 310 260 C 302 248 286 244 268 250 Z" fill="#221A14"/>
+    <!-- cap brim -->
+    <path d="M 270 238 Q 290 226 310 240 L 318 242 Q 292 250 264 246 Z" fill="#2363EA"/>
+    <circle cx="280" cy="258" r="2.2" fill="#1F130D"/><circle cx="294" cy="258" r="2.2" fill="#1F130D"/>
+    <path d="M 282 266 Q 288 271 294 266" fill="none" stroke="#8C4A32" stroke-width="2" stroke-linecap="round"/>
+    <!-- neck -->
+    <rect x="281" y="274" width="13" height="8" rx="4" fill="#B67637"/>
+    <!-- arm to suitcase -->
+    <path d="M 322 314 C 338 322 348 334 354 346" fill="none" stroke="#C68642" stroke-width="11" stroke-linecap="round"/>
+    <!-- suitcase teal -->
+    <rect x="350" y="348" width="56" height="64" rx="9" fill="url(#suitTeal)"/>
+    <rect x="356" y="356" width="44" height="5" rx="2.5" fill="#FFFFFF" opacity="0.45"/>
+    <rect x="359" y="368" width="7" height="34" rx="3.5" fill="#FFFFFF" opacity="0.25"/>
+    <path d="M 364 348 L 364 328 Q 364 320 372 320 L 384 320 Q 392 320 392 328 L 392 348" fill="none" stroke="#0A5560" stroke-width="4" stroke-linecap="round"/>
+    <rect x="360" y="318" width="36" height="7" rx="3.5" fill="#0A5560"/>
+    <circle cx="360" cy="415" r="6.5" fill="#10254F"/><circle cx="396" cy="415" r="6.5" fill="#10254F"/>
+    <circle cx="360" cy="415" r="2.2" fill="#C7D6EE"/><circle cx="396" cy="415" r="2.2" fill="#C7D6EE"/>
+  </g>
+
+  <!-- Traveler 3 (right woman with purple suitcase, waving) -->
+  <g>
+    <!-- legs -->
+    <rect x="468" y="340" width="17" height="60" rx="8" fill="#2E3A5C"/>
+    <rect x="492" y="340" width="17" height="60" rx="8" fill="#232F4E"/>
+    <rect x="463" y="397" width="26" height="12" rx="6" fill="#FFFFFF"/>
+    <rect x="491" y="397" width="26" height="12" rx="6" fill="#EDF4FF"/>
+    <!-- coat -->
+    <path d="M 456 302 C 458 284 472 274 488 274 C 504 274 518 284 520 302 L 514 350 L 460 350 Z" fill="url(#shirtCoral)"/>
+    <!-- arm waving up -->
+    <path d="M 512 294 C 526 278 534 258 536 240" fill="none" stroke="#F2C29B" stroke-width="10.5" stroke-linecap="round"/>
+    <circle cx="536" cy="233" r="7" fill="#F2C29B"/>
+    <!-- head -->
+    <circle cx="488" cy="253" r="22" fill="#F2C29B"/>
+    <path d="M 464 248 C 464 224 482 216 498 222 C 514 228 518 246 512 262 C 508 248 496 240 480 242 C 474 244 470 250 466 262 Z" fill="#6B3A1E"/>
+    <path d="M 466 262 Q 460 286 470 300 L 480 292 Q 474 276 476 256 Z" fill="#6B3A1E"/>
+    <circle cx="480" cy="255" r="2.2" fill="#2A1A12"/><circle cx="494" cy="255" r="2.2" fill="#2A1A12"/>
+    <path d="M 481 263 Q 487 268 493 263" fill="none" stroke="#C05A52" stroke-width="2" stroke-linecap="round"/>
+    <rect x="482" y="272" width="12" height="8" rx="4" fill="#E7B48D"/>
+    <!-- arm to suitcase -->
+    <path d="M 464 304 C 450 320 444 336 440 350" fill="none" stroke="#F2C29B" stroke-width="10.5" stroke-linecap="round"/>
+    <!-- scarf -->
+    <path d="M 476 275 Q 488 284 500 275 L 504 286 Q 488 294 472 286 Z" fill="#FFD166"/>
+    <!-- suitcase purple -->
+    <rect x="404" y="350" width="55" height="62" rx="9" fill="url(#suitPurple)"/>
+    <rect x="410" y="358" width="43" height="5" rx="2.5" fill="#FFFFFF" opacity="0.45"/>
+    <rect x="413" y="370" width="7" height="33" rx="3.5" fill="#FFFFFF" opacity="0.25"/>
+    <path d="M 418 350 L 418 330 Q 418 322 426 322 L 437 322 Q 445 322 445 330 L 445 350" fill="none" stroke="#3D248A" stroke-width="4" stroke-linecap="round"/>
+    <rect x="414" y="320" width="35" height="7" rx="3.5" fill="#3D248A"/>
+    <circle cx="414" cy="415" r="6.5" fill="#10254F"/><circle cx="449" cy="415" r="6.5" fill="#10254F"/>
+    <circle cx="414" cy="415" r="2.2" fill="#C7D6EE"/><circle cx="449" cy="415" r="2.2" fill="#C7D6EE"/>
+  </g>
+
+  <!-- Ground shadow / line -->
+  <ellipse cx="302" cy="423" rx="288" ry="7" fill="#0A1E42" opacity="0.18"/>
+</svg>
