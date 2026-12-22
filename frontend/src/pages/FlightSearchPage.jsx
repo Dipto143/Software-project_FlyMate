@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Alert, Box, Button, Card, Checkbox, Chip, MenuItem, Table, TableBody, TableCell,
+  Alert, Box, Button, Card, Checkbox, Chip, IconButton, MenuItem, Table, TableBody, TableCell,
   TableContainer, TableHead, TableRow, TextField, Typography,
 } from '@mui/material';
 import api, { getApiError } from '../api/client.js';
@@ -139,6 +139,14 @@ export default function FlightSearchPage() {
     loadCalendar(next);
   };
 
+  const swapRoute = () => {
+    if (!form.origin || !form.destination) return;
+    const next = { ...form, origin: form.destination, destination: form.origin };
+    setForm(next);
+    runSearch(next, 1);
+    loadCalendar(next);
+  };
+
   const handleSearch = (e) => {
     e.preventDefault();
     runSearch(form, 1);
@@ -184,8 +192,31 @@ export default function FlightSearchPage() {
 
       <Card sx={{ p: 2, mb: 2.5, borderTop: '5px solid #2363EA', background: 'linear-gradient(135deg, #E7F0FF 0%, #FFFFFF 65%, #E8FAF6 100%)' }}>
         <Box component="form" onSubmit={handleSearch} sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 1.2, alignItems: 'end' }}>
-          <AirportAutocomplete label="Origin" airports={airports} value={form.origin} onChange={(code) => setForm({ ...form, origin: code })} />
-          <AirportAutocomplete label="Destination" airports={airports} value={form.destination} onChange={(code) => setForm({ ...form, destination: code })} />
+          <Box sx={{ gridColumn: 'span 2', display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) auto minmax(0, 1fr)', gap: 1, alignItems: 'end', minWidth: 0 }}>
+            <AirportAutocomplete label="Origin" airports={airports} value={form.origin} onChange={(code) => setForm({ ...form, origin: code })} />
+            <IconButton
+              onClick={swapRoute}
+              disabled={!form.origin || !form.destination}
+              aria-label="Swap origin and destination"
+              title="Swap origin & destination"
+              sx={{
+                width: 36, height: 36, mb: '1px',
+                border: '2px solid #FFFFFF',
+                background: 'linear-gradient(135deg, #2363EA 0%, #14B7A5 100%)',
+                color: '#FFFFFF',
+                boxShadow: '0 4px 12px rgba(35,99,234,0.32)',
+                transition: 'transform .25s ease, background .25s ease',
+                '&:hover': {
+                  background: 'linear-gradient(135deg, #F97216 0%, #8C5BF4 100%)',
+                  transform: 'rotate(180deg)',
+                },
+                '&.Mui-disabled': { background: '#CBD5E1', color: '#FFFFFF', border: '2px solid #E2E8F0' },
+              }}
+            >
+              <span style={{ fontSize: 20, fontWeight: 900, lineHeight: 1 }}>⇄</span>
+            </IconButton>
+            <AirportAutocomplete label="Destination" airports={airports} value={form.destination} onChange={(code) => setForm({ ...form, destination: code })} />
+          </Box>
           <TextField label="Departure date" type="date" InputLabelProps={{ shrink: true }} value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} />
           <TextField select label="Airline" value={form.airline} onChange={(e) => setForm({ ...form, airline: e.target.value })}>
             <MenuItem value="">Any airline</MenuItem>
