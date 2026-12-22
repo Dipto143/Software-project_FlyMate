@@ -32,7 +32,7 @@ export default function LandingPage() {
   }, [initializing, user]);
 
   if (initializing) return <LoadingBox label="Loading FlyMate…" />;
-  if (user) return <Navigate to={user.role === 'admin' ? '/admin' : '/flights'} replace />;
+  if (user) return <Navigate to={user.role === 'admin' ? '/admin' : (sessionStorage.getItem('flymate_quick_search') ? '/flights' : '/home')} replace />;
 
   const submitLogin = async (e) => {
     e.preventDefault();
@@ -40,7 +40,8 @@ export default function LandingPage() {
     setBusy(true);
     try {
       const loggedIn = await login(loginForm.email, loginForm.password);
-      navigate(loggedIn.role === 'admin' ? '/admin' : '/flights');
+      const hasQuickSearch = Boolean(sessionStorage.getItem('flymate_quick_search'));
+      navigate(loggedIn.role === 'admin' ? '/admin' : (hasQuickSearch ? '/flights' : '/home'));
     } catch (err) {
       setError(getApiError(err, 'Login failed'));
     } finally { setBusy(false); }

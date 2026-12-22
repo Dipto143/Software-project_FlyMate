@@ -8,6 +8,7 @@ import SavedFlightsPage from './pages/SavedFlightsPage.jsx';
 import TripsPage from './pages/TripsPage.jsx';
 import ExpensesPage from './pages/ExpensesPage.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
+import TravelerHomePage from './pages/TravelerHomePage.jsx';
 import BookingPage from './pages/BookingPage.jsx';
 import MyBookingsPage from './pages/MyBookingsPage.jsx';
 import ChangeFlightPage from './pages/ChangeFlightPage.jsx';
@@ -27,6 +28,7 @@ export default function App() {
 
       <Route element={<ProtectedRoute />}>
         <Route element={<Layout />}>
+          <Route path="/home" element={<TravelerHomePage />} />
           <Route path="/flights" element={<FlightSearchPage />} />
           <Route path="/flights/compare" element={<ComparePage />} />
           <Route path="/saved" element={<SavedFlightsPage />} />

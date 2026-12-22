@@ -6,6 +6,7 @@ import {
 import { useAuth } from '../contexts/AuthContext.jsx';
 
 const TRAVELER_NAV = [
+  { to: '/home', label: 'Home', icon: '🏠', end: true },
   { to: '/flights', label: 'Search Flights', icon: '✈️' },
   { to: '/saved', label: 'Saved Flights', icon: '🔖' },
   { to: '/bookings', label: 'My Bookings', icon: '🎫' },
@@ -45,7 +46,7 @@ export default function Layout() {
     <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <AppBar position="sticky" elevation={0} sx={{ background: 'linear-gradient(90deg, #10254F 0%, #2363EA 38%, #14B7A5 72%, #8C5BF4 100%)', color: '#fff', boxShadow: '0 8px 24px rgba(35,99,234,0.28)' }}>
         <Toolbar sx={{ minHeight: 64, px: 3, gap: 2 }}>
-          <Link to={isAdmin ? '/admin' : '/flights'} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <Link to={isAdmin ? '/admin' : '/home'} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <Box sx={{ width: 34, height: 34, borderRadius: 2.5, background: 'linear-gradient(135deg, #F97216, #FFD166)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, boxShadow: '0 4px 10px rgba(0,0,0,0.2)' }}>✈️</Box>
             <Typography component="span" sx={{ fontSize: 25, fontWeight: 900, letterSpacing: '-0.4px', color: '#FFFFFF' }}>
               FlyMate
