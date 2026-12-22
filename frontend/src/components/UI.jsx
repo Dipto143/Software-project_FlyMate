@@ -6,16 +6,19 @@ import {
 export function PageHeader({ title, subtitle, action }) {
   return (
     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 2, mb: 2.5 }}>
-      <Box>
-        <Typography variant="h4" sx={{ fontSize: 25, fontWeight: 800, color: '#0F294D', lineHeight: 1.2 }}>{title}</Typography>
-        {subtitle && <Typography sx={{ fontSize: 13, color: '#64748B', mt: 0.5 }}>{subtitle}</Typography>}
+      <Box sx={{ display: 'flex', alignItems: 'stretch', gap: 1.5, minWidth: 0 }}>
+        <Box sx={{ width: 6, borderRadius: 99, flexShrink: 0, background: 'linear-gradient(180deg, #2363EA 0%, #14B7A5 52%, #8C5BF4 100%)', boxShadow: '0 3px 10px rgba(35,99,234,0.25)' }} />
+        <Box>
+          <Typography variant="h4" sx={{ fontSize: 25, fontWeight: 800, color: '#10254F', lineHeight: 1.2 }}>{title}</Typography>
+          {subtitle && <Typography sx={{ fontSize: 13, color: '#586B86', mt: 0.5 }}>{subtitle}</Typography>}
+        </Box>
       </Box>
       {action && <Box sx={{ flexShrink: 0 }}>{action}</Box>}
     </Box>
   );
 }
 
-export function StatCard({ label, value, sub, color = '#287DFA', bg = '#F5FAFF', icon }) {
+export function StatCard({ label, value, sub, color = '#2363EA', bg = '#F5FAFF', icon }) {
   return (
     <Card sx={{ border: 'none', borderTop: `5px solid ${color}`, background: `linear-gradient(180deg, ${bg}, #fff)`, height: '100%' }}>
       <CardContent sx={{ p: 2.2, '&:last-child': { pb: 2.2 } }}>
@@ -52,7 +55,7 @@ export function EmptyState({ title, subtitle, action }) {
   return (
     <Box sx={{ textAlign: 'center', py: 7, px: 2 }}>
       <Typography sx={{ fontSize: 38, mb: 1 }}>🧭</Typography>
-      <Typography sx={{ fontSize: 16, fontWeight: 800, color: '#0F294D' }}>{title}</Typography>
+      <Typography sx={{ fontSize: 16, fontWeight: 800, color: '#10254F' }}>{title}</Typography>
       {subtitle && <Typography sx={{ fontSize: 13, color: '#64748B', mt: 0.5, mb: 2 }}>{subtitle}</Typography>}
       {action}
     </Box>
@@ -62,7 +65,7 @@ export function EmptyState({ title, subtitle, action }) {
 export function ConfirmDialog({ open, title, content, onConfirm, onCancel, confirmLabel = 'Delete', loading = false, color = 'error' }) {
   return (
     <Dialog open={open} onClose={loading ? undefined : onCancel} maxWidth="xs" fullWidth>
-      <DialogTitle sx={{ fontWeight: 800, color: '#0F294D' }}>{title}</DialogTitle>
+      <DialogTitle sx={{ fontWeight: 800, color: '#10254F' }}>{title}</DialogTitle>
       <DialogContent>
         <Typography sx={{ fontSize: 13.5, color: '#475569' }}>{content}</Typography>
       </DialogContent>

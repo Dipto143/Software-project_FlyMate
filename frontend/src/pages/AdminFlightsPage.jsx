@@ -116,7 +116,7 @@ export default function AdminFlightsPage() {
   };
 
   const cabinColor = (cabin) => {
-    const map = { Economy: ['#E6F0FF', '#1F4E9C'], 'Premium Economy': ['#E6F9FF', '#0E7490'], Business: ['#FFF0D5', '#A15C07'], First: ['#FFE1E9', '#BE185D'] };
+    const map = { Economy: ['#E6F0FF', '#1F4E9C'], 'Premium Economy': ['#E7F8FF', '#0E7F8C'], Business: ['#FFF0D5', '#A15C07'], First: ['#FFE1E9', '#BE185D'] };
     const [bgcolor, color] = map[cabin] || map.Economy;
     return <Chip label={cabin} size="small" sx={{ bgcolor, color, fontSize: 10.5 }} />;
   };
@@ -200,7 +200,7 @@ export default function AdminFlightsPage() {
 
         <Card sx={{ p: 2 }}>
           <Box component="form" onSubmit={submit}>
-            <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#0F294D' }}>{editingId ? 'Edit flight' : 'Add flight'}</Typography>
+            <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#10254F' }}>{editingId ? 'Edit flight' : 'Add flight'}</Typography>
             <Typography sx={{ fontSize: 12, color: '#64748B', mt: 0.3, mb: 1.4 }}>Demo catalogue record · times are UTC</Typography>
             {formError && <Alert severity="error" sx={{ mb: 1.5, fontSize: 12 }}>{formError}</Alert>}
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.2 }}>

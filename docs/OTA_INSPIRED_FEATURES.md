@@ -8,12 +8,12 @@
 
 | Area | Addition |
 | --- | --- |
-| Landing page | Dynamic bright blue/cyan/orange high-contrast OTA-style palette; **Popular flight deals** strips (6 demo routes with lowest sample fare); **Help & Policies** link |
+| Landing page | Colourful blue/teal/green/purple/orange high-contrast palette matching the training requirement deck; **Popular flight deals** strips (6 demo routes with lowest sample fare); **Help & Policies** link |
 | Flight search | **Price calendar** (next 7 days, lowest demo fare per day, click a date to search); orange **Book** CTA |
 | Policy center | New public page `/policies` and API (`policies` table with 5 seeded policies) |
 | Refund policy | Cabin-based mock refund fees: First 0%, Business 10%, Premium Economy 20%, Economy 30%; refund reference `RFD-…` |
 | Flight change | Confirmed demo bookings can switch to another flight on the same route/currency, up to 2 changes, cabin-based change fee; new page `/bookings/:id/change` |
-| Visual design | Modern OTA-style dynamic contrast: deep navy `#0F294D`, bright blue `#287DFA`, cyan `#00A8E8`, warm orange `#FF7A00` CTA, vivid radial-gradient background, high-contrast tables/cards/buttons |
+| Visual design | Requirement-deck-inspired multi-accent contrast: blue `#2363EA`, teal `#14B7A5`, green `#0FBA82`, purple `#8C5BF4`, orange `#F97216`, deep navy text `#10254F`, radial blue/purple/teal/peach background wash, gradient page-title bars, high-contrast tables/cards/buttons |
 | Database | 11 application tables total: baseline 8 + `bookings`, `payments` + `policies`; booking columns for refund/change added via schema + migration helper |
 | API | 53 total endpoints (baseline 41 + booking extension 5 + policies 2 + deals 1 + price calendar 1 + refund 1 + change options 1 + change 1) |
 | Tests | 28 automated tests (8 unit + 20 API suites, 231 assertions) all pass; functional test cases TC-24–TC-26 added (26 total) |
@@ -63,16 +63,20 @@ Example: Economy booking total $680 → fee $204 → mock refund $476 (`RFD-XXXX
 | `/bookings/:id/change` | Change Flight | Alternative flights, fees, new total, policy panel and confirm dialog |
 | `/bookings/:id/pay` | Payment/Receipt | Booking confirmed view includes refund estimate and Change flight action |
 
-## 5. Colour system — dynamic high-contrast OTA-inspired palette
+## 5. Colour system — colourful requirement-deck palette
 
 | Token | Hex | Usage |
 | --- | --- | --- |
-| Deep navy | `#0F294D` | Primary text/headings, gradient start |
-| Travel blue | `#287DFA` | Primary actions, links, table headers, gradients |
-| Sky cyan | `#00A8E8` | Gradient highlight, info badges, secondary accents |
-| Warm orange CTA | `#FF7A00` / `#D9480F` | Book/Pay secondary buttons, deals, policy highlights |
-| Success green | `#00A870` | Confirmed status, positive amounts |
-| Page wash | radial blue → warm peach → aqua on `#F4F8FF` | Bright dynamic background like a modern OTA homepage |
+| Deep navy | `#10254F` | Headings, primary text, gradient start |
+| Bright blue | `#2363EA` | Primary buttons/links, active navigation, table header tint |
+| Teal | `#14B7A5` | Info highlights, accent bars, gradient stops |
+| Green | `#0FBA82` | Success/confirmed states, positive amounts |
+| Purple | `#8C5BF4` | Policy/baggage accents, stat cards, gradient accents |
+| Orange CTA | `#F97216` / `#E8590C` | Book/Pay secondary CTAs, deals, warnings, price calendar |
+| Red | `#EF4444` | Destructive/error states, one dashboard stat |
+| Page wash | radial blue → purple → teal → peach on `#F3F7FF` | Soft wavy multi-colour background like the training slides |
+
+Page headers also include a vertical gradient accent bar (blue → teal → purple), and policy/booking/expense cards use distinct colour-coded top borders and tinted backgrounds.
 
 Implemented in `frontend/src/theme.js` and `frontend/src/index.css`; the previous navy/violet palette was replaced across all pages with blue/cyan/orange equivalents.
 
@@ -81,5 +85,5 @@ Implemented in `frontend/src/theme.js` and `frontend/src/index.css`; the previou
 - Unit tests `UT-07` (refund calculation) and `UT-08` (change fee/total/limit) added.
 - API tests `TC-24` (policies, deals, price calendar), `TC-25` (refund policy), `TC-26` (flight change policy) added.
 - Updated D-3 report reflects 28 automated tests and 26 functional test cases.
-- New screenshots: `docs/screenshots/15_policies.jpeg`, `17_change_flight.jpeg`; refreshed all app screens with the new blue/cyan/orange palette (`01` … `17`).
+- New screenshots: `docs/screenshots/15_policies.jpeg`, `17_change_flight.jpeg`; refreshed all app screens with the new blue/teal/green/purple/orange requirement-deck palette (`01` … `17`).
 - Run: `cd backend && npm test` → 28 passing.

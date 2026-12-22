@@ -3,41 +3,47 @@ html, body, #root { margin: 0; min-height: 100%; }
 body {
   font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif;
   background:
-    radial-gradient(circle at 8% 0%, #D6EBFF 0%, rgba(214,235,255,0) 40%),
-    radial-gradient(circle at 94% 10%, #FFE8CF 0%, rgba(255,232,207,0) 38%),
-    radial-gradient(circle at 55% 100%, #DDFBFF 0%, rgba(221,251,255,0) 42%),
-    #F4F8FF;
+    radial-gradient(circle at 8% 0%, #D6E4FF 0%, rgba(214,228,255,0) 42%),
+    radial-gradient(circle at 94% 8%, #EBE2FF 0%, rgba(235,226,255,0) 38%),
+    radial-gradient(circle at 96% 92%, #D3F8F0 0%, rgba(211,248,240,0) 40%),
+    radial-gradient(circle at 4% 100%, #FFEAD3 0%, rgba(255,234,211,0) 38%),
+    #F3F7FF;
   background-attachment: fixed;
-  color: #0F294D;
+  color: #10254F;
   min-width: 960px;
 }
 a { color: inherit; text-decoration: none; }
-::selection { background: #CBE6FF; }
+::selection { background: #C7DBFF; }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
-::-webkit-scrollbar-thumb { background: #BED6F2; border-radius: 10px; }
+::-webkit-scrollbar-thumb { background: #B9D1F2; border-radius: 10px; }
 ::-webkit-scrollbar-track { background: transparent; }
 .brand-gradient {
-  background: linear-gradient(90deg, #0F294D 0%, #287DFA 50%, #00A8E8 100%);
+  background: linear-gradient(90deg, #10254F 0%, #2363EA 42%, #14B7A5 78%, #8C5BF4 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 .hero-bg {
-  background: linear-gradient(135deg, #E6F3FF 0%, #F1FBFF 48%, #FFF3E3 100%);
+  background:
+    radial-gradient(circle at 12% 12%, rgba(35,99,234,.16) 0%, transparent 38%),
+    radial-gradient(circle at 88% 14%, rgba(140,91,244,.14) 0%, transparent 36%),
+    radial-gradient(circle at 78% 92%, rgba(20,183,165,.16) 0%, transparent 40%),
+    radial-gradient(circle at 10% 96%, rgba(249,114,22,.13) 0%, transparent 36%),
+    linear-gradient(135deg, #E8F1FF 0%, #F4F9FF 38%, #E9FBF7 72%, #FFF2E5 100%);
 }
 .gradient-btn {
-  background: linear-gradient(135deg, #0F294D 0%, #287DFA 55%, #00A8E8 100%) !important;
+  background: linear-gradient(135deg, #10254F 0%, #2363EA 55%, #3A82F4 100%) !important;
   color: #fff !important;
-  box-shadow: 0 6px 16px rgba(40, 125, 250, 0.28);
+  box-shadow: 0 6px 16px rgba(35, 99, 234, 0.30);
 }
-.gradient-btn:hover { filter: brightness(1.06); box-shadow: 0 8px 22px rgba(40, 125, 250, 0.34); }
+.gradient-btn:hover { filter: brightness(1.06); box-shadow: 0 8px 22px rgba(35, 99, 234, 0.36); }
 .card-hover { transition: transform .15s ease, box-shadow .15s ease; }
-.card-hover:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(15, 41, 77, .13); }
+.card-hover:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(16, 37, 79, .14); }
 .side-active {
-  background: linear-gradient(90deg, #E3F2FF 0%, #E0FAFF 100%) !important;
-  color: #0F294D !important;
-  box-shadow: inset 4px 0 0 #287DFA;
+  background: linear-gradient(90deg, #E7EFFF 0%, #E8F8FF 55%, #EEE7FF 100%) !important;
+  color: #10254F !important;
+  box-shadow: inset 4px 0 0 #2363EA;
   font-weight: 700 !important;
 }
-.side-active .MuiListItemIcon-root { color: #287DFA; }
+.side-active .MuiListItemIcon-root { color: #2363EA; }
 .mono { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; }

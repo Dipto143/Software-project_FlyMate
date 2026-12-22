@@ -120,10 +120,10 @@ export default function BookingPage() {
   const total = booking ? booking.totalAmount : (currentFlight ? currentFlight.baseFare * Number(form.seats || 1) : 0);
 
   const FlightSummary = currentFlight ? (
-    <Card sx={{ borderTop: '4px solid #287DFA' }}>
+    <Card sx={{ borderTop: '4px solid #2363EA' }}>
       <CardContent>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1.5 }}>
-          <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#0F294D' }}>Flight summary (Demo data)</Typography>
+          <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#10254F' }}>Flight summary (Demo data)</Typography>
           <Chip label={currentFlight.cabinClass} size="small" sx={{ bgcolor: '#E6F0FF', color: '#1F4E9C' }} />
         </Box>
         <Typography sx={{ fontSize: 18, fontWeight: 800 }}>{currentFlight.airline.name} · {currentFlight.flightNumber}</Typography>
@@ -135,7 +135,7 @@ export default function BookingPage() {
             <Typography sx={{ fontSize: 11, color: '#64748B', fontWeight: 700 }}>Departure</Typography>
             <Typography sx={{ fontSize: 13.5, fontWeight: 800 }}>{formatDate(currentFlight.departureAt)} · {formatTime(currentFlight.departureAt)}</Typography>
           </Box>
-          <Box sx={{ p: 1.4, borderRadius: 2.5, bgcolor: '#F2FBFF' }}>
+          <Box sx={{ p: 1.4, borderRadius: 2.5, bgcolor: '#F4F8FF' }}>
             <Typography sx={{ fontSize: 11, color: '#64748B', fontWeight: 700 }}>Arrival</Typography>
             <Typography sx={{ fontSize: 13.5, fontWeight: 800 }}>{formatDate(currentFlight.arrivalAt)} · {formatTime(currentFlight.arrivalAt)}</Typography>
           </Box>
@@ -146,7 +146,7 @@ export default function BookingPage() {
         </Box>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <Typography sx={{ fontSize: 12.5, color: '#64748B' }}>Base fare per seat</Typography>
-          <Typography sx={{ fontSize: 18, fontWeight: 800, color: '#0F294D' }}>{formatCurrency(currentFlight.baseFare, currentFlight.currency)}</Typography>
+          <Typography sx={{ fontSize: 18, fontWeight: 800, color: '#10254F' }}>{formatCurrency(currentFlight.baseFare, currentFlight.currency)}</Typography>
         </Box>
       </CardContent>
     </Card>
@@ -164,9 +164,9 @@ export default function BookingPage() {
             {FlightSummary}
             <Card sx={{ borderTop: '5px solid #10B981' }}>
               <CardContent>
-                <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#0F294D', mb: 1.2 }}>Booking receipt (Demo)</Typography>
+                <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#10254F', mb: 1.2 }}>Booking receipt (Demo)</Typography>
                 <Typography sx={{ fontSize: 12.5, color: '#64748B' }}>Booking reference</Typography>
-                <Typography sx={{ fontSize: 20, fontWeight: 900, color: '#0F294D', letterSpacing: '.04em', mb: 1.2 }}>{booking.bookingRef}</Typography>
+                <Typography sx={{ fontSize: 20, fontWeight: 900, color: '#10254F', letterSpacing: '.04em', mb: 1.2 }}>{booking.bookingRef}</Typography>
                 <Typography sx={{ fontSize: 13 }}><b>Passenger:</b> {booking.passengerName}</Typography>
                 <Typography sx={{ fontSize: 13 }}><b>Seats:</b> {booking.seats}</Typography>
                 <Typography sx={{ fontSize: 13 }}><b>Total:</b> {formatCurrency(booking.totalAmount, booking.currency)}</Typography>
@@ -220,7 +220,7 @@ export default function BookingPage() {
           <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 360px', gap: 2, alignItems: 'start' }}>
             {FlightSummary}
             <Card><CardContent>
-              <Typography sx={{ fontSize: 14, fontWeight: 800, color: '#0F294D', mb: 1 }}>Booking details</Typography>
+              <Typography sx={{ fontSize: 14, fontWeight: 800, color: '#10254F', mb: 1 }}>Booking details</Typography>
               <Typography sx={{ fontSize: 13 }}><b>Reference:</b> {booking.bookingRef}</Typography>
               <Typography sx={{ fontSize: 13 }}><b>Passenger:</b> {booking.passengerName} · {booking.seats} seat(s)</Typography>
               <Typography sx={{ fontSize: 13 }}><b>Total:</b> {formatCurrency(booking.totalAmount, booking.currency)}</Typography>
@@ -253,7 +253,7 @@ export default function BookingPage() {
             {FlightSummary}
             <Card>
               <CardContent>
-                <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#0F294D', mb: 1.2 }}>Booking summary</Typography>
+                <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#10254F', mb: 1.2 }}>Booking summary</Typography>
                 <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 0.8, fontSize: 13 }}>
                   <Typography sx={{ fontSize: 13 }}><b>Passenger:</b> {booking.passengerName}</Typography>
                   <Typography sx={{ fontSize: 13 }}><b>Seats:</b> {booking.seats}</Typography>
@@ -263,16 +263,16 @@ export default function BookingPage() {
               </CardContent>
             </Card>
           </Box>
-          <Card sx={{ p: 2.4, borderTop: '5px solid #00A8E8' }}>
+          <Card sx={{ p: 2.4, borderTop: '5px solid #14B7A5' }}>
             <Box component="form" onSubmit={submitPayment}>
-              <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#0F294D' }}>Mock payment method</Typography>
+              <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#10254F' }}>Mock payment method</Typography>
               <Typography sx={{ fontSize: 12, color: '#64748B', mt: 0.3, mb: 1.5 }}>Simulated checkout for project demonstration.</Typography>
               <TextField select fullWidth label="Payment method" value={method} onChange={(e) => setMethod(e.target.value)}>
                 {METHODS.map((m) => <MenuItem key={m.value} value={m.value}>{m.label}</MenuItem>)}
               </TextField>
-              <Box sx={{ p: 1.5, mt: 1.5, borderRadius: 2.5, bgcolor: '#F2FBFF', border: '1px solid #E5DBFF' }}>
-                <Typography sx={{ fontSize: 11, fontWeight: 800, color: '#0E7490', textTransform: 'uppercase', letterSpacing: '.05em' }}>Amount to pay (mock)</Typography>
-                <Typography sx={{ fontSize: 25, fontWeight: 900, color: '#0E7490' }}>{formatCurrency(total, booking.currency)}</Typography>
+              <Box sx={{ p: 1.5, mt: 1.5, borderRadius: 2.5, bgcolor: '#F4F8FF', border: '1px solid #E5DBFF' }}>
+                <Typography sx={{ fontSize: 11, fontWeight: 800, color: '#0E7F8C', textTransform: 'uppercase', letterSpacing: '.05em' }}>Amount to pay (mock)</Typography>
+                <Typography sx={{ fontSize: 25, fontWeight: 900, color: '#0E7F8C' }}>{formatCurrency(total, booking.currency)}</Typography>
               </Box>
               <FormControlLabel
                 sx={{ mt: 1.2 }}
@@ -315,9 +315,9 @@ export default function BookingPage() {
         {error && <Alert severity="error" sx={{ mb: 2, borderRadius: 3 }}>{error}</Alert>}
         <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 360px', gap: 2, alignItems: 'start' }}>
           {FlightSummary}
-          <Card sx={{ p: 2.4, borderTop: '5px solid #287DFA' }}>
+          <Card sx={{ p: 2.4, borderTop: '5px solid #2363EA' }}>
             <Box component="form" onSubmit={submitBooking}>
-              <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#0F294D' }}>Passenger details</Typography>
+              <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#10254F' }}>Passenger details</Typography>
               <Typography sx={{ fontSize: 12, color: '#64748B', mt: 0.3, mb: 1.5 }}>Up to 4 seats per demo booking.</Typography>
               <TextField label="Passenger full name" required fullWidth value={form.passengerName} onChange={(e) => setForm({ ...form, passengerName: e.target.value })} sx={{ mb: 1.5 }} />
               <TextField select label="Seats" fullWidth value={form.seats} onChange={(e) => setForm({ ...form, seats: e.target.value })} sx={{ mb: 1.5 }}>
@@ -325,7 +325,7 @@ export default function BookingPage() {
               </TextField>
               <Box sx={{ p: 1.6, borderRadius: 2.5, bgcolor: '#F6FAFF', border: '1px solid #D8E7FB', mb: 1.6 }}>
                 <Typography sx={{ fontSize: 11, fontWeight: 800, color: '#1F4E9C', textTransform: 'uppercase', letterSpacing: '.05em' }}>Estimated total</Typography>
-                <Typography sx={{ fontSize: 25, fontWeight: 900, color: '#0F294D' }}>{currentFlight ? formatCurrency(total, currentFlight.currency) : '—'}</Typography>
+                <Typography sx={{ fontSize: 25, fontWeight: 900, color: '#10254F' }}>{currentFlight ? formatCurrency(total, currentFlight.currency) : '—'}</Typography>
                 <Typography sx={{ fontSize: 11.5, color: '#64748B' }}>
                   {currentFlight ? `${formatCurrency(currentFlight.baseFare, currentFlight.currency)} × ${form.seats} seat(s)` : ''}
                 </Typography>

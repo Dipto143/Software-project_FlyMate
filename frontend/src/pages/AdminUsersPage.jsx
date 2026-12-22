@@ -92,7 +92,7 @@ export default function AdminUsersPage() {
                     <TableCell sx={{ fontWeight: 700 }}>{u.name}{u.id === currentUser?.id ? ' (you)' : ''}</TableCell>
                     <TableCell>{u.email}</TableCell>
                     <TableCell>
-                      <Chip label={u.role === 'admin' ? 'Administrator' : 'Traveler'} size="small" sx={{ bgcolor: u.role === 'admin' ? '#E6F9FF' : '#E6F0FF', color: u.role === 'admin' ? '#0E7490' : '#1F4E9C', fontSize: 11 }} />
+                      <Chip label={u.role === 'admin' ? 'Administrator' : 'Traveler'} size="small" sx={{ bgcolor: u.role === 'admin' ? '#E7F8FF' : '#E6F0FF', color: u.role === 'admin' ? '#0E7F8C' : '#1F4E9C', fontSize: 11 }} />
                     </TableCell>
                     <TableCell>
                       <Chip label={u.status} size="small" sx={{ bgcolor: u.status === 'active' ? '#DCF7EA' : '#FEE2E2', color: u.status === 'active' ? '#0F7A4F' : '#991B1B', fontSize: 11 }} />

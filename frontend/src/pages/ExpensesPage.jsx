@@ -98,23 +98,23 @@ export default function ExpensesPage() {
       {message && <Alert severity="success" onClose={() => setMessage('')} sx={{ mb: 2, borderRadius: 3 }}>{message}</Alert>}
 
       <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 1.5, mb: 2.2 }}>
-        <Card sx={{ border: 'none', borderTop: '4px solid #287DFA', background: 'linear-gradient(180deg, #F6FAFF, #fff)' }}>
+        <Card sx={{ border: 'none', borderTop: '4px solid #2363EA', background: 'linear-gradient(180deg, #F6FAFF, #fff)' }}>
           <CardContent sx={{ p: 1.8, '&:last-child': { pb: 1.8 } }}>
             <Typography sx={{ fontSize: 11, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '.05em', color: '#64748B' }}>Planned budget</Typography>
-            <Typography sx={{ fontSize: 24, fontWeight: 800, color: '#287DFA' }}>{formatCurrency(budget.plannedBudget, budget.currency)}</Typography>
+            <Typography sx={{ fontSize: 24, fontWeight: 800, color: '#2363EA' }}>{formatCurrency(budget.plannedBudget, budget.currency)}</Typography>
           </CardContent>
         </Card>
         <Card sx={{ border: 'none', borderTop: '4px solid #F59E0B', background: 'linear-gradient(180deg, #FFF9EE, #fff)' }}>
           <CardContent sx={{ p: 1.8, '&:last-child': { pb: 1.8 } }}>
             <Typography sx={{ fontSize: 11, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '.05em', color: '#64748B' }}>Total planned expenditure</Typography>
-            <Typography sx={{ fontSize: 24, fontWeight: 800, color: '#C77A05' }}>{formatCurrency(budget.totalExpenses, budget.currency)}</Typography>
+            <Typography sx={{ fontSize: 24, fontWeight: 800, color: '#D9650A' }}>{formatCurrency(budget.totalExpenses, budget.currency)}</Typography>
           </CardContent>
         </Card>
         <Card sx={{ border: 'none', borderTop: '4px solid #10B981', background: 'linear-gradient(180deg, #F0FCF5, #fff)' }}>
           <CardContent sx={{ p: 1.8, '&:last-child': { pb: 1.8 } }}>
             <Typography sx={{ fontSize: 11, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '.05em', color: '#64748B' }}>Remaining amount</Typography>
-            <Typography sx={{ fontSize: 24, fontWeight: 800, color: '#0C8A61' }}>{formatCurrency(budget.remaining, budget.currency)}</Typography>
-            <LinearProgress variant="determinate" value={pct} sx={{ mt: 1, height: 8, borderRadius: 99, bgcolor: '#E6EEF8', '& .MuiLinearProgress-bar': { background: 'linear-gradient(90deg, #10B981, #287DFA)', borderRadius: 99 } }} />
+            <Typography sx={{ fontSize: 24, fontWeight: 800, color: '#0A8F66' }}>{formatCurrency(budget.remaining, budget.currency)}</Typography>
+            <LinearProgress variant="determinate" value={pct} sx={{ mt: 1, height: 8, borderRadius: 99, bgcolor: '#E6EEF9', '& .MuiLinearProgress-bar': { background: 'linear-gradient(90deg, #10B981, #2363EA)', borderRadius: 99 } }} />
             <Typography sx={{ fontSize: 11.5, color: '#64748B', mt: 0.6 }}>{pct}% of budget used</Typography>
           </CardContent>
         </Card>
@@ -123,7 +123,7 @@ export default function ExpensesPage() {
       <Box sx={{ display: 'grid', gridTemplateColumns: 'minmax(250px, 285px) minmax(0, 1fr)', gap: 2, alignItems: 'start' }}>
         <Card sx={{ p: 2 }}>
           <Box component="form" onSubmit={submit}>
-            <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#0F294D' }}>{editingId ? 'Edit expense' : 'Add expense'}</Typography>
+            <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#10254F' }}>{editingId ? 'Edit expense' : 'Add expense'}</Typography>
             <Typography sx={{ fontSize: 12, color: '#64748B', mt: 0.4, mb: 1.4 }}>Expense date must be inside the trip date range.</Typography>
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.4 }}>
               <TextField select label="Category" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })}>

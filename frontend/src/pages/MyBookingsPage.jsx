@@ -7,7 +7,7 @@ import { formatCurrency, formatDate, formatTime } from '../utils/format.js';
 
 const bookingChip = (b) => {
   if (b.status === 'cancelled' && b.refundRef) {
-    return <Chip label="Refunded (Demo)" size="small" sx={{ bgcolor: '#E0F7FF', color: '#0E6385', fontWeight: 800 }} />;
+    return <Chip label="Refunded (Demo)" size="small" sx={{ bgcolor: '#E3F8FF', color: '#0E6385', fontWeight: 800 }} />;
   }
   const map = {
     pending_payment: { bg: '#FFF0D5', color: '#A15C07', label: 'Pending payment' },
@@ -18,13 +18,13 @@ const bookingChip = (b) => {
   return <Chip label={s.label} size="small" sx={{ bgcolor: s.bg, color: s.color, fontWeight: 800 }} />;
 };
 const paymentChip = (status) => {
-  if (!status) return <Chip label="Not paid" size="small" sx={{ bgcolor: '#E6EEF8', color: '#475569', fontWeight: 700 }} />;
+  if (!status) return <Chip label="Not paid" size="small" sx={{ bgcolor: '#E6EEF9', color: '#475569', fontWeight: 700 }} />;
   const map = {
     paid: { bg: '#DCF7EA', color: '#0F7A60', label: 'Mock paid' },
     failed: { bg: '#FEE2E2', color: '#991B1B', label: 'Mock failed' },
-    refunded: { bg: '#E0F7FF', color: '#0E6385', label: 'Mock refunded' },
+    refunded: { bg: '#E3F8FF', color: '#0E6385', label: 'Mock refunded' },
   };
-  const s = map[status] || { bg: '#E6EEF8', color: '#475569', label: status };
+  const s = map[status] || { bg: '#E6EEF9', color: '#475569', label: status };
   return <Chip label={s.label} size="small" sx={{ bgcolor: s.bg, color: s.color, fontWeight: 800 }} />;
 };
 
@@ -102,15 +102,15 @@ export default function MyBookingsPage() {
       ) : (
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.6 }}>
           {bookings.map((b) => (
-            <Card key={b.id} sx={{ borderLeft: `5px solid ${b.status === 'confirmed' ? '#00A870' : b.status === 'cancelled' ? (b.refundRef ? '#FF7A00' : '#E5484D') : '#FF9200'}` }}>
+            <Card key={b.id} sx={{ borderLeft: `5px solid ${b.status === 'confirmed' ? '#0FBA82' : b.status === 'cancelled' ? (b.refundRef ? '#F97216' : '#EF4444') : '#F97216'}` }}>
               <CardContent sx={{ p: 2.2, '&:last-child': { pb: 2.2 } }}>
                 <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 2, flexWrap: 'wrap' }}>
                   <Box>
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.5, flexWrap: 'wrap' }}>
-                      <Typography sx={{ fontSize: 16, fontWeight: 900, color: '#0F294D', letterSpacing: '.03em' }}>{b.bookingRef}</Typography>
+                      <Typography sx={{ fontSize: 16, fontWeight: 900, color: '#10254F', letterSpacing: '.03em' }}>{b.bookingRef}</Typography>
                       {bookingChip(b)}
                       {paymentChip(b.payment?.status)}
-                      {b.changeCount > 0 && <Chip label={`Changed ${b.changeCount}×`} size="small" sx={{ bgcolor: '#E6F4FF', color: '#0F4C9C', fontWeight: 700 }} />}
+                      {b.changeCount > 0 && <Chip label={`Changed ${b.changeCount}×`} size="small" sx={{ bgcolor: '#E8F1FF', color: '#0F4C9C', fontWeight: 700 }} />}
                     </Box>
                     <Typography sx={{ fontSize: 15, fontWeight: 800 }}>
                       {b.flight ? `${b.flight.airline.name} · ${b.flight.flightNumber}` : 'Flight unavailable'}
@@ -149,7 +149,7 @@ export default function MyBookingsPage() {
                   </Box>
                   <Box sx={{ p: 1.2, borderRadius: 2, bgcolor: '#F7FAFF' }}>
                     <Typography sx={{ fontSize: 10.5, fontWeight: 800, color: '#5B6B82', textTransform: 'uppercase' }}>Total (Demo)</Typography>
-                    <Typography sx={{ fontSize: 13, fontWeight: 800, color: '#0F294D' }}>{formatCurrency(b.totalAmount, b.currency)}</Typography>
+                    <Typography sx={{ fontSize: 13, fontWeight: 800, color: '#10254F' }}>{formatCurrency(b.totalAmount, b.currency)}</Typography>
                   </Box>
                   <Box sx={{ p: 1.2, borderRadius: 2, bgcolor: '#F7FAFF' }}>
                     <Typography sx={{ fontSize: 10.5, fontWeight: 800, color: '#5B6B82', textTransform: 'uppercase' }}>Payment</Typography>

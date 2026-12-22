@@ -43,7 +43,7 @@ export default function Layout() {
 
   return (
     <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <AppBar position="sticky" elevation={0} sx={{ bgcolor: 'rgba(255,255,255,0.94)', backdropFilter: 'blur(10px)', borderBottom: '1px solid #D9E6F7', boxShadow: '0 4px 18px rgba(46,105,180,0.06)', color: 'text.primary' }}>
+      <AppBar position="sticky" elevation={0} sx={{ bgcolor: 'rgba(255,255,255,0.94)', backdropFilter: 'blur(10px)', borderBottom: '1px solid #D9E4F5', boxShadow: '0 4px 18px rgba(46,105,180,0.06)', color: 'text.primary' }}>
         <Toolbar sx={{ minHeight: 64, px: 3, gap: 2 }}>
           <Link to={isAdmin ? '/admin' : '/flights'} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
             <Typography component="span" className="brand-gradient" sx={{ fontSize: 25, fontWeight: 900, letterSpacing: '-0.4px' }}>
@@ -52,8 +52,8 @@ export default function Layout() {
           </Link>
           <Box sx={{ flexGrow: 1 }} />
           <Chip label="Demo data" size="small" sx={{ bgcolor: '#E6F0FF', color: '#1F4E9C' }} />
-          <Chip label={isAdmin ? 'Administrator' : 'Traveler'} size="small" sx={{ bgcolor: isAdmin ? '#E6F9FF' : '#DCF7EA', color: isAdmin ? '#0E7490' : '#0F7A4F' }} />
-          <Avatar sx={{ width: 34, height: 34, fontSize: 12, fontWeight: 800, background: 'linear-gradient(135deg, #287DFA, #00A8E8)' }}>
+          <Chip label={isAdmin ? 'Administrator' : 'Traveler'} size="small" sx={{ bgcolor: isAdmin ? '#E7F8FF' : '#DCF7EA', color: isAdmin ? '#0E7F8C' : '#0F7A4F' }} />
+          <Avatar sx={{ width: 34, height: 34, fontSize: 12, fontWeight: 800, background: 'linear-gradient(135deg, #2363EA, #14B7A5)' }}>
             {initials}
           </Avatar>
           <Button size="small" variant="outlined" onClick={handleLogout} sx={{ borderColor: '#C7D5EA', color: '#475569' }}>
@@ -70,7 +70,7 @@ export default function Layout() {
             flexShrink: 0,
             '& .MuiDrawer-paper': {
               width: 220, boxSizing: 'border-box', position: 'sticky', top: 64, height: 'calc(100vh - 64px)',
-              borderRight: '1px solid #D9E6F7', background: 'linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 100%)', px: 1.5, py: 2,
+              borderRight: '1px solid #D9E4F5', background: 'linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 100%)', px: 1.5, py: 2,
             },
           }}
         >

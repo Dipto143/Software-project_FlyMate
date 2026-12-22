@@ -50,23 +50,23 @@ export default function ProfilePage() {
 
       <Box sx={{ display: 'grid', gridTemplateColumns: 'minmax(250px, 285px) minmax(0, 1fr)', gap: 2, alignItems: 'start' }}>
         <Card sx={{ textAlign: 'center', pt: 3.5, pb: 2.5, px: 2.5 }}>
-          <Avatar sx={{ width: 76, height: 76, fontSize: 26, fontWeight: 800, mx: 'auto', mb: 1.5, background: 'linear-gradient(135deg, #287DFA, #00A8E8)' }}>
+          <Avatar sx={{ width: 76, height: 76, fontSize: 26, fontWeight: 800, mx: 'auto', mb: 1.5, background: 'linear-gradient(135deg, #2363EA, #14B7A5)' }}>
             {initials}
           </Avatar>
-          <Typography sx={{ fontSize: 18, fontWeight: 800, color: '#0F294D' }}>{profile?.name}</Typography>
+          <Typography sx={{ fontSize: 18, fontWeight: 800, color: '#10254F' }}>{profile?.name}</Typography>
           <Typography sx={{ fontSize: 12.5, color: '#64748B', mt: 0.4, mb: 1.5 }}>{profile?.email}</Typography>
           <Box sx={{ display: 'flex', justifyContent: 'center', gap: 1 }}>
             <Chip label={profile?.role === 'admin' ? 'Administrator' : 'Traveler'} size="small" sx={{ bgcolor: '#E6F0FF', color: '#1F4E9C' }} />
             <Chip label={`Status: ${profile?.status === 'active' ? 'Active' : 'Blocked'}`} size="small" sx={{ bgcolor: profile?.status === 'active' ? '#DCF7EA' : '#FEE2E2', color: profile?.status === 'active' ? '#0F7A4F' : '#991B1B' }} />
           </Box>
-          <Box sx={{ borderTop: '1px solid #E6EEF8', mt: 2.2, pt: 1.8, textAlign: 'left' }}>
+          <Box sx={{ borderTop: '1px solid #E6EEF9', mt: 2.2, pt: 1.8, textAlign: 'left' }}>
             <Typography sx={{ fontSize: 12, color: '#64748B', mb: 0.6 }}>Account ID · #{profile?.id}</Typography>
             <Typography sx={{ fontSize: 12, color: '#64748B' }}>Member since · {formatDate(profile?.createdAt)}</Typography>
           </Box>
         </Card>
 
         <Card sx={{ p: 2.8 }}>
-          <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#0F294D' }}>Profile information</Typography>
+          <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#10254F' }}>Profile information</Typography>
           <Typography sx={{ fontSize: 12, color: '#64748B', mt: 0.4, mb: 2 }}>Your email address must remain unique across all FlyMate accounts.</Typography>
           <Box component="form" onSubmit={submit}>
             <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 1.8 }}>

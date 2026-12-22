@@ -7,13 +7,14 @@ import {
 import api, { getApiError } from '../api/client.js';
 import { LoadingBox } from '../components/UI.jsx';
 
-const ICONS = {
-  'refund-policy': '💸',
-  'flight-change-policy': '🔄',
-  'baggage-policy': '🧳',
-  'booking-payment-policy': '💳',
-  'privacy-security-policy': '🔒',
+const POLICY_STYLE = {
+  'refund-policy': { icon: '💸', bg: '#E7EFFF', color: '#2363EA' },
+  'flight-change-policy': { icon: '🔄', bg: '#E4F8F4', color: '#0F9E95' },
+  'baggage-policy': { icon: '🧳', bg: '#F0E9FF', color: '#8C5BF4' },
+  'booking-payment-policy': { icon: '💳', bg: '#FFF0E2', color: '#F97216' },
+  'privacy-security-policy': { icon: '🔒', bg: '#E5F8EE', color: '#0FBA82' },
 };
+const styleFor = (slug) => POLICY_STYLE[slug] || { icon: '📄', bg: '#E7EFFF', color: '#2363EA' };
 
 function PolicyBody({ content }) {
   return content.split('\n').map((line, idx) => {
@@ -22,7 +23,7 @@ function PolicyBody({ content }) {
     if (text.startsWith('•')) {
       return (
         <Box key={idx} sx={{ display: 'flex', gap: 1, mb: 1 }}>
-          <Box sx={{ color: '#287DFA', fontWeight: 900, lineHeight: 1.65 }}>•</Box>
+          <Box sx={{ color: '#2363EA', fontWeight: 900, lineHeight: 1.65 }}>•</Box>
           <Typography sx={{ fontSize: 13.5, color: '#34455E', lineHeight: 1.65 }}>{text.replace(/^•\s*/, '')}</Typography>
         </Box>
       );
@@ -52,9 +53,9 @@ export default function PoliciesPage() {
 
   return (
     <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <Box sx={{ height: 64, bgcolor: 'rgba(255,255,255,0.94)', borderBottom: '1px solid #D9E6F7', display: 'flex', alignItems: 'center', px: 4, gap: 2, boxShadow: '0 4px 18px rgba(40,125,250,0.08)' }}>
+      <Box sx={{ height: 64, bgcolor: 'rgba(255,255,255,0.94)', borderBottom: '1px solid #D9E4F5', display: 'flex', alignItems: 'center', px: 4, gap: 2, boxShadow: '0 4px 18px rgba(40,125,250,0.08)' }}>
         <Typography component={RouterLink} to="/" className="brand-gradient" sx={{ fontSize: 26, fontWeight: 900 }}>FlyMate</Typography>
-        <Chip label="Help & Policies" size="small" sx={{ bgcolor: '#E6F4FF', color: '#0F4C9C', fontWeight: 700 }} />
+        <Chip label="Help & Policies" size="small" sx={{ bgcolor: '#E8F1FF', color: '#0F4C9C', fontWeight: 700 }} />
         <Box sx={{ flexGrow: 1 }} />
         <Button variant="outlined" size="small" onClick={() => navigate(-1)}>← Back</Button>
         <Button component={RouterLink} to="/" variant="contained" size="small">Home / Login</Button>
@@ -62,7 +63,7 @@ export default function PoliciesPage() {
 
       <Box className="hero-bg" sx={{ px: 6, py: 4, borderBottom: '1px solid #D9E8FA' }}>
         <Chip label="Policy Center · Demo" size="small" sx={{ bgcolor: '#FFE8CC', color: '#9A3B00', mb: 1.3, fontWeight: 800 }} />
-        <Typography variant="h3" sx={{ fontSize: 32, fontWeight: 900, color: '#0F294D', lineHeight: 1.15 }}>Policies, refunds & flight changes</Typography>
+        <Typography variant="h3" sx={{ fontSize: 32, fontWeight: 900, color: '#10254F', lineHeight: 1.15 }}>Policies, refunds & flight changes</Typography>
         <Typography sx={{ fontSize: 14.5, color: '#4B607C', mt: 1, maxWidth: 760, lineHeight: 1.6 }}>
           Everything you need to know about demo refunds, changing a booked flight, baggage, mock payments and privacy — inspired by a modern travel booking experience.
         </Typography>
@@ -77,7 +78,7 @@ export default function PoliciesPage() {
         {loading ? <LoadingBox label="Loading policy center…" /> : (
           <Box sx={{ display: 'grid', gridTemplateColumns: '300px minmax(0, 1fr)', gap: 2.2, alignItems: 'start' }}>
             <Card sx={{ overflow: 'hidden' }}>
-              <Box sx={{ p: 2, pb: 1, borderBottom: '1px solid #E6EEF8' }}>
+              <Box sx={{ p: 2, pb: 1, borderBottom: '1px solid #E6EEF9' }}>
                 <Typography sx={{ fontSize: 12, fontWeight: 800, color: '#5B6B82', textTransform: 'uppercase', letterSpacing: '.05em' }}>Policy documents</Typography>
               </Box>
               <List disablePadding sx={{ p: 1 }}>
@@ -90,14 +91,14 @@ export default function PoliciesPage() {
                       onClick={() => { setSelected(p); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                       sx={{
                         borderRadius: 2.5, mb: 0.6, py: 1.2,
-                        ...(active ? { background: 'linear-gradient(90deg,#E3F2FF,#E0FAFF)', boxShadow: 'inset 4px 0 0 #287DFA' } : {}),
+                        ...(active ? { background: 'linear-gradient(90deg,#E7EFFF,#E8F8FF)', boxShadow: 'inset 4px 0 0 #2363EA' } : {}),
                       }}
                     >
-                      <Box sx={{ fontSize: 20, mr: 1.4 }}>{ICONS[p.slug] || '📄'}</Box>
+                      <Box sx={{ width: 36, height: 36, borderRadius: 2.5, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, mr: 1.4, flexShrink: 0, bgcolor: styleFor(p.slug).bg, color: styleFor(p.slug).color }}>{styleFor(p.slug).icon}</Box>
                       <ListItemText
                         primary={p.title}
                         secondary={p.summary}
-                        primaryTypographyProps={{ fontSize: 13.5, fontWeight: active ? 800 : 600, color: active ? '#0F294D' : '#34455E' }}
+                        primaryTypographyProps={{ fontSize: 13.5, fontWeight: active ? 800 : 600, color: active ? '#10254F' : '#34455E' }}
                         secondaryTypographyProps={{ fontSize: 11.5, color: '#6B7C93', sx: { display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' } }}
                       />
                     </ListItemButton>
@@ -107,24 +108,24 @@ export default function PoliciesPage() {
             </Card>
 
             {selected && (
-              <Card sx={{ borderTop: '5px solid #FF7A00' }}>
+              <Card sx={{ borderTop: `6px solid ${styleFor(selected.slug).color}` }}>
                 <CardContent sx={{ p: 3.2 }}>
                   <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 2, flexWrap: 'wrap' }}>
                     <Box>
-                      <Chip label={`Policy · ${selected.slug}`} size="small" sx={{ bgcolor: '#E6F4FF', color: '#0F4C9C', mb: 1 }} />
-                      <Typography sx={{ fontSize: 24, fontWeight: 900, color: '#0F294D' }}>{selected.title}</Typography>
+                      <Chip label={`Policy · ${selected.slug}`} size="small" sx={{ bgcolor: '#E8F1FF', color: '#0F4C9C', mb: 1 }} />
+                      <Typography sx={{ fontSize: 24, fontWeight: 900, color: '#10254F' }}>{selected.title}</Typography>
                       <Typography sx={{ fontSize: 13.5, color: '#5B6B82', mt: 0.6 }}>{selected.summary}</Typography>
                     </Box>
-                    <Box sx={{ fontSize: 42 }}>{ICONS[selected.slug] || '📄'}</Box>
+                    <Box sx={{ width: 64, height: 64, borderRadius: 3.5, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 34, bgcolor: styleFor(selected.slug).bg, color: styleFor(selected.slug).color }}>{styleFor(selected.slug).icon}</Box>
                   </Box>
-                  <Box sx={{ height: 1, bgcolor: '#E6EEF8', my: 2.2 }} />
+                  <Box sx={{ height: 1, bgcolor: '#E6EEF9', my: 2.2 }} />
                   <PolicyBody content={selected.content} />
                   {selected.slug === 'refund-policy' && (
                     <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 1.2, mt: 2.2 }}>
                       {[['Economy', '30% fee'], ['Premium Economy', '20% fee'], ['Business', '10% fee'], ['First', '0% fee']].map(([cabin, fee]) => (
-                        <Box key={cabin} sx={{ p: 1.4, borderRadius: 2.5, bgcolor: '#F3F9FF', border: '1px solid #D8EAFB' }}>
+                        <Box key={cabin} sx={{ p: 1.4, borderRadius: 2.5, bgcolor: '#F2F7FF', border: '1px solid #D6E4FF' }}>
                           <Typography sx={{ fontSize: 11, fontWeight: 800, color: '#5B6B82', textTransform: 'uppercase' }}>{cabin}</Typography>
-                          <Typography sx={{ fontSize: 14, fontWeight: 800, color: '#287DFA' }}>{fee}</Typography>
+                          <Typography sx={{ fontSize: 14, fontWeight: 800, color: '#2363EA' }}>{fee}</Typography>
                         </Box>
                       ))}
                     </Box>
@@ -134,7 +135,7 @@ export default function PoliciesPage() {
                       {[['Economy', '$50'], ['Premium Economy', '$35'], ['Business', '$20'], ['First', '$0']].map(([cabin, fee]) => (
                         <Box key={cabin} sx={{ p: 1.4, borderRadius: 2.5, bgcolor: '#FFF7EE', border: '1px solid #FFE1BF' }}>
                           <Typography sx={{ fontSize: 11, fontWeight: 800, color: '#7A4B12', textTransform: 'uppercase' }}>{cabin}</Typography>
-                          <Typography sx={{ fontSize: 14, fontWeight: 800, color: '#D9480F' }}>Change fee {fee}</Typography>
+                          <Typography sx={{ fontSize: 14, fontWeight: 800, color: '#E8590C' }}>Change fee {fee}</Typography>
                         </Box>
                       ))}
                     </Box>

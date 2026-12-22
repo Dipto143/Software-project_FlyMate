@@ -32,7 +32,7 @@ FlyMate is a full-stack web application that helps travelers search and compare 
 - **Trip planning:** Trip CRUD with date validation; itinerary activity CRUD within trip dates; expense CRUD with non-negative amounts; automatic budget summary (`remaining = planned − expenses`).
 - **Profile:** View and update own name/email; role and status changes rejected.
 - **Demo booking & mock payment (optional extension):** clearly-labelled demo booking (passenger, 1–4 seats, total = fare × seats), mock checkout (card/bKash/PayPal/bank-transfer), simulated failure/retry, cancel, **cabin-based refund policy** (`RFD-…`), **flight change** (up to 2 changes, same route/currency, $0–$50 fee). No real charge, card data or ticket. See `docs/DEMO_BOOKING_PAYMENT.md`.
-- **Modern OTA-inspired features (demo data only — no live third-party API):** **Popular flight deals** strip on landing page, **7-day price calendar** on flight search, **Policy Center** (`/policies`, 5 seeded policies), refund & flight-change policies, and a **bright blue/cyan/orange dynamic high-contrast theme**. See `docs/OTA_INSPIRED_FEATURES.md`.
+- **Modern OTA-inspired features (demo data only — no live third-party API):** **Popular flight deals** strip on landing page, **7-day price calendar** on flight search, **Policy Center** (`/policies`, 5 seeded policies), refund & flight-change policies, and a **colourful blue/teal/green/purple/orange multi-accent theme matching the training requirement deck**. See `docs/OTA_INSPIRED_FEATURES.md`.
 - **Administration:** Flight CRUD with referential delete restrictions; airline and airport CRUD; user listing and block/unblock; aggregate statistics dashboard.
 - **Colourful UI:** gradient hero, gradient primary buttons, violet/blue brand, colour-coded stat and budget cards, pastel badges, role-specific sidebar navigation, loading/empty/error states, dialogs for forms and destructive confirmations.
 - **API docs:** 41 REST endpoints documented in the D-2 report and explorable in Swagger UI.
@@ -160,7 +160,7 @@ Test results: **28/28 automated tests passed** (8 unit tests with 34 assertions 
 
 ### Visual direction
 
-The UI uses a **modern OTA-inspired dynamic, high-contrast palette**: deep navy (`#0F294D`), bright travel blue (`#287DFA`), sky cyan (`#00A8E8`) and warm orange CTAs (`#FF7A00` / `#D9480F`), with radial blue/peach/aqua page washes, gradient buttons, colour-coded stat/budget cards and pastel badges (implemented in `frontend/src/theme.js` + `index.css`; see `docs/OTA_INSPIRED_FEATURES.md`).
+The UI uses a **colourful multi-accent palette matching the training requirement PDF**: bright blue (`#2363EA`), teal (`#14B7A5`), green (`#0FBA82`), purple (`#8C5BF4`) and warm orange CTAs (`#F97216` / `#E8590C`), with radial blue/purple/teal/peach page washes, gradient page-title bars, gradient buttons, colour-coded stat/budget/policy cards and pastel badges (implemented in `frontend/src/theme.js` + `index.css`; see `docs/OTA_INSPIRED_FEATURES.md`).
 
 ## Notes for the live defense
 

@@ -93,7 +93,7 @@ export default function ComparePage() {
             <TableBody>
               {rows.map(([label, render]) => (
                 <TableRow key={label}>
-                  <TableCell sx={{ fontWeight: 800, color: '#0F294D', bgcolor: '#F8FAFD' }}>{label}</TableCell>
+                  <TableCell sx={{ fontWeight: 800, color: '#10254F', bgcolor: '#F8FAFD' }}>{label}</TableCell>
                   {flights.map((f) => (
                     <TableCell key={f.id} sx={{ fontWeight: ['Base fare', 'Duration'].includes(label) ? 800 : 400 }}>
                       {render(f)}
@@ -102,7 +102,7 @@ export default function ComparePage() {
                 </TableRow>
               ))}
               <TableRow>
-                <TableCell sx={{ fontWeight: 800, color: '#0F294D', bgcolor: '#F8FAFD' }}>Actions</TableCell>
+                <TableCell sx={{ fontWeight: 800, color: '#10254F', bgcolor: '#F8FAFD' }}>Actions</TableCell>
                 {flights.map((f) => (
                   <TableCell key={f.id}>
                     <Box sx={{ display: 'flex', gap: 0.8, flexWrap: 'wrap' }}>
