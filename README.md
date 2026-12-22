@@ -36,6 +36,7 @@ FlyMate is a full-stack web application that helps travelers search and compare 
 - **Traveler Home page (`/home`):** Colourful homepage hero — **"Book Your Travel Assistant"** with airplane + travellers-with-luggage illustration, quick feature cards (search, saved, bookings, trips, expenses, policies) and popular flight deals. Traveler login lands here and **Home** is the first sidebar item.
 - **Administration:** Admin dashboard with the colourful **"Book Your Travel Assistant"** homepage hero (airplane + travellers-with-luggage illustration), statistics overview, quick actions and scope note; flight CRUD with referential delete restrictions; airline and airport CRUD; user listing and block/unblock.
 - **Colourful UI:** gradient hero, gradient primary buttons, violet/blue brand, colour-coded stat and budget cards, pastel badges, role-specific sidebar navigation, loading/empty/error states, dialogs for forms and destructive confirmations.
+- **Appearance settings — ☀️ White / 🌙 Dark mode:** compact toggle in the top-right of every top bar (Traveler & Admin app shell, landing page, policies page). Choice is persisted in `localStorage` (`flymate_theme_mode`), applied via `ThemeModeProvider` + `body.theme-dark`, with a full MUI light/dark theme (`createAppTheme(mode)`) and `frontend/src/dark.css` overrides for cards, tables, inputs, menus, dialogs, alerts and hero banners.
 - **API docs:** all 53 REST endpoints (41 baseline + 12 extension endpoints) documented in D-2 Design Report v1.1 and explorable in Swagger UI at `/api/docs`.
 
 ## Quick start (local demo)
@@ -92,7 +93,7 @@ FlyMate/
 │   │   ├── contexts/        # AuthContext
 │   │   ├── pages/           # Landing, FlightSearch, Compare, SavedFlights, Trips, Expenses, Profile, Bookings, ChangeFlight, Policies, Admin pages
 │   │   ├── utils/           # formatting + constants
-│   │   ├── theme.js, index.css
+│   │   ├── theme.js, index.css, dark.css   # MUI light/dark theme + dark overrides
 │   └── vite.config.js       # dev proxy /api -> http://localhost:5050
 ├── database/
 │   ├── schema.sql           # 11-table 3NF SQLite schema (tested)

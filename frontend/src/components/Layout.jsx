@@ -4,6 +4,7 @@ import {
   ListItemIcon, ListItemText, Toolbar, Typography,
 } from '@mui/material';
 import { useAuth } from '../contexts/AuthContext.jsx';
+import ThemeModeSwitch from './ThemeModeSwitch.jsx';
 
 const TRAVELER_NAV = [
   { to: '/home', label: 'Home', icon: '🏠', end: true },
@@ -53,6 +54,7 @@ export default function Layout() {
             </Typography>
           </Link>
           <Box sx={{ flexGrow: 1 }} />
+          <ThemeModeSwitch />
           <Chip label="Demo data" size="small" sx={{ bgcolor: 'rgba(255,255,255,0.18)', color: '#FFFFFF', border: '1px solid rgba(255,255,255,0.35)', fontWeight: 700 }} />
           <Chip label={isAdmin ? 'Administrator' : 'Traveler'} size="small" sx={{ bgcolor: isAdmin ? 'rgba(140,91,244,0.42)' : 'rgba(249,114,22,0.38)', color: '#FFFFFF', border: '1px solid rgba(255,255,255,0.4)', fontWeight: 700 }} />
           <Avatar sx={{ width: 34, height: 34, fontSize: 12, fontWeight: 800, background: 'linear-gradient(135deg, #F97216, #8C5BF4)', border: '2px solid rgba(255,255,255,0.75)' }}>
@@ -103,7 +105,7 @@ export default function Layout() {
           </Box>
         </Drawer>
 
-        <Box component="main" sx={{ flex: 1, p: 3, minWidth: 0 }}>
+        <Box component="main" className="app-main" sx={{ flex: 1, p: 3, minWidth: 0 }}>
           <Outlet />
         </Box>
       </Box>

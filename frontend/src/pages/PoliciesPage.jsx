@@ -6,6 +6,7 @@ import {
 } from '@mui/material';
 import api, { getApiError } from '../api/client.js';
 import { LoadingBox } from '../components/UI.jsx';
+import ThemeModeSwitch from '../components/ThemeModeSwitch.jsx';
 
 const POLICY_STYLE = {
   'refund-policy': { icon: '💸', bg: '#E7EFFF', color: '#2363EA' },
@@ -57,6 +58,7 @@ export default function PoliciesPage() {
         <Typography component={RouterLink} to="/" className="brand-gradient" sx={{ fontSize: 26, fontWeight: 900 }}>FlyMate</Typography>
         <Chip label="Help & Policies" size="small" sx={{ bgcolor: '#E8F1FF', color: '#0F4C9C', fontWeight: 700 }} />
         <Box sx={{ flexGrow: 1 }} />
+        <ThemeModeSwitch />
         <Button variant="outlined" size="small" onClick={() => navigate(-1)}>← Back</Button>
         <Button component={RouterLink} to="/" variant="contained" size="small">Home / Login</Button>
       </Box>

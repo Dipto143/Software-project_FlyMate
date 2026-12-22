@@ -6,6 +6,7 @@ import {
 import { useAuth } from '../contexts/AuthContext.jsx';
 import api, { getApiError } from '../api/client.js';
 import { LoadingBox } from '../components/UI.jsx';
+import ThemeModeSwitch from '../components/ThemeModeSwitch.jsx';
 import { formatCurrency, formatDate } from '../utils/format.js';
 
 const AIRPORTS_QUICK = [
@@ -78,13 +79,14 @@ export default function LandingPage() {
 
   return (
     <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <Box sx={{ height: 64, bgcolor: 'rgba(255,255,255,0.94)', borderBottom: '1px solid #D9E4F5', display: 'flex', alignItems: 'center', px: 4, gap: 2, boxShadow: '0 4px 18px rgba(46,105,180,0.06)' }}>
+      <Box className="public-topbar" sx={{ height: 64, bgcolor: 'rgba(255,255,255,0.94)', borderBottom: '1px solid #D9E4F5', display: 'flex', alignItems: 'center', px: 4, gap: 2, boxShadow: '0 4px 18px rgba(46,105,180,0.06)' }}>
         <Typography className="brand-gradient" sx={{ fontSize: 26, fontWeight: 900 }}>FlyMate</Typography>
         <Box sx={{ flexGrow: 1 }} />
         <Typography sx={{ fontSize: 13.5, color: '#475569' }}>Explore flights</Typography>
         <Typography sx={{ fontSize: 13.5, color: '#475569' }}>How it works</Typography>
         <Chip label="Demo data" size="small" sx={{ bgcolor: '#E6F0FF', color: '#1F4E9C' }} />
         <Typography component={RouterLink} to="/policies" sx={{ fontSize: 13.5, color: '#10254F', fontWeight: 700, '&:hover': { color: '#2363EA' } }}>Help &amp; Policies</Typography>
+        <ThemeModeSwitch />
       </Box>
 
       <Box className="hero-bg" sx={{ flex: 1, display: 'flex', minHeight: 'calc(100vh - 64px)' }}>

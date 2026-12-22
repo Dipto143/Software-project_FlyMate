@@ -5,7 +5,7 @@ import {
 
 export function PageHeader({ title, subtitle, action }) {
   return (
-    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 2, mb: 2.5, p: '13px 18px', borderRadius: 3.5, background: 'linear-gradient(90deg, #DCE8FF 0%, #D8F7F1 52%, #ECDFFF 100%)', border: '1px solid #CFE0FA', boxShadow: '0 6px 18px rgba(35,99,234,0.10)' }}>
+    <Box className="page-header" sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 2, mb: 2.5, p: '13px 18px', borderRadius: 3.5, background: 'linear-gradient(90deg, #DCE8FF 0%, #D8F7F1 52%, #ECDFFF 100%)', border: '1px solid #CFE0FA', boxShadow: '0 6px 18px rgba(35,99,234,0.10)' }}>
       <Box sx={{ display: 'flex', alignItems: 'stretch', gap: 1.5, minWidth: 0 }}>
         <Box sx={{ width: 6, borderRadius: 99, flexShrink: 0, background: 'linear-gradient(180deg, #2363EA 0%, #14B7A5 52%, #8C5BF4 100%)', boxShadow: '0 3px 10px rgba(35,99,234,0.25)' }} />
         <Box>
@@ -26,7 +26,7 @@ export function StatCard({ label, value, sub, color = '#2363EA', bg = '#F5FAFF',
           <Typography sx={{ fontSize: 11, fontWeight: 800, letterSpacing: '.06em', textTransform: 'uppercase', color: '#64748B' }}>{label}</Typography>
           {icon && <Box sx={{ fontSize: 20, opacity: 0.9 }}>{icon}</Box>}
         </Box>
-        <Typography sx={{ fontSize: 28, fontWeight: 800, color, mt: 0.5, lineHeight: 1.15 }}>{value}</Typography>
+        <Typography className="stat-number" sx={{ fontSize: 28, fontWeight: 800, color, mt: 0.5, lineHeight: 1.15, '--stat-color': color }}>{value}</Typography>
         {sub && <Typography sx={{ fontSize: 12, color: '#64748B', mt: 0.5 }}>{sub}</Typography>}
       </CardContent>
     </Card>

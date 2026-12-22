@@ -1,0 +1,147 @@
+/* FlyMate — Dark mode (“🌙 Dark”) overrides. Activated by body.theme-dark (ThemeModeContext). */
+
+body.theme-dark {
+  background:
+    radial-gradient(circle at 4% 0%, #1A3566 0%, rgba(26, 53, 102, 0) 42%),
+    radial-gradient(circle at 96% 4%, #34205F 0%, rgba(52, 32, 95, 0) 40%),
+    radial-gradient(circle at 94% 96%, #0C424E 0%, rgba(12, 66, 78, 0) 42%),
+    radial-gradient(circle at 4% 96%, #3D2715 0%, rgba(61, 39, 21, 0) 40%),
+    #0A1427 !important;
+  color: #E8F1FF;
+}
+
+/* ---------- Public topbars (Landing / Policies) ---------- */
+body.theme-dark .public-topbar {
+  background: rgba(11, 21, 40, 0.94) !important;
+  border-bottom-color: #263D63 !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35) !important;
+}
+body.theme-dark .public-topbar .MuiTypography-root { color: #E6F0FF !important; }
+body.theme-dark .public-topbar .brand-gradient {
+  background: linear-gradient(90deg, #7FB2FF 0%, #5DE0CC 55%, #C3A6FF 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+/* ---------- App shell main text ---------- */
+body.theme-dark .app-main .MuiTypography-root { color: #E8F1FF !important; }
+body.theme-dark .app-main .MuiTypography-root.stat-number { color: var(--stat-color, #8FC2FF) !important; }
+body.theme-dark .app-main .MuiChip-label,
+body.theme-dark .public-topbar .MuiChip-label { color: inherit !important; }
+body.theme-dark .app-main .MuiButton-label { color: inherit !important; }
+body.theme-dark .app-main .travel-hero-card .MuiTypography-root { color: #FFFFFF !important; }
+body.theme-dark .app-main .travel-hero-card .MuiChip-label { color: inherit !important; }
+body.theme-dark .app-main span:not(.MuiChip-label):not(.MuiTouchRipple-child),
+body.theme-dark .app-main b,
+body.theme-dark .app-main strong,
+body.theme-dark .app-main p,
+body.theme-dark .app-main li { color: #E8F1FF !important; }
+body.theme-dark .app-main .MuiCard-root:not(.travel-hero-card) .MuiTypography-root.stat-number { color: var(--stat-color, #8FC2FF) !important; }
+
+/* ---------- Page header banner ---------- */
+body.theme-dark .page-header {
+  background: linear-gradient(90deg, #142A52 0%, #103342 52%, #221B4A 100%) !important;
+  border-color: #2A456F !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35) !important;
+}
+body.theme-dark .page-header .MuiTypography-root { color: #F0F6FF !important; }
+body.theme-dark .page-header .MuiTypography-root:last-child { color: #A8BDDF !important; }
+
+/* ---------- Cards & inner tinted boxes ---------- */
+body.theme-dark .MuiCard-root:not(.travel-hero-card) {
+  background: linear-gradient(145deg, #13223F 0%, #0E1A31 100%) !important;
+  border-left-color: #2A4168 !important;
+  border-right-color: #2A4168 !important;
+  border-bottom-color: #2A4168 !important;
+  color: #E8F1FF !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38) !important;
+}
+body.theme-dark .MuiCard-root:not(.travel-hero-card) .MuiTypography-root { color: #E8F1FF !important; }
+body.theme-dark .MuiCard-root:not(.travel-hero-card) .MuiBox-root {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+body.theme-dark .MuiCard-root:not(.travel-hero-card) .MuiChip-label { color: inherit !important; }
+body.theme-dark .success-text,
+body.theme-dark .MuiTypography-root.stat-number { color: var(--stat-color, #8FC2FF) !important; }
+
+/* ---------- Buttons (outlined / text on dark) ---------- */
+body.theme-dark .MuiButton-outlinedPrimary { border-color: #3F6BA8 !important; color: #9FC7FF !important; background: transparent !important; }
+body.theme-dark .MuiButton-textPrimary { color: #8FC2FF !important; }
+body.theme-dark .MuiButton-outlinedError { border-color: #7E3B3B !important; color: #FF9A9A !important; }
+body.theme-dark .MuiButton-textError { color: #FF9A9A !important; }
+body.theme-dark .MuiButton-outlinedSuccess { border-color: #2A7A62 !important; color: #6FE2BD !important; }
+body.theme-dark .MuiButton-outlinedSecondary { border-color: #8A5A2D !important; color: #FFB870 !important; }
+body.theme-dark .MuiButton-textSecondary { color: #FFB870 !important; }
+body.theme-dark .app-main .MuiButton-text:not(.MuiButton-textError):not(.MuiButton-textSecondary) { color: #9FC7FF !important; }
+
+/* ---------- Form inputs ---------- */
+body.theme-dark .MuiOutlinedInput-root { background: #0F1B33 !important; color: #E8F1FF !important; }
+body.theme-dark .MuiOutlinedInput-input {
+  color: #E8F1FF !important;
+  -webkit-text-fill-color: #E8F1FF;
+}
+body.theme-dark input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.85); }
+body.theme-dark .MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline { border-color: #34507D !important; }
+body.theme-dark .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline { border-color: #5C8BD6 !important; }
+body.theme-dark .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline { border-color: #4D9BFF !important; }
+body.theme-dark .MuiOutlinedInput-root.Mui-error .MuiOutlinedInput-notchedOutline { border-color: #FF8080 !important; }
+body.theme-dark .MuiInputLabel-root { color: #A8BDDF !important; }
+body.theme-dark .MuiInputLabel-root.Mui-focused { color: #8FC2FF !important; }
+body.theme-dark .MuiInputAdornment-root { color: #A8BDDF; }
+body.theme-dark .MuiFormHelperText-root { color: #8FA6C9 !important; }
+body.theme-dark .MuiInputBase-input::placeholder { color: #8FA6C9; opacity: 1; }
+body.theme-dark textarea { color: #E8F1FF !important; }
+
+/* ---------- Tables ---------- */
+body.theme-dark .MuiTableCell-root { color: #DCE8FF !important; border-bottom-color: #1E3253 !important; }
+body.theme-dark .MuiTableCell-head {
+  background: linear-gradient(90deg, #162B52 0%, #113A44 100%) !important;
+  color: #9FD9FF !important;
+  border-bottom-color: #2A456F !important;
+}
+body.theme-dark .MuiTableRow-hover:hover,
+body.theme-dark .MuiTableRow-root:hover { background: rgba(255, 255, 255, 0.045) !important; }
+body.theme-dark .MuiTableRow-root[style*="background"] { background-color: rgba(255, 255, 255, 0.04) !important; }
+
+/* ---------- Menus, popovers, dialogs, date pickers ---------- */
+body.theme-dark .MuiPaper-root.MuiMenu-paper,
+body.theme-dark .MuiPaper-root.MuiPopover-paper,
+body.theme-dark .MuiPaper-root.MuiDialog-paper,
+body.theme-dark .MuiPaper-root.MuiAutocomplete-paper,
+body.theme-dark .MuiPaper-root.MuiPickersPopper-paper {
+  background: #13213D !important;
+  color: #E8F1FF !important;
+  border: 1px solid #2C426A !important;
+}
+body.theme-dark .MuiMenu-paper .MuiMenuItem-root,
+body.theme-dark .MuiPopover-paper .MuiMenuItem-root,
+body.theme-dark .MuiAutocomplete-paper .MuiMenuItem-root { color: #E8F1FF !important; }
+body.theme-dark .MuiMenuItem-root:hover,
+body.theme-dark .MuiAutocomplete-option.Mui-focused,
+body.theme-dark .MuiAutocomplete-option[aria-selected="true"] { background: rgba(255, 255, 255, 0.09) !important; }
+body.theme-dark .MuiDialog-paper .MuiTypography-root { color: #E8F1FF !important; }
+body.theme-dark .MuiDialog-paper .MuiCard-root .MuiTypography-root { color: #E8F1FF !important; }
+body.theme-dark .MuiListItemButton-root { color: #E8F1FF; }
+body.theme-dark .MuiListItemButton-root.Mui-selected .MuiListItemText-primary,
+body.theme-dark .MuiListItemButton-root.Mui-selected .MuiListItemText-secondary { color: #10254F !important; }
+body.theme-dark .side-active .MuiListItemText-primary,
+body.theme-dark .side-active .MuiTypography-root { color: #10254F !important; }
+body.theme-dark .side-active .MuiListItemIcon-root { color: #2363EA !important; }
+body.theme-dark .MuiListItemText-primary, body.theme-dark .MuiListItemText-secondary { color: #E8F1FF !important; }
+
+/* ---------- Alerts ---------- */
+body.theme-dark .MuiAlert-root { color: inherit; border: 1px solid transparent; }
+body.theme-dark .MuiAlert-root .MuiTypography-root,
+body.theme-dark .MuiAlert-root .MuiAlert-message { color: inherit !important; }
+body.theme-dark .MuiAlert-standardInfo { background-color: #102B4D !important; color: #A6D5FF !important; border-color: #264A78; }
+body.theme-dark .MuiAlert-standardSuccess { background-color: #0D332C !important; color: #7DEBC4 !important; border-color: #1C5A4A; }
+body.theme-dark .MuiAlert-standardWarning { background-color: #3A2B12 !important; color: #FFD08A !important; border-color: #6B4E1E; }
+body.theme-dark .MuiAlert-standardError { background-color: #3B1A22 !important; color: #FFA3B1 !important; border-color: #6B2C3A; }
+body.theme-dark .MuiAlert-action .MuiButton-root { color: inherit !important; }
+
+/* ---------- Misc ---------- */
+body.theme-dark .hero-bg { color-scheme: light; }
+body.theme-dark .card-hover:hover { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48) !important; }
+body.theme-dark .linear-progress-track { background-color: #223757 !important; }
+body.theme-dark ::-webkit-scrollbar-thumb { background: #35507B; }
+body.theme-dark .MuiAvatar-root { color: #FFFFFF; }

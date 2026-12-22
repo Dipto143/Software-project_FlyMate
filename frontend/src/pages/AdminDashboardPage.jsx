@@ -26,7 +26,7 @@ export default function AdminDashboardPage() {
   return (
     <Box>
       {/* Admin homepage hero */}
-      <Card sx={{ mb: 2.3, position: 'relative', overflow: 'hidden', border: 'none', borderRadius: 4, background: 'linear-gradient(115deg, #10254F 0%, #2363EA 46%, #14B7A5 78%, #8C5BF4 100%)', boxShadow: '0 16px 36px rgba(35,99,234,0.28)' }}>
+      <Card className="travel-hero-card" sx={{ mb: 2.3, position: 'relative', overflow: 'hidden', border: 'none', borderRadius: 4, background: 'linear-gradient(115deg, #10254F 0%, #2363EA 46%, #14B7A5 78%, #8C5BF4 100%)', boxShadow: '0 16px 36px rgba(35,99,234,0.28)' }}>
         <Box sx={{ position: 'absolute', right: -40, top: -70, width: 230, height: 230, borderRadius: '50%', background: 'rgba(255,255,255,0.10)' }} />
         <Box sx={{ position: 'absolute', left: '42%', bottom: -90, width: 200, height: 200, borderRadius: '50%', background: 'rgba(255,255,255,0.08)' }} />
         <Box sx={{ position: 'relative', display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 2, p: '20px 26px' }}>
