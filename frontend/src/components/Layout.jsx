@@ -1,10 +1,12 @@
 import { Outlet, NavLink, useNavigate, useLocation, Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import {
   AppBar, Avatar, Box, Button, Chip, Divider, Drawer, List, ListItemButton,
   ListItemIcon, ListItemText, Toolbar, Typography,
 } from '@mui/material';
 import { useAuth } from '../contexts/AuthContext.jsx';
 import ThemeModeSwitch from './ThemeModeSwitch.jsx';
+import { AVATAR_EVENT, getAvatar } from '../utils/avatar.js';
 
 const TRAVELER_NAV = [
   { to: '/home', label: 'Home', icon: '🏠', end: true },
@@ -31,6 +33,18 @@ export default function Layout() {
   const isAdmin = user?.role === 'admin';
   const navItems = isAdmin ? ADMIN_NAV : TRAVELER_NAV;
   const initials = (user?.name || 'FM').split(' ').map((p) => p[0]).slice(0, 2).join('').toUpperCase();
+  const [avatar, setAvatar] = useState(() => getAvatar(user?.id));
+
+  useEffect(() => {
+    const refresh = () => setAvatar(getAvatar(user?.id));
+    refresh();
+    window.addEventListener(AVATAR_EVENT, refresh);
+    window.addEventListener('storage', refresh);
+    return () => {
+      window.removeEventListener(AVATAR_EVENT, refresh);
+      window.removeEventListener('storage', refresh);
+    };
+  }, [user?.id]);
 
   const handleLogout = async () => {
     await logout();
@@ -57,7 +71,7 @@ export default function Layout() {
           <ThemeModeSwitch />
           <Chip label="Demo data" size="small" sx={{ bgcolor: 'rgba(255,255,255,0.18)', color: '#FFFFFF', border: '1px solid rgba(255,255,255,0.35)', fontWeight: 700 }} />
           <Chip label={isAdmin ? 'Administrator' : 'Traveler'} size="small" sx={{ bgcolor: isAdmin ? 'rgba(140,91,244,0.42)' : 'rgba(249,114,22,0.38)', color: '#FFFFFF', border: '1px solid rgba(255,255,255,0.4)', fontWeight: 700 }} />
-          <Avatar sx={{ width: 34, height: 34, fontSize: 12, fontWeight: 800, background: 'linear-gradient(135deg, #F97216, #8C5BF4)', border: '2px solid rgba(255,255,255,0.75)' }}>
+          <Avatar src={avatar || undefined} imgProps={{ alt: user?.name || 'Profile photo' }} sx={{ width: 34, height: 34, fontSize: 12, fontWeight: 800, background: 'linear-gradient(135deg, #F97216, #8C5BF4)', border: '2px solid rgba(255,255,255,0.75)', '& img': { objectFit: 'cover' } }}>
             {initials}
           </Avatar>
           <Button size="small" variant="outlined" color="inherit" onClick={handleLogout} sx={{ borderColor: 'rgba(255,255,255,0.78)', color: '#FFFFFF', background: 'rgba(255,255,255,0.12)', '&:hover': { borderColor: '#FFFFFF', bgcolor: 'rgba(255,255,255,0.24)' } }}>
