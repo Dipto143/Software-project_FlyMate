@@ -2,6 +2,7 @@ import { Router } from 'express';
 import crypto from 'crypto';
 import { z } from 'zod';
 import { badRequest, conflict, forbidden, notFound, AppError } from '../utils/errors.js';
+import { isValidDate } from '../utils/validation.js';
 import { validate } from '../middleware/validate.js';
 import { authRequired } from '../middleware/auth.js';
 import { FLIGHT_SELECT, mapFlight, fetchFlightById } from '../services/flights.js';
@@ -14,6 +15,9 @@ const idParams = z.object({ id: z.coerce.number().int().positive() });
 const createSchema = z.object({
   flightId: z.coerce.number().int().positive(),
   passengerName: z.string().trim().min(1, 'Passenger name is required').max(120),
+  passportNumber: z.string().trim().regex(/^[A-Za-z0-9]{5,20}$/, 'Passport number must be 5–20 letters or digits').transform((v) => v.toUpperCase()),
+  passportExpiry: z.string().refine(isValidDate, 'Passport expiry must be a valid YYYY-MM-DD date'),
+  nationality: z.string().trim().min(2, 'Nationality is required').max(60),
   seats: z.coerce.number().int().min(1, 'At least 1 seat is required').max(4, 'Up to 4 seats per demo booking'),
 }).strict();
 const paySchema = z.object({
@@ -66,6 +70,9 @@ export function bookingsRouter(db) {
       bookingRef: row.booking_ref,
       userId: row.user_id,
       passengerName: row.passenger_name,
+      passportNumber: row.passport_number,
+      passportExpiry: row.passport_expiry,
+      nationality: row.nationality,
       seats: row.seats,
       totalAmount: Number(row.total_amount),
       currency: row.currency,
@@ -120,16 +127,19 @@ export function bookingsRouter(db) {
 
   router.post('/', auth, validate({ body: createSchema }), (req, res, next) => {
     try {
-      const { flightId, passengerName, seats } = req.body;
+      const { flightId, passengerName, passportNumber, passportExpiry, nationality, seats } = req.body;
       const flight = fetchFlightById(db, flightId);
       if (!flight) throw notFound('Flight not found', 'FLIGHT_NOT_FOUND');
+      if (passportExpiry < flight.departureAt.slice(0, 10)) {
+        throw badRequest('Passport expiry must be on or after the flight departure date', [{ field: 'passportExpiry', message: 'Passport must remain valid through the departure date' }], 'PASSPORT_EXPIRED');
+      }
       const totalAmount = roundMoney(flight.baseFare * seats);
       const bookingRef = uniqueRef('booking_ref', 'bookings', 'FM');
       const now = new Date().toISOString();
       const info = db.prepare(
-        `INSERT INTO bookings (booking_ref, user_id, flight_id, passenger_name, seats, total_amount, currency, status, updated_at, created_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, 'pending_payment', ?, ?)`
-      ).run(bookingRef, req.user.id, flightId, passengerName, seats, totalAmount, flight.currency, now, now);
+        `INSERT INTO bookings (booking_ref, user_id, flight_id, passenger_name, passport_number, passport_expiry, nationality, seats, total_amount, currency, status, updated_at, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending_payment', ?, ?)`
+      ).run(bookingRef, req.user.id, flightId, passengerName, passportNumber, passportExpiry, nationality, seats, totalAmount, flight.currency, now, now);
       const booking = getBookingRow(info.lastInsertRowid);
       res.status(201).json({ booking: bookingResponse(booking) });
     } catch (err) { next(err); }

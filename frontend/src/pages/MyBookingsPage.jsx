@@ -158,6 +158,12 @@ export default function MyBookingsPage() {
                     </Typography>
                   </Box>
                 </Box>
+                {b.passportNumber && (
+                  <Box sx={{ mt: 1.1, px: 1.2, py: 0.8, borderRadius: 2, bgcolor: '#F2F7FF', border: '1px solid #D6E4FF', display: 'flex', gap: 1.5, flexWrap: 'wrap', alignItems: 'center', fontSize: 12 }}>
+                    <Typography sx={{ fontSize: 12, fontWeight: 800, color: '#10254F' }}>🛂 Passport</Typography>
+                    <Typography sx={{ fontSize: 12, color: '#34455E' }}><b>{b.passportNumber}</b> · expires {formatDate(b.passportExpiry)} · {b.nationality}</Typography>
+                  </Box>
+                )}
 
                 {b.refundAmount != null && (
                   <Box sx={{ mt: 1.3, p: 1.2, borderRadius: 2.2, bgcolor: '#FFF7EE', border: '1px solid #FFE1BF', display: 'flex', gap: 2, flexWrap: 'wrap', fontSize: 12.5 }}>

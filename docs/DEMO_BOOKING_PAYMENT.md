@@ -24,6 +24,9 @@ bookings (
   user_id        INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   flight_id      INTEGER NOT NULL REFERENCES flights(id) ON DELETE RESTRICT,
   passenger_name TEXT NOT NULL,
+  passport_number TEXT NOT NULL,
+  passport_expiry TEXT NOT NULL,
+  nationality TEXT NOT NULL,
   seats          INTEGER NOT NULL CHECK (seats BETWEEN 1 AND 4),
   total_amount   NUMERIC NOT NULL CHECK (total_amount >= 0),
   currency       TEXT NOT NULL,
@@ -52,7 +55,7 @@ Relationships: `users 1—N bookings`, `flights 1—N bookings` (restricted dele
 | Method | Path | Request | Success response | Errors |
 | --- | --- | --- | --- | --- |
 | GET | `/api/bookings` | — | `200 { data: [Booking] }` newest first; each includes flight + latest payment + payment history | 401 |
-| POST | `/api/bookings` | `{ flightId, passengerName, seats }` (seats 1–4) | `201 { booking }` with `bookingRef`, `totalAmount = baseFare × seats`, status `pending_payment` | 400, 401, 404 |
+| POST | `/api/bookings` | `{ flightId, passengerName, passportNumber, passportExpiry, nationality, seats }` (seats 1–4; passport expiry must be on/after departure) | `201 { booking }` with `bookingRef`, `totalAmount = baseFare × seats`, status `pending_payment` | 400, 401, 404 |
 | GET | `/api/bookings/:id` | — | `200 { booking }` | 401, 403 foreign owner, 404 |
 | POST | `/api/bookings/:id/pay` | `{ method: "card" \| "bkash" \| "paypal" \| "bank_transfer", simulateFailure?: boolean }` | `200 { booking, payment }` — booking `confirmed`, payment `paid`, `transactionRef` `MOCK-…` | 400, 401, 402 `PAYMENT_FAILED` (simulated), 403, 404, 409 already paid/cancelled |
 | POST | `/api/bookings/:id/cancel` | — | `200 { booking }` — status `cancelled`; paid mock payment becomes `refunded` | 401, 403, 404, 409 already cancelled |

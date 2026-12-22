@@ -23,7 +23,7 @@ FlyMate is a full-stack web application that helps travelers search and compare 
 - **Frontend:** React 18, Vite, Material UI (MUI 6), React Router, Axios
 - **Backend:** Node.js 20, Express.js 4, JWT (`jsonwebtoken`), bcryptjs, Zod validation, Swagger UI
 - **Database:** SQLite 3 (`better-sqlite3`) with `PRAGMA foreign_keys = ON`, 11 tables in 3NF (8 baseline + bookings/payments + policies), CHECK constraints and date-range triggers
-- **Testing:** Vitest + Supertest (8 unit tests, 20 API test suites / 28 tests, 236 assertions; 26 functional test cases)
+- **Testing:** Vitest + Supertest (8 unit tests, 20 API test suites / 28 tests, 241 assertions; 26 functional test cases)
 
 ## Implemented features (Phase 3 — working app)
 
@@ -31,7 +31,7 @@ FlyMate is a full-stack web application that helps travelers search and compare 
 - **Flight discovery:** Search by origin, destination and date; filter by airline, cabin class and price; sort; pagination; 2–4 flight side-by-side comparison with mixed-currency notice; save/remove saved flights.
 - **Trip planning:** Trip CRUD with date validation; itinerary activity CRUD within trip dates; expense CRUD with non-negative amounts; automatic budget summary (`remaining = planned − expenses`).
 - **Profile:** View and update own name/email; role and status changes rejected.
-- **Demo booking & mock payment (optional extension):** clearly-labelled demo booking (passenger, 1–4 seats, total = fare × seats), mock checkout (card/bKash/PayPal/bank-transfer), simulated failure/retry, cancel, **cabin-based refund policy** (`RFD-…`), **flight change** (up to 2 changes, same route/currency, $0–$50 fee). No real charge, card data or ticket. See `docs/DEMO_BOOKING_PAYMENT.md`.
+- **Demo booking & mock payment (optional extension):** clearly-labelled demo booking (passenger, 1–4 seats, total = fare × seats), mock checkout (card/bKash/PayPal/bank-transfer), simulated failure/retry, cancel, **cabin-based refund policy** (`RFD-…`), **flight change** (up to 2 changes, same route/currency, $0–$50 fee). No real charge, card data or ticket. Passenger details include **passport number, passport expiry (valid on/after departure) and nationality**, stored with the demo booking and shown in receipts/My Bookings. See `docs/DEMO_BOOKING_PAYMENT.md`.
 - **Modern OTA-inspired features (demo data only — no live third-party API):** **Popular flight deals** strip on landing page, **7-day price calendar** on flight search, **Policy Center** (`/policies`, 5 seeded policies), refund & flight-change policies, and a **colourful blue/teal/green/purple/orange multi-accent theme matching the training requirement deck**. See `docs/OTA_INSPIRED_FEATURES.md`.
 - **Administration:** Flight CRUD with referential delete restrictions; airline and airport CRUD; user listing and block/unblock; aggregate statistics dashboard.
 - **Colourful UI:** gradient hero, gradient primary buttons, violet/blue brand, colour-coded stat and budget cards, pastel badges, role-specific sidebar navigation, loading/empty/error states, dialogs for forms and destructive confirmations.
@@ -112,7 +112,7 @@ FlyMate/
 
 ```bash
 cd backend
-npm test        # 8 unit tests + 20 API test suites (28 tests, 236 assertions), all passing
+npm test        # 8 unit tests + 20 API test suites (28 tests, 241 assertions), all passing
 ```
 
 Frontend production build:
@@ -156,7 +156,7 @@ Status: **Final v1.0 (complete)**.
 | Test Report (16 pages) | `FlyMate_D3_Test_Report.docx` / `FlyMate_D3_Test_Report.pdf` |
 | UI evidence screenshots (1280 × 900) | `docs/screenshots/01_landing_login.jpeg` … `17_change_flight.jpeg` |
 
-Test results: **28/28 automated tests passed** (8 unit tests with 34 assertions + 20 API test suites with 202 assertions), **26/26 functional test cases passed** (TC-01 to TC-26, including demo booking/refund/change and OTA-inspired deals/price calendar/policies), 14/14 functional requirements covered, NFR-04 performance target met (20/20 search requests within 2 s; average 3.3 ms, p95 4.2 ms on 500 seeded flights), 10 bugs logged (3 High fixed, 6 Low fixed, 1 Low accepted limitation), 0 open Critical/High defects. Database `PRAGMA integrity_check` = ok and no foreign key violations.
+Test results: **28/28 automated tests passed** (8 unit tests with 34 assertions + 20 API test suites with 207 assertions), **26/26 functional test cases passed** (TC-01 to TC-26, including demo booking/refund/change and OTA-inspired deals/price calendar/policies), 14/14 functional requirements covered, NFR-04 performance target met (20/20 search requests within 2 s; average 3.3 ms, p95 4.2 ms on 500 seeded flights), 10 bugs logged (3 High fixed, 6 Low fixed, 1 Low accepted limitation), 0 open Critical/High defects. Database `PRAGMA integrity_check` = ok and no foreign key violations.
 
 ### Visual direction
 

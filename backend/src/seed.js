@@ -373,8 +373,8 @@ export function seedDatabase(db) {
 
   // Demo booking + mock payment (optional extension; clearly labelled demo data)
   const demoBooking = db.prepare(
-    `INSERT INTO bookings (booking_ref, user_id, flight_id, passenger_name, seats, total_amount, currency, status, created_at)
-     VALUES ('FM-DEMO01', ?, ?, 'MONDOL DIPTO', 1, 680.00, 'USD', 'confirmed', '2026-12-21T09:00:00.000Z')`
+    `INSERT INTO bookings (booking_ref, user_id, flight_id, passenger_name, passport_number, passport_expiry, nationality, seats, total_amount, currency, status, created_at)
+     VALUES ('FM-DEMO01', ?, ?, 'MONDOL DIPTO', 'A01234567', '2031-06-30', 'Bangladeshi', 1, 680.00, 'USD', 'confirmed', '2026-12-21T09:00:00.000Z')`
   ).run(demoId, flightIds.CA106);
   db.prepare(
     `INSERT INTO payments (payment_ref, booking_id, amount, currency, method, status, transaction_ref, paid_at, created_at)

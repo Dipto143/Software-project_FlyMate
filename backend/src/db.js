@@ -12,6 +12,9 @@ export function ensureMigrations(db) {
   // Add optional booking-extension columns to existing databases created before the policy update.
   const bookingCols = new Set(db.prepare('PRAGMA table_info(bookings)').all().map((c) => c.name));
   const additions = [
+    ['passport_number', "TEXT NOT NULL DEFAULT ''"],
+    ['passport_expiry', "TEXT NOT NULL DEFAULT ''"],
+    ['nationality', "TEXT NOT NULL DEFAULT ''"],
     ['refund_amount', 'NUMERIC'],
     ['refund_fee', 'NUMERIC'],
     ['refund_ref', 'TEXT'],

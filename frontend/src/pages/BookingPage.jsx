@@ -40,7 +40,7 @@ export default function BookingPage() {
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
-  const [form, setForm] = useState({ passengerName: user?.name || '', seats: '1' });
+  const [form, setForm] = useState({ passengerName: user?.name || '', seats: '1', passportNumber: '', passportExpiry: '', nationality: '' });
   const [method, setMethod] = useState('card');
   const [simulateFailure, setSimulateFailure] = useState(false);
   const [refundOpen, setRefundOpen] = useState(false);
@@ -80,6 +80,9 @@ export default function BookingPage() {
       const { data } = await api.post('/bookings', {
         flightId: Number(flightId),
         passengerName: form.passengerName,
+        passportNumber: form.passportNumber,
+        passportExpiry: form.passportExpiry,
+        nationality: form.nationality,
         seats: Number(form.seats),
       });
       navigate(`/bookings/${data.booking.id}/pay`, { replace: true });
@@ -168,6 +171,7 @@ export default function BookingPage() {
                 <Typography sx={{ fontSize: 12.5, color: '#64748B' }}>Booking reference</Typography>
                 <Typography sx={{ fontSize: 20, fontWeight: 900, color: '#10254F', letterSpacing: '.04em', mb: 1.2 }}>{booking.bookingRef}</Typography>
                 <Typography sx={{ fontSize: 13 }}><b>Passenger:</b> {booking.passengerName}</Typography>
+                <Typography sx={{ fontSize: 13 }}><b>Passport:</b> {booking.passportNumber} · exp {formatDate(booking.passportExpiry)} · {booking.nationality}</Typography>
                 <Typography sx={{ fontSize: 13 }}><b>Seats:</b> {booking.seats}</Typography>
                 <Typography sx={{ fontSize: 13 }}><b>Total:</b> {formatCurrency(booking.totalAmount, booking.currency)}</Typography>
                 <Typography sx={{ fontSize: 13 }}><b>Payment:</b> {booking.payment?.method} · {booking.payment?.status}</Typography>
@@ -223,6 +227,7 @@ export default function BookingPage() {
               <Typography sx={{ fontSize: 14, fontWeight: 800, color: '#10254F', mb: 1 }}>Booking details</Typography>
               <Typography sx={{ fontSize: 13 }}><b>Reference:</b> {booking.bookingRef}</Typography>
               <Typography sx={{ fontSize: 13 }}><b>Passenger:</b> {booking.passengerName} · {booking.seats} seat(s)</Typography>
+              <Typography sx={{ fontSize: 13 }}><b>Passport:</b> {booking.passportNumber} · exp {formatDate(booking.passportExpiry)} · {booking.nationality}</Typography>
               <Typography sx={{ fontSize: 13 }}><b>Total:</b> {formatCurrency(booking.totalAmount, booking.currency)}</Typography>
               {booking.refundAmount != null && (
                 <>
@@ -257,6 +262,7 @@ export default function BookingPage() {
                 <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 0.8, fontSize: 13 }}>
                   <Typography sx={{ fontSize: 13 }}><b>Passenger:</b> {booking.passengerName}</Typography>
                   <Typography sx={{ fontSize: 13 }}><b>Seats:</b> {booking.seats}</Typography>
+                  <Typography sx={{ fontSize: 13, gridColumn: 'span 2' }}><b>Passport:</b> {booking.passportNumber} · exp {formatDate(booking.passportExpiry)} · {booking.nationality}</Typography>
                   <Typography component="div" sx={{ fontSize: 13, display: 'flex', alignItems: 'center', gap: 0.8 }}><b>Status:</b> {statusChip(booking.status)}</Typography>
                   <Typography sx={{ fontSize: 13 }}><b>Total:</b> {formatCurrency(booking.totalAmount, booking.currency)}</Typography>
                 </Box>
@@ -323,6 +329,43 @@ export default function BookingPage() {
               <TextField select label="Seats" fullWidth value={form.seats} onChange={(e) => setForm({ ...form, seats: e.target.value })} sx={{ mb: 1.5 }}>
                 {[1, 2, 3, 4].map((n) => <MenuItem key={n} value={String(n)}>{n} seat{n > 1 ? 's' : ''}</MenuItem>)}
               </TextField>
+              <Box sx={{ p: 1.5, mb: 1.6, borderRadius: 2.5, background: 'linear-gradient(135deg,#E7EFFF 0%,#E4FAF6 55%,#F1E9FF 100%)', border: '1px solid #CFE0FA' }}>
+                <Typography sx={{ fontSize: 12, fontWeight: 900, color: '#10254F', mb: 1.1, display: 'flex', alignItems: 'center', gap: 0.6 }}>
+                  🛂 Passport details
+                  <Chip label="Demo data only" size="small" sx={{ bgcolor: '#FFFFFF', color: '#2363EA', fontSize: 9.5, height: 19, fontWeight: 800 }} />
+                </Typography>
+                <TextField
+                  label="Passport number"
+                  required
+                  fullWidth
+                  placeholder="e.g. A01234567"
+                  value={form.passportNumber}
+                  onChange={(e) => setForm({ ...form, passportNumber: e.target.value.toUpperCase() })}
+                  inputProps={{ maxLength: 20 }}
+                  helperText="5–20 letters or digits · stored as demo booking data only"
+                  sx={{ mb: 1.3, '& .MuiOutlinedInput-root': { background: '#fff' } }}
+                />
+                <TextField
+                  label="Passport expiry date"
+                  type="date"
+                  required
+                  fullWidth
+                  InputLabelProps={{ shrink: true }}
+                  value={form.passportExpiry}
+                  onChange={(e) => setForm({ ...form, passportExpiry: e.target.value })}
+                  helperText="Must remain valid on or after the flight departure date"
+                  sx={{ mb: 1.3, '& .MuiOutlinedInput-root': { background: '#fff' } }}
+                />
+                <TextField
+                  label="Nationality"
+                  required
+                  fullWidth
+                  placeholder="e.g. Bangladeshi"
+                  value={form.nationality}
+                  onChange={(e) => setForm({ ...form, nationality: e.target.value })}
+                  sx={{ '& .MuiOutlinedInput-root': { background: '#fff' } }}
+                />
+              </Box>
               <Box sx={{ p: 1.6, borderRadius: 2.5, bgcolor: '#F6FAFF', border: '1px solid #D8E7FB', mb: 1.6 }}>
                 <Typography sx={{ fontSize: 11, fontWeight: 800, color: '#1F4E9C', textTransform: 'uppercase', letterSpacing: '.05em' }}>Estimated total</Typography>
                 <Typography sx={{ fontSize: 25, fontWeight: 900, color: '#10254F' }}>{currentFlight ? formatCurrency(total, currentFlight.currency) : '—'}</Typography>

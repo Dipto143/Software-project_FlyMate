@@ -304,12 +304,15 @@ describe('TC-15 profile', () => {
 describe('TC-21 / TC-22 demo booking and mock payment extension', () => {
   it('creates a booking, supports ownership and mock payment failure/success/refund flows', async () => {
     const flight = db.prepare("SELECT id FROM flights WHERE flight_number = 'CZ392'").get();
-    const created = await request(app).post('/api/bookings').set(auth(demoToken)).send({ flightId: flight.id, passengerName: 'MONDOL DIPTO', seats: 2 });
+    const created = await request(app).post('/api/bookings').set(auth(demoToken)).send({ flightId: flight.id, passengerName: 'MONDOL DIPTO', passportNumber: 'A01234567', passportExpiry: '2031-06-30', nationality: 'Bangladeshi', seats: 2 });
     expect(created.status).toBe(201);
     expect(created.body.booking.status).toBe('pending_payment');
     expect(created.body.booking.totalAmount).toBe(1290);
     expect(created.body.booking.currency).toBe('USD');
     expect(created.body.booking.bookingRef).toMatch(/^FM-[A-F0-9]{8}$/);
+    expect(created.body.booking.passportNumber).toBe('A01234567');
+    expect(created.body.booking.passportExpiry).toBe('2031-06-30');
+    expect(created.body.booking.nationality).toBe('Bangladeshi');
     const bookingId = created.body.booking.id;
 
     const list = await request(app).get('/api/bookings').set(auth(demoToken));
@@ -359,12 +362,15 @@ describe('TC-21 / TC-22 demo booking and mock payment extension', () => {
 
   it('validates booking input and restricts deletion of booked flights', async () => {
     const flight = db.prepare("SELECT id FROM flights WHERE flight_number = 'MU564'").get();
-    const noSeats = await request(app).post('/api/bookings').set(auth(demoToken)).send({ flightId: flight.id, passengerName: 'Test', seats: 0 });
+    const noSeats = await request(app).post('/api/bookings').set(auth(demoToken)).send({ flightId: flight.id, passengerName: 'Test', passportNumber: 'A01234567', passportExpiry: '2031-06-30', nationality: 'Bangladeshi', seats: 0 });
     expect(noSeats.status).toBe(400);
-    const tooManySeats = await request(app).post('/api/bookings').set(auth(demoToken)).send({ flightId: flight.id, passengerName: 'Test', seats: 5 });
+    const tooManySeats = await request(app).post('/api/bookings').set(auth(demoToken)).send({ flightId: flight.id, passengerName: 'Test', passportNumber: 'A01234567', passportExpiry: '2031-06-30', nationality: 'Bangladeshi', seats: 5 });
     expect(tooManySeats.status).toBe(400);
-    const missingFlight = await request(app).post('/api/bookings').set(auth(demoToken)).send({ flightId: 999999, passengerName: 'Test', seats: 1 });
+    const missingFlight = await request(app).post('/api/bookings').set(auth(demoToken)).send({ flightId: 999999, passengerName: 'Test', passportNumber: 'A01234567', passportExpiry: '2031-06-30', nationality: 'Bangladeshi', seats: 1 });
     expect(missingFlight.status).toBe(404);
+    const expiredPassport = await request(app).post('/api/bookings').set(auth(demoToken)).send({ flightId: flight.id, passengerName: 'Test', passportNumber: 'A01234567', passportExpiry: '2026-01-01', nationality: 'Bangladeshi', seats: 1 });
+    expect(expiredPassport.status).toBe(400);
+    expect(expiredPassport.body.error.code).toBe('PASSPORT_EXPIRED');
     const badMethod = await request(app).post(`/api/bookings/${db.prepare("SELECT id FROM bookings WHERE booking_ref = 'FM-DEMO01'").get().id}/pay`).set(auth(demoToken)).send({ method: 'bitcoin' });
     expect(badMethod.status).toBe(400);
     const demoFlight = db.prepare("SELECT flight_id FROM bookings WHERE booking_ref = 'FM-DEMO01'").get().flight_id;
@@ -415,7 +421,7 @@ describe('TC-24 Trip.com-inspired policies, deals and price calendar', () => {
 describe('TC-25 refund policy', () => {
   it('applies cabin-based refund fees and rejects invalid refund states', async () => {
     const flight = db.prepare("SELECT id FROM flights WHERE flight_number = 'BG087'").get();
-    const created = await request(app).post('/api/bookings').set(auth(demoToken)).send({ flightId: flight.id, passengerName: 'MONDOL DIPTO', seats: 1 });
+    const created = await request(app).post('/api/bookings').set(auth(demoToken)).send({ flightId: flight.id, passengerName: 'MONDOL DIPTO', passportNumber: 'A01234567', passportExpiry: '2031-06-30', nationality: 'Bangladeshi', seats: 1 });
     expect(created.status).toBe(201);
     expect(created.body.booking.totalAmount).toBe(1140);
     const bookingId = created.body.booking.id;
@@ -428,7 +434,7 @@ describe('TC-25 refund policy', () => {
     expect(pendingCancel.body.booking.refundAmount).toBeNull();
 
     const flight2 = db.prepare("SELECT id FROM flights WHERE flight_number = 'BG087'").get();
-    const b2 = await request(app).post('/api/bookings').set(auth(demoToken)).send({ flightId: flight2.id, passengerName: 'MONDOL DIPTO', seats: 1 });
+    const b2 = await request(app).post('/api/bookings').set(auth(demoToken)).send({ flightId: flight2.id, passengerName: 'MONDOL DIPTO', passportNumber: 'A01234567', passportExpiry: '2031-06-30', nationality: 'Bangladeshi', seats: 1 });
     const paid = await request(app).post(`/api/bookings/${b2.body.booking.id}/pay`).set(auth(demoToken)).send({ method: 'card' });
     expect(paid.status).toBe(200);
     expect(paid.body.booking.refundEstimate).toMatchObject({ feePct: 10, fee: 114, refundAmount: 1026 });
@@ -490,7 +496,7 @@ describe('TC-26 flight change policy', () => {
     expect(optsAfter.body.policy.remainingChanges).toBe(0);
     expect(optsAfter.body.options.length).toBe(0);
 
-    const pending = await request(app).post('/api/bookings').set(auth(demoToken)).send({ flightId: ca102.flight.id, passengerName: 'Pending Change', seats: 1 });
+    const pending = await request(app).post('/api/bookings').set(auth(demoToken)).send({ flightId: ca102.flight.id, passengerName: 'Pending Change', passportNumber: 'A01234567', passportExpiry: '2031-06-30', nationality: 'Bangladeshi', seats: 1 });
     const pendingOpts = await request(app).get(`/api/bookings/${pending.body.booking.id}/change-options`).set(auth(demoToken));
     expect(pendingOpts.status).toBe(409);
     expect(pendingOpts.body.error.code).toBe('CHANGE_NOT_ALLOWED');
