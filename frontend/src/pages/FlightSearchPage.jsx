@@ -167,7 +167,7 @@ export default function FlightSearchPage() {
             <Typography sx={{ fontSize: 13.5, fontWeight: 800, color: '#0F294D' }}>Price calendar · next 7 days</Typography>
             <Typography sx={{ fontSize: 11.5, color: '#5B6B82' }}>Lowest demo fare per day · click a date to search</Typography>
           </Box>
-          <Chip label="Trip.com-style fare preview" size="small" sx={{ bgcolor: '#FFF0DC', color: '#9A3B00', fontWeight: 800, fontSize: 10.5 }} />
+          <Chip label="Fare preview · next 7 days" size="small" sx={{ bgcolor: '#FFF0DC', color: '#9A3B00', fontWeight: 800, fontSize: 10.5 }} />
         </Box>
         <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', gap: 1 }}>
           {calendar.map((day) => {

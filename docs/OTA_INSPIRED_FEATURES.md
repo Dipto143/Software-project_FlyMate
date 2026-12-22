@@ -1,19 +1,19 @@
-# Trip.com-Inspired Enhancements — Deals, Price Calendar, Policy Center, Refund & Flight Change
+# Modern OTA-Inspired Enhancements — Deals, Price Calendar, Policy Center, Refund & Flight Change
 
 **FlyMate · Topic T-15 · Group 17 · Optional Phase 3 extension**
 
-> **Important:** FlyMate does **not** call Trip.com's live API or scrape Trip.com pages. Trip.com does not provide a free public flight API to this project, and scraping/private endpoints would violate access terms. Instead, this extension implements **Trip.com-style travel-booking experiences** using FlyMate's own local demo catalogue and clearly labelled demonstration data. No real charge, refund or ticket is issued.
+> **Important:** FlyMate does **not** call any third-party live flight API or scrape external travel websites. Scraping or private endpoints would violate access terms. Instead, this extension implements familiar **modern OTA travel-booking experiences** (popular deals, fare calendar, policy center, refund/change flows) using FlyMate's own local demo catalogue and clearly labelled demonstration data. No real charge, refund or ticket is issued.
 
 ## 1. What was added
 
 | Area | Addition |
 | --- | --- |
-| Landing page | Dynamic bright blue/cyan/orange Trip.com-inspired palette; **Popular flight deals** strips (6 demo routes with lowest sample fare); **Help & Policies** link |
+| Landing page | Dynamic bright blue/cyan/orange high-contrast OTA-style palette; **Popular flight deals** strips (6 demo routes with lowest sample fare); **Help & Policies** link |
 | Flight search | **Price calendar** (next 7 days, lowest demo fare per day, click a date to search); orange **Book** CTA |
 | Policy center | New public page `/policies` and API (`policies` table with 5 seeded policies) |
 | Refund policy | Cabin-based mock refund fees: First 0%, Business 10%, Premium Economy 20%, Economy 30%; refund reference `RFD-…` |
 | Flight change | Confirmed demo bookings can switch to another flight on the same route/currency, up to 2 changes, cabin-based change fee; new page `/bookings/:id/change` |
-| Visual design | Trip.com-style dynamic contrast: deep navy `#0F294D`, bright blue `#287DFA`, cyan `#00A8E8`, warm orange `#FF7A00` CTA, vivid radial-gradient background, high-contrast tables/cards/buttons |
+| Visual design | Modern OTA-style dynamic contrast: deep navy `#0F294D`, bright blue `#287DFA`, cyan `#00A8E8`, warm orange `#FF7A00` CTA, vivid radial-gradient background, high-contrast tables/cards/buttons |
 | Database | 11 application tables total: baseline 8 + `bookings`, `payments` + `policies`; booking columns for refund/change added via schema + migration helper |
 | API | 53 total endpoints (baseline 41 + booking extension 5 + policies 2 + deals 1 + price calendar 1 + refund 1 + change options 1 + change 1) |
 | Tests | 28 automated tests (8 unit + 20 API suites, 231 assertions) all pass; functional test cases TC-24–TC-26 added (26 total) |
@@ -63,7 +63,7 @@ Example: Economy booking total $680 → fee $204 → mock refund $476 (`RFD-XXXX
 | `/bookings/:id/change` | Change Flight | Alternative flights, fees, new total, policy panel and confirm dialog |
 | `/bookings/:id/pay` | Payment/Receipt | Booking confirmed view includes refund estimate and Change flight action |
 
-## 5. Colour system — Trip.com-inspired dynamic contrast
+## 5. Colour system — dynamic high-contrast OTA-inspired palette
 
 | Token | Hex | Usage |
 | --- | --- | --- |
@@ -81,5 +81,5 @@ Implemented in `frontend/src/theme.js` and `frontend/src/index.css`; the previou
 - Unit tests `UT-07` (refund calculation) and `UT-08` (change fee/total/limit) added.
 - API tests `TC-24` (policies, deals, price calendar), `TC-25` (refund policy), `TC-26` (flight change policy) added.
 - Updated D-3 report reflects 28 automated tests and 26 functional test cases.
-- New screenshots: `docs/screenshots/15_policies.jpeg`, `17_change_flight.jpeg`; refreshed all app screens with the new Trip.com-inspired palette (`01` … `17`).
+- New screenshots: `docs/screenshots/15_policies.jpeg`, `17_change_flight.jpeg`; refreshed all app screens with the new blue/cyan/orange palette (`01` … `17`).
 - Run: `cd backend && npm test` → 28 passing.

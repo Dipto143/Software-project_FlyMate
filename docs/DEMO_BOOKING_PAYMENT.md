@@ -91,4 +91,4 @@ The booking extension now also supports:
 - Additional columns are created by `database/schema.sql` and back-filled for existing databases by `ensureMigrations()` in `backend/src/db.js`.
 - UI: `/bookings/:id/change` (Change Flight page), refund/change actions on `/bookings` and confirmed receipt, plus new Policy Center `/policies`.
 
-Full details, new Trip.com-inspired features and the refreshed blue/cyan/orange theme are documented in `docs/TRIPCOM_INSPIRED_FEATURES.md`.
+Full details, new OTA-inspired features and the refreshed blue/cyan/orange theme are documented in `docs/OTA_INSPIRED_FEATURES.md`.

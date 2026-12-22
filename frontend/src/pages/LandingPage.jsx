@@ -174,7 +174,7 @@ export default function LandingPage() {
       <Box sx={{ px: 6, py: 5, bgcolor: 'rgba(255,255,255,0.80)', borderTop: '1px solid #D9E8FA' }}>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 2, flexWrap: 'wrap', mb: 2.5 }}>
           <Box>
-            <Chip label="Trip.com-inspired demo deals" size="small" sx={{ bgcolor: '#FFE8CC', color: '#9A3B00', fontWeight: 800, mb: 1 }} />
+            <Chip label="Handpicked demo deals" size="small" sx={{ bgcolor: '#FFE8CC', color: '#9A3B00', fontWeight: 800, mb: 1 }} />
             <Typography variant="h4" sx={{ fontSize: 27, fontWeight: 900, color: '#0F294D' }}>Popular flight deals</Typography>
             <Typography sx={{ fontSize: 13.5, color: '#5B6B82', mt: 0.5 }}>
               Frequently searched demo routes with their lowest sample fare — sign in to explore dates and compare.
@@ -216,7 +216,7 @@ export default function LandingPage() {
           })}
         </Box>
         <Typography sx={{ fontSize: 11.5, color: '#6B7C93', mt: 2 }}>
-          All routes, prices and deals are demonstration data generated locally — FlyMate does not call live Trip.com APIs or display real-time inventory.
+          All routes, prices and deals are demonstration data generated locally — not live airline inventory or booking prices.
         </Typography>
       </Box>
     </Box>

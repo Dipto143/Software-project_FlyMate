@@ -1,6 +1,6 @@
 import { createTheme } from '@mui/material/styles';
 
-// Trip.com-inspired dynamic palette: deep navy, bright travel blue, cyan, warm orange CTA.
+// Modern travel-booking inspired palette: deep navy, bright travel blue, cyan, warm orange CTA.
 export const theme = createTheme({
   palette: {
     mode: 'light',
