@@ -35,7 +35,7 @@ FlyMate is a full-stack web application that helps travelers search and compare 
 - **Modern OTA-inspired features (demo data only — no live third-party API):** **Popular flight deals** strip on landing page, **7-day price calendar** on flight search, **Policy Center** (`/policies`, 5 seeded policies), refund & flight-change policies, and a **colourful blue/teal/green/purple/orange multi-accent theme matching the training requirement deck**. See `docs/OTA_INSPIRED_FEATURES.md`.
 - **Administration:** Flight CRUD with referential delete restrictions; airline and airport CRUD; user listing and block/unblock; aggregate statistics dashboard.
 - **Colourful UI:** gradient hero, gradient primary buttons, violet/blue brand, colour-coded stat and budget cards, pastel badges, role-specific sidebar navigation, loading/empty/error states, dialogs for forms and destructive confirmations.
-- **API docs:** 41 REST endpoints documented in the D-2 report and explorable in Swagger UI.
+- **API docs:** 53 REST endpoints (41 baseline in D-2 + 12 extension endpoints documented in addenda) explorable in Swagger UI at `/api/docs`.
 
 ## Quick start (local demo)
 

@@ -5,7 +5,7 @@ export const openApiSpec = {
     version: '1.0.0',
     description: 'Smart Flight & Travel Planning Assistant — Topic T-15, Group 17. JWT Bearer authentication is required for protected endpoints.',
   },
-  servers: [{ url: 'http://localhost:5000/api' }],
+  servers: [{ url: 'http://localhost:5050/api' }],
   components: {
     securitySchemes: {
       bearerAuth: { type: 'http', scheme: 'bearer', bearerFormat: 'JWT' },
@@ -82,6 +82,24 @@ export const openApiSpec = {
     },
     '/admin/users': { get: { tags: ['Admin'], summary: 'List users', security: [{ bearerAuth: [] }], responses: { '200': { description: 'Users' } } } },
     '/admin/users/{id}/status': { patch: { tags: ['Admin'], summary: 'Block or unblock user', security: [{ bearerAuth: [] }], responses: { '200': { description: 'Updated status' } } } },
-    '/admin/stats': { get: { tags: ['Admin'], summary: 'Aggregate statistics', security: [{ bearerAuth: [] }], responses: { '200': { description: 'Statistics' } } } },
+    '/admin/stats': { get: { tags: ['Admin'], summary: 'Aggregate statistics', security: [{ bearerAuth: [] }], responses: { '200': { description: 'Statistics' } } } },    '/flights/deals': { get: { tags: ['Flights'], summary: 'Popular demo routes and lowest sample fares (public, no auth)', responses: { '200': { description: 'Deals list' } } } },
+    '/flights/price-calendar': { get: { tags: ['Flights'], summary: 'Lowest demo fare per day for a route (up to 14 days)', security: [{ bearerAuth: [] }], parameters: [
+      { name: 'origin', in: 'query', required: true, schema: { type: 'string' }, example: 'DAC' },
+      { name: 'destination', in: 'query', required: true, schema: { type: 'string' }, example: 'PEK' },
+      { name: 'from', in: 'query', required: true, schema: { type: 'string' }, example: '2026-12-28' },
+      { name: 'days', in: 'query', schema: { type: 'integer', default: 7 } },
+    ], responses: { '200': { description: 'Daily lowest fares' }, '400': { description: 'Validation error' } } } },
+    '/policies': { get: { tags: ['Policies'], summary: 'List policy documents (public)', responses: { '200': { description: 'Policies' } } } },
+    '/policies/{slug}': { get: { tags: ['Policies'], summary: 'Get a policy by slug (public)', parameters: [{ name: 'slug', in: 'path', required: true, schema: { type: 'string' }, example: 'refund-policy' }], responses: { '200': { description: 'Policy' }, '404': { description: 'Not found' } } } },
+    '/bookings': {
+      get: { tags: ['Bookings'], summary: 'List own demo bookings with flight, payment and refund/change info', security: [{ bearerAuth: [] }], responses: { '200': { description: 'Bookings' } } },
+      post: { tags: ['Bookings'], summary: 'Create a demo booking (pending_payment)', security: [{ bearerAuth: [] }], requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['flightId', 'passengerName', 'seats'], properties: { flightId: { type: 'integer' }, passengerName: { type: 'string' }, seats: { type: 'integer', minimum: 1, maximum: 4 } } } } } }, responses: { '201': { description: 'Booking created' }, '400': { description: 'Validation error' }, '404': { description: 'Flight not found' } } },
+    },
+    '/bookings/{id}': { get: { tags: ['Bookings'], summary: 'Get own booking details and refund estimate', security: [{ bearerAuth: [] }], parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer' } }], responses: { '200': { description: 'Booking' }, '403': { description: 'Not owner' }, '404': { description: 'Not found' } } } },
+    '/bookings/{id}/pay': { post: { tags: ['Bookings'], summary: 'Mock payment for a pending demo booking (supports simulated failure)', security: [{ bearerAuth: [] }], parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer' } }], requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['method'], properties: { method: { type: 'string', enum: ['card', 'bkash', 'paypal', 'bank_transfer'] }, simulateFailure: { type: 'boolean' } } } } } }, responses: { '200': { description: 'Booking confirmed and payment paid' }, '402': { description: 'Simulated payment failure' }, '409': { description: 'Already paid/cancelled' } } } },
+    '/bookings/{id}/refund': { post: { tags: ['Bookings'], summary: 'Apply cabin-based mock refund policy to a confirmed demo booking', security: [{ bearerAuth: [] }], parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer' } }], responses: { '200': { description: 'Mock refund processed with RFD reference' }, '409': { description: 'Not refundable' } } } },
+    '/bookings/{id}/cancel': { post: { tags: ['Bookings'], summary: 'Cancel a pending booking or refund/cancel a confirmed booking', security: [{ bearerAuth: [] }], parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer' } }], responses: { '200': { description: 'Booking cancelled' }, '409': { description: 'Already cancelled' } } } },
+    '/bookings/{id}/change-options': { get: { tags: ['Bookings'], summary: 'Alternative demo flights and change fees for a confirmed booking', security: [{ bearerAuth: [] }], parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer' } }], responses: { '200': { description: 'Change options and policy' }, '409': { description: 'Booking not changeable' } } } },
+    '/bookings/{id}/change': { post: { tags: ['Bookings'], summary: 'Change a confirmed demo booking to another same-route flight (max 2)', security: [{ bearerAuth: [] }], parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'integer' } }], requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['newFlightId'], properties: { newFlightId: { type: 'integer' } } } } } }, responses: { '200': { description: 'Flight changed with fee and new total' }, '400': { description: 'Invalid change' }, '409': { description: 'Change limit reached' } } } },
   },
 };
