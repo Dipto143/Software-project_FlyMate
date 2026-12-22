@@ -276,6 +276,7 @@ export default function FlightSearchPage() {
             <Button
               color="inherit"
               size="small"
+              sx={{ whiteSpace: 'nowrap', fontWeight: 800 }}
               onClick={() => {
                 const next = { ...form, airline: '', cabinClass: '', maxPrice: '' };
                 setForm(next);
@@ -283,7 +284,7 @@ export default function FlightSearchPage() {
                 loadCalendar(next);
               }}
             >
-              Reset airline / cabin / fare
+              Reset filters
             </Button>
           )}
         >

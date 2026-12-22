@@ -281,6 +281,18 @@ export function seedDatabase(db) {
     ['BA', 'DAC', 'LHR', 'BA212', '2026-12-28', 20 * 60 + 5, 680, 'Economy', 980.0],
     ['CA', 'NKG', 'DAC', 'CA702', '2027-01-05', 10 * 60 + 20, 500, 'Economy', 610.0],
     ['MU', 'NKG', 'DAC', 'MU2822', '2027-01-05', 12 * 60 + 35, 490, 'Economy', 590.0],
+    // Beijing -> Dhaka return flights on the same demo date (Air China Economy under $645)
+    ['CA', 'PEK', 'DAC', 'CA109', '2026-12-28', 8 * 60 + 40, 390, 'Economy', 610.0],
+    ['CA', 'PEK', 'DAC', 'CA111', '2026-12-28', 14 * 60 + 20, 395, 'Economy', 635.0],
+    ['MU', 'PEK', 'DAC', 'MU215', '2026-12-28', 10 * 60 + 30, 420, 'Economy', 560.0],
+    ['CZ', 'PEK', 'DAC', 'CZ371', '2026-12-28', 13 * 60 + 15, 430, 'Economy', 585.0],
+    ['CA', 'PEK', 'DAC', 'CA113', '2026-12-29', 9 * 60 + 10, 390, 'Economy', 620.0],
+    ['CA', 'PEK', 'DAC', 'CA115', '2026-12-30', 16 * 60 + 5, 395, 'Economy', 640.0],
+    // Nanjing -> Dhaka return flights for same-date swap searches
+    ['CA', 'NKG', 'DAC', 'CA712', '2026-12-28', 11 * 60 + 15, 490, 'Economy', 615.0],
+    ['MU', 'NKG', 'DAC', 'MU2824', '2026-12-28', 13 * 60 + 40, 495, 'Economy', 590.0],
+    ['CZ', 'NKG', 'DAC', 'CZ6518', '2026-12-28', 15 * 60 + 30, 500, 'Economy', 630.0],
+    ['CA', 'NKG', 'DAC', 'CA714', '2026-12-29', 10 * 60 + 50, 490, 'Economy', 625.0],
   ];
   const flightIds = {};
   for (const [airline, origin, dest, number, date, depMin, durationMin, cabin, fare] of featured) {
