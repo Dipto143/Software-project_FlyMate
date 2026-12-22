@@ -145,3 +145,10 @@ body.theme-dark .card-hover:hover { box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48) 
 body.theme-dark .linear-progress-track { background-color: #223757 !important; }
 body.theme-dark ::-webkit-scrollbar-thumb { background: #35507B; }
 body.theme-dark .MuiAvatar-root { color: #FFFFFF; }
+
+/* ---------- Profile settings rows ---------- */
+body.theme-dark .setting-row {
+  border-color: #2A456F !important;
+  background: linear-gradient(135deg, #12233F 0%, #0F1B33 100%) !important;
+}
+body.theme-dark .setting-row .MuiInputBase-input { color: #E8F1FF !important; -webkit-text-fill-color: #E8F1FF !important; }
