@@ -7,6 +7,7 @@ import { useAuth } from '../contexts/AuthContext.jsx';
 import api, { getApiError } from '../api/client.js';
 import { LoadingBox } from '../components/UI.jsx';
 import ThemeModeSwitch from '../components/ThemeModeSwitch.jsx';
+import TravelBackground from '../components/TravelBackground.jsx';
 import { formatCurrency, formatDate } from '../utils/format.js';
 
 const AIRPORTS_QUICK = [
@@ -89,6 +90,7 @@ export default function LandingPage() {
       </Box>
 
       <Box className="hero-bg" sx={{ flex: 1, display: 'flex', minHeight: 'calc(100vh - 64px)' }}>
+        <TravelBackground />
         <Box sx={{ width: '55%', px: 4, py: 5 }}>
           <Chip label="T-15 · Flight & Travel Planning Assistant" size="small" sx={{ bgcolor: '#DCEBFF', color: '#0B4A9E', mb: 2 }} />
           <Typography variant="h2" sx={{ fontSize: 44, fontWeight: 900, lineHeight: 1.12, mb: 1.5 }}>
