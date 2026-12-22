@@ -98,7 +98,7 @@ export default function ExpensesPage() {
       {message && <Alert severity="success" onClose={() => setMessage('')} sx={{ mb: 2, borderRadius: 3 }}>{message}</Alert>}
 
       <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 1.5, mb: 2.2 }}>
-        <Card sx={{ border: 'none', borderTop: '4px solid #2363EA', background: 'linear-gradient(180deg, #F6FAFF, #fff)' }}>
+        <Card sx={{ border: 'none', borderTop: '6px solid #2363EA', background: 'linear-gradient(135deg, #DCE9FF, #F7FAFF)' }}>
           <CardContent sx={{ p: 1.8, '&:last-child': { pb: 1.8 } }}>
             <Typography sx={{ fontSize: 11, fontWeight: 800, textTransform: 'uppercase', letterSpacing: '.05em', color: '#64748B' }}>Planned budget</Typography>
             <Typography sx={{ fontSize: 24, fontWeight: 800, color: '#2363EA' }}>{formatCurrency(budget.plannedBudget, budget.currency)}</Typography>

@@ -5,7 +5,7 @@ import {
 
 export function PageHeader({ title, subtitle, action }) {
   return (
-    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 2, mb: 2.5 }}>
+    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 2, mb: 2.5, p: '13px 18px', borderRadius: 3.5, background: 'linear-gradient(90deg, #DCE8FF 0%, #D8F7F1 52%, #ECDFFF 100%)', border: '1px solid #CFE0FA', boxShadow: '0 6px 18px rgba(35,99,234,0.10)' }}>
       <Box sx={{ display: 'flex', alignItems: 'stretch', gap: 1.5, minWidth: 0 }}>
         <Box sx={{ width: 6, borderRadius: 99, flexShrink: 0, background: 'linear-gradient(180deg, #2363EA 0%, #14B7A5 52%, #8C5BF4 100%)', boxShadow: '0 3px 10px rgba(35,99,234,0.25)' }} />
         <Box>
@@ -20,7 +20,7 @@ export function PageHeader({ title, subtitle, action }) {
 
 export function StatCard({ label, value, sub, color = '#2363EA', bg = '#F5FAFF', icon }) {
   return (
-    <Card sx={{ border: 'none', borderTop: `5px solid ${color}`, background: `linear-gradient(180deg, ${bg}, #fff)`, height: '100%' }}>
+    <Card sx={{ border: 'none', borderTop: `6px solid ${color}`, background: `linear-gradient(135deg, ${bg} 0%, #FFFFFF 88%)`, height: '100%', boxShadow: '0 10px 24px rgba(16,37,79,0.09)' }}>
       <CardContent sx={{ p: 2.2, '&:last-child': { pb: 2.2 } }}>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <Typography sx={{ fontSize: 11, fontWeight: 800, letterSpacing: '.06em', textTransform: 'uppercase', color: '#64748B' }}>{label}</Typography>

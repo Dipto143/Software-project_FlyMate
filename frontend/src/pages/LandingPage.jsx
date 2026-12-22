@@ -96,7 +96,7 @@ export default function LandingPage() {
             Search sample flights, compare fares side by side, save favourites and organise every trip, activity and expense in one place.
           </Typography>
 
-          <Card sx={{ p: 2, border: 'none', borderTop: '4px solid #2363EA', boxShadow: '0 12px 30px rgba(46,117,182,0.16)', maxWidth: 650 }}>
+          <Card sx={{ p: 2, border: 'none', borderTop: '5px solid #2363EA', background: 'linear-gradient(135deg, #E4EEFF 0%, #FFFFFF 55%, #E4FAF6 100%)', boxShadow: '0 12px 30px rgba(35,99,234,0.20)', maxWidth: 650 }}>
             <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr auto', gap: 1.5, alignItems: 'end' }}>
               <TextField select label="From" value={quick.origin} onChange={(e) => setQuick({ ...quick, origin: e.target.value })}>
                 {AIRPORTS_QUICK.map((a) => <MenuItem key={a.code} value={a.code}>{a.city} ({a.code})</MenuItem>)}
@@ -115,7 +115,7 @@ export default function LandingPage() {
               { icon: '⚖️', title: 'Compare side by side', text: 'Fare, duration, airline and departure time.', bg: '#E7F8FF', color: '#0E7F8C' },
               { icon: '💰', title: 'Plan budgets', text: 'Trips, itinerary activities and expense tracking.', bg: '#FFF1E4', color: '#E8590C' },
             ].map((f) => (
-              <Box key={f.title} sx={{ p: 1.5, borderRadius: 3, bgcolor: 'rgba(255,255,255,0.6)' }}>
+              <Box key={f.title} sx={{ p: 1.8, borderRadius: 3.5, background: `linear-gradient(135deg, ${f.bg} 0%, rgba(255,255,255,0.92) 100%)`, borderTop: `4px solid ${f.color}`, boxShadow: '0 8px 18px rgba(16,37,79,0.08)' }}>
                 <Box sx={{ width: 36, height: 36, borderRadius: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', bgcolor: f.bg, fontSize: 18, mb: 1 }}>{f.icon}</Box>
                 <Typography sx={{ fontSize: 13.5, fontWeight: 800, color: '#10254F', mb: 0.5 }}>{f.title}</Typography>
                 <Typography sx={{ fontSize: 12.5, color: '#475569', lineHeight: 1.45 }}>{f.text}</Typography>
@@ -128,9 +128,12 @@ export default function LandingPage() {
         </Box>
 
         <Box sx={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', px: 2 }}>
-          <Card sx={{ width: 380, p: 3, border: 'none', borderTop: '5px solid #14B7A5', boxShadow: '0 14px 36px rgba(124,92,219,0.15)' }}>
-            <Typography sx={{ fontSize: 21, fontWeight: 800, color: '#10254F' }}>Welcome to FlyMate</Typography>
-            <Typography sx={{ fontSize: 12.5, color: '#64748B', mb: 1.5 }}>Sign in to manage your trips and saved flights.</Typography>
+          <Card sx={{ width: 380, p: 0, border: 'none', overflow: 'hidden', boxShadow: '0 16px 40px rgba(35,99,234,0.24)' }}>
+            <Box sx={{ p: '22px 24px 18px', background: 'linear-gradient(135deg, #10254F 0%, #2363EA 48%, #14B7A5 100%)' }}>
+              <Typography sx={{ fontSize: 21, fontWeight: 900, color: '#FFFFFF' }}>Welcome to FlyMate</Typography>
+              <Typography sx={{ fontSize: 12.5, color: 'rgba(255,255,255,0.88)', mt: 0.3 }}>Sign in to manage your trips and saved flights.</Typography>
+            </Box>
+            <Box sx={{ p: 3, pt: 2.2 }}>
             <Tabs value={tab} onChange={(e, v) => { setTab(v); setError(''); }} sx={{ mb: 2, borderBottom: '1px solid #E6EEF9' }}>
               <Tab label="Log in" sx={{ flex: 1, fontWeight: 800 }} />
               <Tab label="Register" sx={{ flex: 1, fontWeight: 800 }} />
@@ -157,7 +160,7 @@ export default function LandingPage() {
               </Box>
             )}
 
-            <Box sx={{ mt: 2.5, p: 1.5, borderRadius: 2.5, bgcolor: '#F5F8FC', border: '1px solid #E6EEF9' }}>
+            <Box sx={{ mt: 2.5, p: 1.5, borderRadius: 2.5, background: 'linear-gradient(135deg, #E7EFFF 0%, #E4FAF6 60%, #F3EAFF 100%)', border: '1px solid #D6E4FF' }}>
               <Typography sx={{ fontSize: 11, fontWeight: 800, color: '#10254F', mb: 0.5, textTransform: 'uppercase', letterSpacing: '.04em' }}>Demo accounts</Typography>
               <Typography sx={{ fontSize: 11.5, color: '#64748B', lineHeight: 1.65 }}>
                 Traveler: dipto@example.com / Traveler123<br />
@@ -167,6 +170,7 @@ export default function LandingPage() {
             <Typography sx={{ textAlign: 'center', fontSize: 11, color: '#94A3B8', mt: 2 }}>
               Administrator accounts are provisioned by the seed script.
             </Typography>
+            </Box>
           </Card>
         </Box>
       </Box>

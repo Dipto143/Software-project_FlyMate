@@ -214,7 +214,7 @@ export default function TripsPage() {
               </Box>
 
               <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 1.2, my: 2 }}>
-                <Box sx={{ p: 1.5, borderRadius: 2.5, bgcolor: '#F6FAFF', borderTop: '4px solid #2363EA' }}>
+                <Box sx={{ p: 1.5, borderRadius: 2.5, bgcolor: '#DCE9FF', borderTop: '6px solid #2363EA' }}>
                   <Typography sx={{ fontSize: 11, color: '#64748B', fontWeight: 700 }}>Planned budget</Typography>
                   <Typography sx={{ fontSize: 19, fontWeight: 800, color: '#2363EA' }}>{formatCurrency(budget?.plannedBudget ?? detail.plannedBudget, detail.currency)}</Typography>
                 </Box>

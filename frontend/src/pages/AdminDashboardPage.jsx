@@ -30,12 +30,12 @@ export default function AdminDashboardPage() {
       {stats && (
         <>
           <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 1.5, mb: 2.2 }}>
-            <StatCard label="Total users" value={stats.users.total} sub={`${stats.users.travelers} travelers · ${stats.users.admins} admin${stats.users.admins === 1 ? '' : 's'}`} color="#2363EA" bg="#F2F7FF" icon="👥" />
-            <StatCard label="Registered active users" value={stats.users.active} sub={`${stats.users.blocked} account(s) blocked`} color="#0FBA82" bg="#F0FCF7" icon="✅" />
-            <StatCard label="Flight records" value={stats.flights} sub="Demo catalogue · seeded dataset" color="#F97216" bg="#FFF7EF" icon="🛫" />
-            <StatCard label="Airlines" value={stats.airlines} sub="Active catalogue entries" color="#8C5BF4" bg="#F5F0FF" icon="🏢" />
-            <StatCard label="Airports" value={stats.airports} sub="International airport catalogue" color="#14B7A5" bg="#F0FBFA" icon="🌍" />
-            <StatCard label="Trips / saved flights" value={`${stats.trips} / ${stats.savedFlights}`} sub="Personal planning records" color="#EF4444" bg="#FFF4F4" icon="🧳" />
+            <StatCard label="Total users" value={stats.users.total} sub={`${stats.users.travelers} travelers · ${stats.users.admins} admin${stats.users.admins === 1 ? '' : 's'}`} color="#2363EA" bg="#DCE9FF" icon="👥" />
+            <StatCard label="Registered active users" value={stats.users.active} sub={`${stats.users.blocked} account(s) blocked`} color="#0FBA82" bg="#D5F8EA" icon="✅" />
+            <StatCard label="Flight records" value={stats.flights} sub="Demo catalogue · seeded dataset" color="#F97216" bg="#FFE6D0" icon="🛫" />
+            <StatCard label="Airlines" value={stats.airlines} sub="Active catalogue entries" color="#8C5BF4" bg="#EADFFF" icon="🏢" />
+            <StatCard label="Airports" value={stats.airports} sub="International airport catalogue" color="#14B7A5" bg="#D2F5F1" icon="🌍" />
+            <StatCard label="Trips / saved flights" value={`${stats.trips} / ${stats.savedFlights}`} sub="Personal planning records" color="#EF4444" bg="#FFDCDC" icon="🧳" />
           </Box>
           <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 1.8 }}>
             <Card sx={{ p: 2.2, borderTop: '4px solid #2363EA' }}>

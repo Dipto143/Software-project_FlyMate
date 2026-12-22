@@ -43,20 +43,21 @@ export default function Layout() {
 
   return (
     <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <AppBar position="sticky" elevation={0} sx={{ bgcolor: 'rgba(255,255,255,0.94)', backdropFilter: 'blur(10px)', borderBottom: '1px solid #D9E4F5', boxShadow: '0 4px 18px rgba(46,105,180,0.06)', color: 'text.primary' }}>
+      <AppBar position="sticky" elevation={0} sx={{ background: 'linear-gradient(90deg, #10254F 0%, #2363EA 38%, #14B7A5 72%, #8C5BF4 100%)', color: '#fff', boxShadow: '0 8px 24px rgba(35,99,234,0.28)' }}>
         <Toolbar sx={{ minHeight: 64, px: 3, gap: 2 }}>
-          <Link to={isAdmin ? '/admin' : '/flights'} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-            <Typography component="span" className="brand-gradient" sx={{ fontSize: 25, fontWeight: 900, letterSpacing: '-0.4px' }}>
+          <Link to={isAdmin ? '/admin' : '/flights'} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <Box sx={{ width: 34, height: 34, borderRadius: 2.5, background: 'linear-gradient(135deg, #F97216, #FFD166)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, boxShadow: '0 4px 10px rgba(0,0,0,0.2)' }}>✈️</Box>
+            <Typography component="span" sx={{ fontSize: 25, fontWeight: 900, letterSpacing: '-0.4px', color: '#FFFFFF' }}>
               FlyMate
             </Typography>
           </Link>
           <Box sx={{ flexGrow: 1 }} />
-          <Chip label="Demo data" size="small" sx={{ bgcolor: '#E6F0FF', color: '#1F4E9C' }} />
-          <Chip label={isAdmin ? 'Administrator' : 'Traveler'} size="small" sx={{ bgcolor: isAdmin ? '#E7F8FF' : '#DCF7EA', color: isAdmin ? '#0E7F8C' : '#0F7A4F' }} />
-          <Avatar sx={{ width: 34, height: 34, fontSize: 12, fontWeight: 800, background: 'linear-gradient(135deg, #2363EA, #14B7A5)' }}>
+          <Chip label="Demo data" size="small" sx={{ bgcolor: 'rgba(255,255,255,0.18)', color: '#FFFFFF', border: '1px solid rgba(255,255,255,0.35)', fontWeight: 700 }} />
+          <Chip label={isAdmin ? 'Administrator' : 'Traveler'} size="small" sx={{ bgcolor: isAdmin ? 'rgba(140,91,244,0.42)' : 'rgba(249,114,22,0.38)', color: '#FFFFFF', border: '1px solid rgba(255,255,255,0.4)', fontWeight: 700 }} />
+          <Avatar sx={{ width: 34, height: 34, fontSize: 12, fontWeight: 800, background: 'linear-gradient(135deg, #F97216, #8C5BF4)', border: '2px solid rgba(255,255,255,0.75)' }}>
             {initials}
           </Avatar>
-          <Button size="small" variant="outlined" onClick={handleLogout} sx={{ borderColor: '#C7D5EA', color: '#475569' }}>
+          <Button size="small" variant="outlined" color="inherit" onClick={handleLogout} sx={{ borderColor: 'rgba(255,255,255,0.78)', color: '#FFFFFF', background: 'rgba(255,255,255,0.12)', '&:hover': { borderColor: '#FFFFFF', bgcolor: 'rgba(255,255,255,0.24)' } }}>
             Logout
           </Button>
         </Toolbar>
@@ -70,11 +71,12 @@ export default function Layout() {
             flexShrink: 0,
             '& .MuiDrawer-paper': {
               width: 220, boxSizing: 'border-box', position: 'sticky', top: 64, height: 'calc(100vh - 64px)',
-              borderRight: '1px solid #D9E4F5', background: 'linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 100%)', px: 1.5, py: 2,
+              borderRight: 'none', background: 'linear-gradient(180deg, #10254F 0%, #173A8A 48%, #2350B8 78%, #1B8A8A 100%)', color: '#FFFFFF', px: 1.5, py: 2,
+              boxShadow: '4px 0 20px rgba(16,37,79,0.18)',
             },
           }}
         >
-          <Typography sx={{ fontSize: 10.5, fontWeight: 800, letterSpacing: '.08em', color: '#94A3B8', px: 1.5, mb: 1 }}>
+          <Typography sx={{ fontSize: 10.5, fontWeight: 800, letterSpacing: '.1em', color: 'rgba(255,255,255,0.65)', px: 1.6, mb: 1.2 }}>
             {isAdmin ? 'ADMINISTRATION' : 'TRAVELER'}
           </Typography>
           <List disablePadding>
@@ -84,17 +86,17 @@ export default function Layout() {
                 component={NavLink}
                 to={item.to}
                 className={isActive(item) ? 'side-active' : ''}
-                sx={{ borderRadius: 2.5, mb: 0.5, py: 1.1, color: '#334155' }}
+                sx={{ borderRadius: 2.5, mb: 0.6, py: 1.15, color: 'rgba(255,255,255,0.9)', '&:hover': { bgcolor: 'rgba(255,255,255,0.12)' } }}
               >
-                <ListItemIcon sx={{ minWidth: 34, fontSize: 17, color: '#64748B' }}>{item.icon}</ListItemIcon>
-                <ListItemText primary={item.label} primaryTypographyProps={{ fontSize: 13.5, fontWeight: isActive(item) ? 700 : 500 }} />
+                <ListItemIcon sx={{ minWidth: 34, fontSize: 18, color: '#7DE8DF' }}>{item.icon}</ListItemIcon>
+                <ListItemText primary={item.label} primaryTypographyProps={{ fontSize: 13.5, fontWeight: isActive(item) ? 800 : 500, color: isActive(item) ? '#10254F' : 'rgba(255,255,255,0.92)' }} />
               </ListItemButton>
             ))}
           </List>
           <Box sx={{ flexGrow: 1 }} />
-          <Divider sx={{ my: 2 }} />
-          <Box sx={{ px: 1.5, pb: 1 }}>
-            <Typography sx={{ fontSize: 11, color: '#94A3B8', lineHeight: 1.5 }}>
+          <Divider sx={{ my: 2, borderColor: 'rgba(255,255,255,0.18)' }} />
+          <Box sx={{ px: 1.6, pb: 1 }}>
+            <Typography sx={{ fontSize: 11, color: 'rgba(255,255,255,0.65)', lineHeight: 1.5 }}>
               T-15 Flight & Travel Planning Assistant · Group 17
             </Typography>
           </Box>

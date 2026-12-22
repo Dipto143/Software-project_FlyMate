@@ -139,7 +139,7 @@ export default function FlightSearchPage() {
     <Box>
       <PageHeader title="Search flights" subtitle="Demo flight catalogue · sample fares, not live availability" />
 
-      <Card sx={{ p: 2, mb: 2.5 }}>
+      <Card sx={{ p: 2, mb: 2.5, borderTop: '5px solid #2363EA', background: 'linear-gradient(135deg, #E7F0FF 0%, #FFFFFF 65%, #E8FAF6 100%)' }}>
         <Box component="form" onSubmit={handleSearch} sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 1.2, alignItems: 'end' }}>
           <TextField select label="Origin" value={form.origin} onChange={(e) => setForm({ ...form, origin: e.target.value })}>
             {airports.map((a) => <MenuItem key={a.id} value={a.iataCode}>{a.city} ({a.iataCode})</MenuItem>)}
@@ -161,7 +161,7 @@ export default function FlightSearchPage() {
         </Box>
       </Card>
 
-      <Card sx={{ p: 1.7, mb: 2.2, borderTop: '4px solid #F97216', background: 'linear-gradient(180deg, #FFFBF5, #FFFFFF)' }}>
+      <Card sx={{ p: 1.7, mb: 2.2, borderTop: '4px solid #F97216', background: 'linear-gradient(135deg, #FFE8D3 0%, #FFFAF2 60%, #FFF4E8 100%)' }}>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1, mb: 1.2 }}>
           <Box>
             <Typography sx={{ fontSize: 13.5, fontWeight: 800, color: '#10254F' }}>Price calendar · next 7 days</Typography>
