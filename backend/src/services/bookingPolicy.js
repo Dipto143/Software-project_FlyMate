@@ -48,5 +48,5 @@ export const POLICY_SUMMARY = {
   refundFeePctByCabin: CABIN_REFUND_FEE_PCT,
   changeFeeByCabin: CABIN_CHANGE_FEE,
   maxChanges: MAX_BOOKING_CHANGES,
-  currencyRule: 'Same-currency trips/booking only; no FX conversion in demo.',
+  currencyRule: 'Same-currency bookings only; fares and fees are charged in the booking currency.',
 };

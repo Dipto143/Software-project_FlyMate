@@ -85,7 +85,7 @@ export default function AdminCataloguePage() {
 
   return (
     <Box>
-      <PageHeader title="Airlines & airports" subtitle="Maintain the flight catalogue reference data used by demo flights" />
+      <PageHeader title="Airlines & airports" subtitle="Maintain the airline and airport reference data used by flights" />
       {error && <Alert severity="error" sx={{ mb: 2, borderRadius: 3 }}>{error}</Alert>}
       {message && <Alert severity="success" onClose={() => setMessage('')} sx={{ mb: 2, borderRadius: 3 }}>{message}</Alert>}
 

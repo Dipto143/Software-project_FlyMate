@@ -65,10 +65,10 @@ export default function ComparePage() {
 
   return (
     <Box>
-      <PageHeader title="Compare flights" subtitle="Side-by-side comparison of selected demo flights" />
+      <PageHeader title="Compare flights" subtitle="Side-by-side comparison of selected flights" />
       <Alert severity={comparable ? 'info' : 'warning'} sx={{ mb: 2, borderRadius: 3 }}>
         {comparable
-          ? `All selected flights use a common currency (${data.currencies[0]}). Prices are demonstration data.`
+          ? `All selected flights use a common currency (${data.currencies[0]}). Fares are shown per person.`
           : `Selected flights use different currencies (${data.currencies.join(', ')}). Fares are shown but not ranked as directly comparable.`}
       </Alert>
       {message && <Alert severity={message.toLowerCase().includes('could not') ? 'error' : 'success'} sx={{ mb: 2, borderRadius: 3 }}>{message}</Alert>}
@@ -110,7 +110,7 @@ export default function ComparePage() {
                         {savingId === f.id ? 'Saving…' : 'Save flight'}
                       </Button>
                       <Button size="small" variant="contained" color="secondary" onClick={() => navigate(`/bookings/new?flightId=${f.id}`)}>
-                        Book (Demo)
+                        Book
                       </Button>
                     </Box>
                   </TableCell>

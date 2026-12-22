@@ -66,14 +66,14 @@ export default function LandingPage() {
 
   const quickSearchDeal = (deal) => {
     sessionStorage.setItem('flymate_quick_search', JSON.stringify({ origin: deal.origin.iataCode, destination: deal.destination.iataCode, date: deal.sampleDate }));
-    setNotice(`Sign in to search ${deal.origin.city} → ${deal.destination.city} demo flights.`);
+    setNotice(`Sign in to search ${deal.origin.city} → ${deal.destination.city} flights.`);
     setTab(0);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const quickSearch = () => {
     sessionStorage.setItem('flymate_quick_search', JSON.stringify(quick));
-    setNotice('Sign in to view matching demo flights.');
+    setNotice('Sign in to view matching flights.');
     setTab(0);
   };
 
@@ -84,7 +84,6 @@ export default function LandingPage() {
         <Box sx={{ flexGrow: 1 }} />
         <Typography sx={{ fontSize: 13.5, color: '#475569' }}>Explore flights</Typography>
         <Typography sx={{ fontSize: 13.5, color: '#475569' }}>How it works</Typography>
-        <Chip label="Demo data" size="small" sx={{ bgcolor: '#E6F0FF', color: '#1F4E9C' }} />
         <Typography component={RouterLink} to="/policies" sx={{ fontSize: 13.5, color: '#10254F', fontWeight: 700, '&:hover': { color: '#2363EA' } }}>Help &amp; Policies</Typography>
         <ThemeModeSwitch />
       </Box>
@@ -96,7 +95,7 @@ export default function LandingPage() {
             <Box component="span" className="brand-gradient">Compare flights.<br />Plan smarter trips.</Box>
           </Typography>
           <Typography sx={{ fontSize: 15.5, color: '#475569', lineHeight: 1.6, maxWidth: 540, mb: 3.5 }}>
-            Search sample flights, compare fares side by side, save favourites and organise every trip, activity and expense in one place.
+            Search flights, compare fares side by side, save favourites and organise every trip, activity and expense in one place.
           </Typography>
 
           <Card sx={{ p: 2, border: 'none', borderTop: '5px solid #2363EA', background: 'linear-gradient(135deg, #E4EEFF 0%, #FFFFFF 55%, #E4FAF6 100%)', boxShadow: '0 12px 30px rgba(35,99,234,0.20)', maxWidth: 650 }}>
@@ -125,9 +124,6 @@ export default function LandingPage() {
               </Box>
             ))}
           </Box>
-          <Typography sx={{ fontSize: 11.5, color: '#64748B', mt: 3.5 }}>
-            All flight records and prices shown are demonstration data — not live availability or booking prices.
-          </Typography>
         </Box>
 
         <Box sx={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', px: 2 }}>
@@ -164,14 +160,14 @@ export default function LandingPage() {
             )}
 
             <Box sx={{ mt: 2.5, p: 1.5, borderRadius: 2.5, background: 'linear-gradient(135deg, #E7EFFF 0%, #E4FAF6 60%, #F3EAFF 100%)', border: '1px solid #D6E4FF' }}>
-              <Typography sx={{ fontSize: 11, fontWeight: 800, color: '#10254F', mb: 0.5, textTransform: 'uppercase', letterSpacing: '.04em' }}>Demo accounts</Typography>
+              <Typography sx={{ fontSize: 11, fontWeight: 800, color: '#10254F', mb: 0.5, textTransform: 'uppercase', letterSpacing: '.04em' }}>Quick sign-in</Typography>
               <Typography sx={{ fontSize: 11.5, color: '#64748B', lineHeight: 1.65 }}>
                 Traveler: dipto@example.com / Traveler123<br />
                 Admin: admin@flymate.com / Admin123!
               </Typography>
             </Box>
             <Typography sx={{ textAlign: 'center', fontSize: 11, color: '#94A3B8', mt: 2 }}>
-              Administrator accounts are provisioned by the seed script.
+              Administrator accounts are managed by FlyMate.
             </Typography>
             </Box>
           </Card>
@@ -181,10 +177,10 @@ export default function LandingPage() {
       <Box sx={{ px: 6, py: 5, bgcolor: 'rgba(255,255,255,0.80)', borderTop: '1px solid #D9E8FA' }}>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 2, flexWrap: 'wrap', mb: 2.5 }}>
           <Box>
-            <Chip label="Handpicked demo deals" size="small" sx={{ bgcolor: '#FFE8CC', color: '#9A3B00', fontWeight: 800, mb: 1 }} />
+            <Chip label="Handpicked deals" size="small" sx={{ bgcolor: '#FFE8CC', color: '#9A3B00', fontWeight: 800, mb: 1 }} />
             <Typography variant="h4" sx={{ fontSize: 27, fontWeight: 900, color: '#10254F' }}>Popular flight deals</Typography>
             <Typography sx={{ fontSize: 13.5, color: '#5B6B82', mt: 0.5 }}>
-              Frequently searched demo routes with their lowest sample fare — sign in to explore dates and compare.
+              Frequently searched routes with their lowest fares — sign in to explore dates and compare.
             </Typography>
           </Box>
           <Button component={RouterLink} to="/policies" variant="outlined">Refund &amp; change policies →</Button>
@@ -201,18 +197,18 @@ export default function LandingPage() {
               >
                 <CardContent sx={{ p: 2.1, '&:last-child': { pb: 2.1 } }}>
                   <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
-                    <Chip label="Popular demo route" size="small" sx={{ bgcolor: '#E9F1FF', color: '#0F4C9C', fontSize: 10.5 }} />
+                    <Chip label="Popular route" size="small" sx={{ bgcolor: '#E9F1FF', color: '#0F4C9C', fontSize: 10.5 }} />
                     <Typography sx={{ fontSize: 11.5, color: '#5B6B82' }}>{deal.flightCount} flight(s)</Typography>
                   </Box>
                   <Typography sx={{ fontSize: 18, fontWeight: 900, color: '#10254F' }}>
                     {deal.origin.city} ({deal.origin.iataCode}) → {deal.destination.city} ({deal.destination.iataCode})
                   </Typography>
                   <Typography sx={{ fontSize: 12, color: '#5B6B82', mt: 0.3 }}>
-                    {deal.origin.country} → {deal.destination.country} · earliest sample date {formatDate(deal.sampleDate)}
+                    {deal.origin.country} → {deal.destination.country} · earliest departure {formatDate(deal.sampleDate)}
                   </Typography>
                   <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mt: 1.6 }}>
                     <Box>
-                      <Typography sx={{ fontSize: 10.5, fontWeight: 800, color: '#5B6B82', textTransform: 'uppercase' }}>From (demo fare)</Typography>
+                      <Typography sx={{ fontSize: 10.5, fontWeight: 800, color: '#5B6B82', textTransform: 'uppercase' }}>From</Typography>
                       <Typography sx={{ fontSize: 25, fontWeight: 900, color: accents[idx % accents.length] }}>{formatCurrency(deal.lowestFare, deal.currency)}</Typography>
                     </Box>
                     <Button size="small" variant="contained" color="secondary">Search route</Button>
@@ -222,9 +218,6 @@ export default function LandingPage() {
             );
           })}
         </Box>
-        <Typography sx={{ fontSize: 11.5, color: '#6B7C93', mt: 2 }}>
-          All routes, prices and deals are demonstration data generated locally — not live airline inventory or booking prices.
-        </Typography>
       </Box>
     </Box>
   );

@@ -69,7 +69,6 @@ export default function Layout() {
           </Link>
           <Box sx={{ flexGrow: 1 }} />
           <ThemeModeSwitch />
-          <Chip label="Demo data" size="small" sx={{ bgcolor: 'rgba(255,255,255,0.18)', color: '#FFFFFF', border: '1px solid rgba(255,255,255,0.35)', fontWeight: 700 }} />
           <Chip label={isAdmin ? 'Administrator' : 'Traveler'} size="small" sx={{ bgcolor: isAdmin ? 'rgba(140,91,244,0.42)' : 'rgba(249,114,22,0.38)', color: '#FFFFFF', border: '1px solid rgba(255,255,255,0.4)', fontWeight: 700 }} />
           <Avatar src={avatar || undefined} imgProps={{ alt: user?.name || 'Profile photo' }} sx={{ width: 34, height: 34, fontSize: 12, fontWeight: 800, background: 'linear-gradient(135deg, #F97216, #8C5BF4)', border: '2px solid rgba(255,255,255,0.75)', '& img': { objectFit: 'cover' } }}>
             {initials}

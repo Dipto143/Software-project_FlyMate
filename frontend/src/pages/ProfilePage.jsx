@@ -344,7 +344,7 @@ export default function ProfilePage() {
             {settingsDirty && <Chip label="Unsaved changes" size="small" sx={{ bgcolor: '#FFF0DC', color: '#A15C07', fontWeight: 800 }} />}
           </Box>
           <Typography sx={{ fontSize: 11, color: '#94A3B8', mt: 1.8 }}>
-            Note: demo flight fares keep their original sample currency ({selectedCurrency?.value}); interface language switching is stored as a preference only.
+            Note: flight fares are displayed in their original currency ({selectedCurrency?.value}); interface language switching is stored as a preference only.
           </Typography>
         </Card>
       </Box>

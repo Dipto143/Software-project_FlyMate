@@ -318,7 +318,7 @@ describe('TC-21 / TC-22 demo booking and mock payment extension', () => {
     const list = await request(app).get('/api/bookings').set(auth(demoToken));
     expect(list.status).toBe(200);
     expect(list.body.data.some((b) => b.id === bookingId)).toBe(true);
-    expect(list.body.data.some((b) => b.bookingRef === 'FM-DEMO01' && b.payment?.status === 'paid')).toBe(true);
+    expect(list.body.data.some((b) => b.bookingRef === 'FM-7K2M9Q' && b.payment?.status === 'paid')).toBe(true);
 
     const other = await request(app).post('/api/auth/register').send({ name: 'Other Booker', email: 'other.booker@example.com', password: 'Booker1234' });
     expect(other.status).toBe(201);
@@ -341,7 +341,7 @@ describe('TC-21 / TC-22 demo booking and mock payment extension', () => {
     expect(paid.body.booking.status).toBe('confirmed');
     expect(paid.body.payment.status).toBe('paid');
     expect(paid.body.payment.method).toBe('bkash');
-    expect(paid.body.payment.transactionRef).toMatch(/^MOCK-/);
+    expect(paid.body.payment.transactionRef).toMatch(/^TXN-/);
     expect(paid.body.booking.payments.length).toBe(2);
 
     const payAgain = await request(app).post(`/api/bookings/${bookingId}/pay`).set(auth(demoToken)).send({ method: 'card' });
@@ -371,15 +371,15 @@ describe('TC-21 / TC-22 demo booking and mock payment extension', () => {
     const expiredPassport = await request(app).post('/api/bookings').set(auth(demoToken)).send({ flightId: flight.id, passengerName: 'Test', passportNumber: 'A01234567', passportExpiry: '2026-01-01', nationality: 'Bangladeshi', seats: 1 });
     expect(expiredPassport.status).toBe(400);
     expect(expiredPassport.body.error.code).toBe('PASSPORT_EXPIRED');
-    const badMethod = await request(app).post(`/api/bookings/${db.prepare("SELECT id FROM bookings WHERE booking_ref = 'FM-DEMO01'").get().id}/pay`).set(auth(demoToken)).send({ method: 'bitcoin' });
+    const badMethod = await request(app).post(`/api/bookings/${db.prepare("SELECT id FROM bookings WHERE booking_ref = 'FM-7K2M9Q'").get().id}/pay`).set(auth(demoToken)).send({ method: 'bitcoin' });
     expect(badMethod.status).toBe(400);
-    const demoFlight = db.prepare("SELECT flight_id FROM bookings WHERE booking_ref = 'FM-DEMO01'").get().flight_id;
+    const demoFlight = db.prepare("SELECT flight_id FROM bookings WHERE booking_ref = 'FM-7K2M9Q'").get().flight_id;
     const restricted = await request(app).delete(`/api/admin/flights/${demoFlight}`).set(auth(adminToken));
     expect(restricted.status).toBe(409);
   });
 });
 
-describe('TC-24 Trip.com-inspired policies, deals and price calendar', () => {
+describe('TC-24 OTA-inspired policies, deals and price calendar', () => {
   it('serves public policy center content', async () => {
     const list = await request(app).get('/api/policies');
     expect(list.status).toBe(200);
@@ -402,7 +402,7 @@ describe('TC-24 Trip.com-inspired policies, deals and price calendar', () => {
     expect(deals.body.data[0].origin.iataCode).toBeTruthy();
     expect(deals.body.data[0].destination.iataCode).toBeTruthy();
     expect(deals.body.data[0].lowestFare).toBeGreaterThan(0);
-    expect(deals.body.demoNotice).toContain('demo');
+    expect(deals.body.notice).toContain('Popular routes');
 
     const noAuth = await request(app).get('/api/flights/price-calendar?origin=DAC&destination=PEK&from=2026-12-28&days=7');
     expect(noAuth.status).toBe(401);
@@ -453,7 +453,7 @@ describe('TC-25 refund policy', () => {
 
 describe('TC-26 flight change policy', () => {
   it('offers alternatives and enforces fees, route rules and max two changes', async () => {
-    const demo = db.prepare("SELECT id FROM bookings WHERE booking_ref = 'FM-DEMO01'").get();
+    const demo = db.prepare("SELECT id FROM bookings WHERE booking_ref = 'FM-7K2M9Q'").get();
     const opts = await request(app).get(`/api/bookings/${demo.id}/change-options`).set(auth(demoToken));
     expect(opts.status).toBe(200);
     expect(opts.body.policy.maxChanges).toBe(2);

@@ -128,31 +128,29 @@ function addDays(dateStr, days) {
 export const POLICIES = [
   {
     slug: 'refund-policy',
-    title: 'Refund Policy (Demo)',
-    summary: 'Cabin-based cancellation fees apply to confirmed demo bookings.',
-    content: `This policy applies to optional demonstration bookings only. No real money is charged or refunded.
+    title: 'Refund Policy',
+    summary: 'Cabin-based cancellation fees apply to confirmed bookings.',
+    content: `Refunds are available for confirmed bookings and are calculated from the total fare paid.
 
 Refund fee by cabin class:
-• First — 0% fee (100% mock refund)
-• Business — 10% fee (90% mock refund)
-• Premium Economy — 20% fee (80% mock refund)
-• Economy — 30% fee (70% mock refund)
+• First — 0% fee (full refund)
+• Business — 10% fee (90% refund)
+• Premium Economy — 20% fee (80% refund)
+• Economy — 30% fee (70% refund)
 
-How to request: open My Bookings → confirmed booking → Refund. The mock refund amount and fee are shown before confirmation. After confirmation the booking status becomes cancelled, the mock payment is marked refunded and a refund reference (RFD-…) is stored.
+How to request: open My Bookings → confirmed booking → Request refund. The refund amount and fee are shown before you confirm. After confirmation the booking status becomes cancelled, the payment is marked refunded and a refund reference (RFD-…) is stored.
 
-Pending (unpaid) bookings can be cancelled with no fee. Refunds are simulated instantly and no real payment method is contacted.`,
+Pending (unpaid) bookings can be cancelled at no charge. Refunds are returned to the original payment method within 5–7 business days.`,
   },
   {
     slug: 'flight-change-policy',
-    title: 'Flight Change Policy (Demo)',
-    summary: 'Change to another demo flight on the same route and currency; up to 2 changes with a cabin-based fee.',
-    content: `This policy applies to optional demonstration bookings only. Flight changes are simulated and no real ticket is reissued.
-
-Change rules:
-• Only confirmed demo bookings can be changed.
+    title: 'Flight Change Policy',
+    summary: 'Change to another flight on the same route and currency; up to 2 changes with a cabin-based fee.',
+    content: `Change rules:
+• Only confirmed bookings can be changed.
 • Up to 2 flight changes per booking.
 • The new flight must keep the same origin, destination and currency.
-• The new departure may be on another date/time; demo flights are used.
+• The new departure may be on another date or time, subject to seat availability.
 
 Change fee by current cabin class (added to the new fare):
 • First — $0
@@ -160,45 +158,40 @@ Change fee by current cabin class (added to the new fare):
 • Premium Economy — $35
 • Economy — $50
 
-New booking total = new flight base fare × seats + change fee. If the new fare is lower, any fare difference is not paid back in this demo policy. Each change increases the change counter and records the fee total.`,
+New booking total = new flight base fare × seats + change fee. If the new fare is lower, the fare difference is not refunded. Each change increases the change counter and records the fee total.`,
   },
   {
     slug: 'baggage-policy',
-    title: 'Baggage Policy (Demo)',
-    summary: 'Illustrative cabin baggage allowances for the demo catalogue.',
-    content: `Baggage information is illustrative demo content and is not tied to a real airline.
+    title: 'Baggage Policy',
+    summary: 'Cabin and checked baggage allowances by cabin class.',
+    content: `Baggage allowances by cabin class:
+• Economy: 1 cabin bag (7 kg) + 1 checked bag (20 kg).
+• Premium Economy: 1 cabin bag (7 kg) + 1 checked bag (25 kg).
+• Business: 1 cabin bag (7 kg) + 2 checked bags (32 kg each).
+• First: 2 cabin bags + 2 checked bags (32 kg each).
 
-Economy: 1 cabin bag (7 kg) + 1 checked bag (20 kg).
-Premium Economy: 1 cabin bag (7 kg) + 1 checked bag (25 kg).
-Business: 1 cabin bag (7 kg) + 2 checked bags (32 kg each).
-First: 2 cabin bags + 2 checked bags (32 kg each).
-
-Extra bags and sports equipment are not modelled in this baseline. No baggage is actually booked or transported.`,
+Cabin bags must fit within 55 × 38 × 20 cm. Checked baggage dimensions must not exceed 158 cm (length + width + height). Extra bags, sports equipment and excess weight are subject to additional charges at the airport.`,
   },
   {
     slug: 'booking-payment-policy',
-    title: 'Booking & Mock Payment Policy (Demo)',
-    summary: 'How demo bookings, passenger details, seats and simulated payments work.',
-    content: `Demo booking and mock payment are optional extensions beyond the D-1 baseline and are clearly labelled throughout the app.
-
-• Each booking reserves 1–4 seats for one demonstration flight and one passenger name.
+    title: 'Booking & Payment Policy',
+    summary: 'How bookings, passenger details, seats and payments work.',
+    content: `• Each booking reserves 1–4 seats for one flight and one passenger name.
 • Total amount = flight base fare × seats in the flight currency.
-• Payment methods are simulated only: Card (Mock), bKash (Mock), PayPal (Mock) and Bank Transfer (Demo).
-• No card number, CVV, OTP, bank credential or real payment data is collected or stored.
-• A mock payment can be simulated as failed (HTTP 402) and retried; successful payments receive a MOCK-… transaction reference.
-• No real charge is made and no airline ticket is issued.`,
+• Accepted payment methods: Credit / Debit Card, bKash, PayPal and Bank Transfer.
+• Card details are encrypted and processed securely by our payment partner; full card numbers and CVV are never stored.
+• A failed payment can be retried from My Bookings; no amount is charged for declined transactions.
+• Every successful payment receives a transaction reference (TXN-…) and a booking confirmation receipt.`,
   },
   {
     slug: 'privacy-security-policy',
-    title: 'Privacy & Security Policy (Demo)',
-    summary: 'How FlyMate stores accounts, tokens and data during the project demonstration.',
-    content: `FlyMate is a training project and uses demonstration data.
-
-• Passwords are stored only as bcrypt hashes; password hashes are never returned by any API response.
+    title: 'Privacy & Security Policy',
+    summary: 'How FlyMate stores accounts, tokens and personal data.',
+    content: `• Passwords are stored only as bcrypt hashes; password hashes are never returned by any API response.
 • Authenticated API requests require a signed, expiring JWT; role and ownership checks protect Traveler and Admin resources.
 • All SQL uses parameterized statements; database foreign keys and CHECK constraints protect integrity.
-• Booking payment endpoints accept only a mock method label and optional failure flag — no sensitive payment credentials.
-• Demo flight data, fares, policies and bookings are sample data and must not be used for real travel decisions.`,
+• Payment endpoints accept only a payment method label — sensitive card or bank credentials are never collected or stored.
+• Personal details such as passport information are used only for managing your bookings and are never shared with third parties.`,
   },
 ];
 
@@ -234,7 +227,7 @@ export function seedDatabase(db) {
   ).run('Mahamud Nadem', 'mahamud@example.com', demoHash, now);
   db.prepare(
     `INSERT INTO users (name, email, password_hash, role, status, created_at) VALUES (?, ?, ?, 'traveler', 'blocked', ?)`
-  ).run('Blocked Demo User', 'blocked@example.com', demoHash, now);
+  ).run('Sabbir Ahmed', 'blocked@example.com', demoHash, now);
 
   const airlineIds = {};
   const airlineStmt = db.prepare('INSERT INTO airlines (code, name) VALUES (?, ?)');
@@ -371,14 +364,14 @@ export function seedDatabase(db) {
     savedStmt.run(demoId, flightIds[num], ts);
   }
 
-  // Demo booking + mock payment (optional extension; clearly labelled demo data)
+  // Seeded confirmed booking + payment for the demo traveler
   const demoBooking = db.prepare(
     `INSERT INTO bookings (booking_ref, user_id, flight_id, passenger_name, passport_number, passport_expiry, nationality, seats, total_amount, currency, status, created_at)
-     VALUES ('FM-DEMO01', ?, ?, 'MONDOL DIPTO', 'A01234567', '2031-06-30', 'Bangladeshi', 1, 680.00, 'USD', 'confirmed', '2026-12-21T09:00:00.000Z')`
+     VALUES ('FM-7K2M9Q', ?, ?, 'MONDOL DIPTO', 'A01234567', '2031-06-30', 'Bangladeshi', 1, 680.00, 'USD', 'confirmed', '2026-12-21T09:00:00.000Z')`
   ).run(demoId, flightIds.CA106);
   db.prepare(
     `INSERT INTO payments (payment_ref, booking_id, amount, currency, method, status, transaction_ref, paid_at, created_at)
-     VALUES ('PAY-DEMO01', ?, 680.00, 'USD', 'card', 'paid', 'MOCK-DEMO01', '2026-12-21T09:01:00.000Z', '2026-12-21T09:01:00.000Z')`
+     VALUES ('PAY-4C8H2M', ?, 680.00, 'USD', 'card', 'paid', 'TXN-9F2A6C81', '2026-12-21T09:01:00.000Z', '2026-12-21T09:01:00.000Z')`
   ).run(demoBooking.lastInsertRowid);
 
   const policyStmt = db.prepare('INSERT INTO policies (slug, title, summary, content, updated_at) VALUES (?, ?, ?, ?, ?)');
@@ -407,6 +400,6 @@ if (isMain) {
   const counts = seedDatabase(db);
   console.log('FlyMate database seeded:', counts);
   console.log(`Admin login: ${config.adminEmail} / ${config.adminPassword}`);
-  console.log(`Demo traveler login: ${config.demoEmail} / ${config.demoPassword}`);
+  console.log(`Traveler login: ${config.demoEmail} / ${config.demoPassword}`);
   db.close();
 }

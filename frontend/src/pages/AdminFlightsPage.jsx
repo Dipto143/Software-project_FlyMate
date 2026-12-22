@@ -124,7 +124,7 @@ export default function AdminFlightsPage() {
 
   return (
     <Box>
-      <PageHeader title="Manage flights" subtitle="Create, view, update and delete demo flight records" />
+      <PageHeader title="Manage flights" subtitle="Create, view, update and delete flight records" />
       {error && <Alert severity="error" sx={{ mb: 2, borderRadius: 3 }}>{error}</Alert>}
       {message && <Alert severity="success" onClose={() => setMessage('')} sx={{ mb: 2, borderRadius: 3 }}>{message}</Alert>}
 
@@ -202,7 +202,7 @@ export default function AdminFlightsPage() {
         <Card sx={{ p: 2 }}>
           <Box component="form" onSubmit={submit}>
             <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#10254F' }}>{editingId ? 'Edit flight' : 'Add flight'}</Typography>
-            <Typography sx={{ fontSize: 12, color: '#64748B', mt: 0.3, mb: 1.4 }}>Demo catalogue record · times are UTC</Typography>
+            <Typography sx={{ fontSize: 12, color: '#64748B', mt: 0.3, mb: 1.4 }}>Flight schedule · times are UTC</Typography>
             {formError && <Alert severity="error" sx={{ mb: 1.5, fontSize: 12 }}>{formError}</Alert>}
             <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.2 }}>
               <TextField select label="Airline" required value={form.airlineId} onChange={(e) => setForm({ ...form, airlineId: e.target.value })}>

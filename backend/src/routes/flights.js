@@ -74,7 +74,7 @@ export function flightsRouter(db) {
     } catch (err) { next(err); }
   });
 
-  // Public Trip.com-inspired deal strip on the landing page (demo data only)
+  // Public popular-deals strip on the landing page
   router.get('/deals', (req, res, next) => {
     try {
       const rows = db.prepare(`
@@ -96,7 +96,7 @@ export function flightsRouter(db) {
         sampleDate: r.sample_date,
         flightCount: r.flight_count,
       }));
-      res.json({ data, demoNotice: 'Popular demo routes and sample fares — not live Trip.com inventory.' });
+      res.json({ data, notice: 'Popular routes with their lowest fares.' });
     } catch (err) { next(err); }
   });
 

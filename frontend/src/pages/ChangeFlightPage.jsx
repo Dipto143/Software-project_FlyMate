@@ -40,7 +40,7 @@ export default function ChangeFlightPage() {
       const { data: res } = await api.post(`/bookings/${id}/change`, { newFlightId: selected.flight.id });
       setResult(res);
       setConfirmOpen(false);
-      setMessage(`Flight changed (Demo) to ${res.booking.flight.airline.name} ${res.booking.flight.flightNumber}. New total ${formatCurrency(res.booking.totalAmount, res.booking.currency)}.`);
+      setMessage(`Flight changed to ${res.booking.flight.airline.name} ${res.booking.flight.flightNumber}. New total ${formatCurrency(res.booking.totalAmount, res.booking.currency)}.`);
       await load();
     } catch (err) {
       setError(getApiError(err, 'Could not change flight'));
@@ -52,7 +52,7 @@ export default function ChangeFlightPage() {
   if (!data) {
     return (
       <Box>
-        <PageHeader title="Change flight (Demo)" />
+        <PageHeader title="Change flight" />
         <Alert severity="error" sx={{ mb: 2, borderRadius: 3 }}>{error || 'Booking not found'}</Alert>
         <Button variant="outlined" onClick={() => navigate('/bookings')}>← My bookings</Button>
       </Box>
@@ -64,13 +64,10 @@ export default function ChangeFlightPage() {
   return (
     <Box>
       <PageHeader
-        title="Change flight (Demo)"
+        title="Change flight"
         subtitle={`Booking ${booking.bookingRef} · ${booking.flight.origin.iataCode} → ${booking.flight.destination.iataCode} · same route & currency only`}
         action={<Button variant="outlined" onClick={() => navigate('/bookings')}>← My bookings</Button>}
       />
-      <Alert severity="warning" sx={{ mb: 2, borderRadius: 3 }}>
-        <b>Demo flight change:</b> simulated only — no real ticket is reissued and no real charge is made. Change fees and fare differences are demonstration calculations.
-      </Alert>
       {error && <Alert severity="error" sx={{ mb: 2, borderRadius: 3 }}>{error}</Alert>}
       {message && <Alert severity="success" onClose={() => setMessage('')} sx={{ mb: 2, borderRadius: 3 }}>{message}</Alert>}
 
@@ -94,12 +91,12 @@ export default function ChangeFlightPage() {
 
           {result && (
             <Alert severity="success" sx={{ borderRadius: 3 }}>
-              <b>Flight changed successfully (Demo).</b> New flight: {result.booking.flight.airline.name} {result.booking.flight.flightNumber}. Change fee {formatCurrency(result.change.changeFee, result.booking.currency)} · New total {formatCurrency(result.booking.totalAmount, result.booking.currency)} · Remaining changes {result.change.remainingChanges}.
+              <b>Flight changed successfully.</b> New flight: {result.booking.flight.airline.name} {result.booking.flight.flightNumber}. Change fee {formatCurrency(result.change.changeFee, result.booking.currency)} · New total {formatCurrency(result.booking.totalAmount, result.booking.currency)} · Remaining changes {result.change.remainingChanges}.
             </Alert>
           )}
 
           <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#10254F', mt: 0.5 }}>
-            Available alternative demo flights ({options.length})
+            Available alternative flights ({options.length})
           </Typography>
           {options.length === 0 ? (
             <Card><Box sx={{ p: 4, textAlign: 'center' }}>
@@ -107,8 +104,8 @@ export default function ChangeFlightPage() {
               <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#10254F' }}>No more changes available</Typography>
               <Typography sx={{ fontSize: 13, color: '#5B6B82', mt: 0.5 }}>
                 {policy.remainingChanges === 0
-                  ? `This booking has used all ${policy.maxChanges} allowed demo flight changes.`
-                  : 'No alternative demo flights exist for this route and currency.'}
+                  ? `This booking has used all ${policy.maxChanges} allowed flight changes.`
+                  : 'No alternative flights exist for this route and currency.'}
               </Typography>
             </Box></Card>
           ) : options.map((opt) => {
@@ -153,7 +150,7 @@ export default function ChangeFlightPage() {
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.6 }}>
           <Card sx={{ borderTop: '5px solid #F97216', p: 2.2 }}>
             <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#10254F' }}>Change summary</Typography>
-            <Typography sx={{ fontSize: 12, color: '#5B6B82', mt: 0.3, mb: 1.5 }}>Mock change policy applies</Typography>
+            <Typography sx={{ fontSize: 12, color: '#5B6B82', mt: 0.3, mb: 1.5 }}>Change policy applies</Typography>
             {selected ? (
               <>
                 <Box sx={{ p: 1.4, borderRadius: 2.5, bgcolor: '#F3F9FF', mb: 1.2 }}>
@@ -172,7 +169,7 @@ export default function ChangeFlightPage() {
             <Button variant="text" fullWidth sx={{ mt: 0.8 }} onClick={() => navigate('/bookings')}>Cancel</Button>
           </Card>
           <Card sx={{ p: 2 }}>
-            <Typography sx={{ fontSize: 13, fontWeight: 800, color: '#10254F', mb: 0.8 }}>Demo change policy</Typography>
+            <Typography sx={{ fontSize: 13, fontWeight: 800, color: '#10254F', mb: 0.8 }}>Change policy</Typography>
             <Typography sx={{ fontSize: 12, color: '#5B6B82', lineHeight: 1.65 }}>
               Up to {policy.maxChanges} changes per booking ({policy.remainingChanges} remaining). Same origin, destination and currency required. Change fee by cabin: First $0 · Business $20 · Premium Economy $35 · Economy $50. New total = new fare × seats + fee.
             </Typography>
@@ -185,9 +182,9 @@ export default function ChangeFlightPage() {
 
       <ConfirmDialog
         open={confirmOpen}
-        title="Confirm demo flight change?"
-        content={selected ? `Change from ${booking.flight.flightNumber} to ${selected.flight.flightNumber}? New total ${formatCurrency(selected.newTotal, booking.currency)} includes a ${formatCurrency(selected.changeFee, booking.currency)} demo change fee. No real charge or reissued ticket occurs.` : ''}
-        confirmLabel="Confirm change (Mock)"
+        title="Confirm flight change?"
+        content={selected ? `Change from ${booking.flight.flightNumber} to ${selected.flight.flightNumber}? New total ${formatCurrency(selected.newTotal, booking.currency)} includes a ${formatCurrency(selected.changeFee, booking.currency)} change fee.` : ''}
+        confirmLabel="Confirm change"
         loading={busy}
         color="secondary"
         onConfirm={submitChange}

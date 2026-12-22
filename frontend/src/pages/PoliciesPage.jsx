@@ -54,7 +54,7 @@ export default function PoliciesPage() {
 
   return (
     <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <Box sx={{ height: 64, bgcolor: 'rgba(255,255,255,0.94)', borderBottom: '1px solid #D9E4F5', display: 'flex', alignItems: 'center', px: 4, gap: 2, boxShadow: '0 4px 18px rgba(40,125,250,0.08)' }}>
+      <Box className="public-topbar" sx={{ height: 64, bgcolor: 'rgba(255,255,255,0.94)', borderBottom: '1px solid #D9E4F5', display: 'flex', alignItems: 'center', px: 4, gap: 2, boxShadow: '0 4px 18px rgba(40,125,250,0.08)' }}>
         <Typography component={RouterLink} to="/" className="brand-gradient" sx={{ fontSize: 26, fontWeight: 900 }}>FlyMate</Typography>
         <Chip label="Help & Policies" size="small" sx={{ bgcolor: '#E8F1FF', color: '#0F4C9C', fontWeight: 700 }} />
         <Box sx={{ flexGrow: 1 }} />
@@ -64,17 +64,14 @@ export default function PoliciesPage() {
       </Box>
 
       <Box className="hero-bg" sx={{ px: 6, py: 4, borderBottom: '1px solid #D9E8FA' }}>
-        <Chip label="Policy Center · Demo" size="small" sx={{ bgcolor: '#FFE8CC', color: '#9A3B00', mb: 1.3, fontWeight: 800 }} />
+        <Chip label="Policy Center" size="small" sx={{ bgcolor: '#FFE8CC', color: '#9A3B00', mb: 1.3, fontWeight: 800 }} />
         <Typography variant="h3" sx={{ fontSize: 32, fontWeight: 900, color: '#10254F', lineHeight: 1.15 }}>Policies, refunds & flight changes</Typography>
         <Typography sx={{ fontSize: 14.5, color: '#4B607C', mt: 1, maxWidth: 760, lineHeight: 1.6 }}>
-          Everything you need to know about demo refunds, changing a booked flight, baggage, mock payments and privacy — inspired by a modern travel booking experience.
+          Everything you need to know about refunds, changing a booked flight, baggage, payments and privacy.
         </Typography>
       </Box>
 
       <Box sx={{ flex: 1, px: 6, py: 3.5 }}>
-        <Alert severity="warning" sx={{ mb: 2.5, borderRadius: 3 }}>
-          <b>Demonstration policies:</b> FlyMate uses demo flight, booking and payment data. No real money is charged, refunded or transferred, and no airline ticket is issued.
-        </Alert>
         {error && <Alert severity="error" sx={{ mb: 2, borderRadius: 3 }} action={<Button color="inherit" size="small" onClick={load}>Retry</Button>}>{error}</Alert>}
 
         {loading ? <LoadingBox label="Loading policy center…" /> : (
@@ -143,7 +140,7 @@ export default function PoliciesPage() {
                     </Box>
                   )}
                   <Typography sx={{ fontSize: 11, color: '#8494AA', mt: 2.5 }}>
-                    Last updated {selected.updatedAt ? new Date(selected.updatedAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '—'} · Demo policy content
+                    Last updated {selected.updatedAt ? new Date(selected.updatedAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '—'}
                   </Typography>
                 </CardContent>
               </Card>

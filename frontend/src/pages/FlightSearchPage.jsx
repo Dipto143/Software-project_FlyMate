@@ -96,7 +96,7 @@ export default function FlightSearchPage() {
         return {
           data: relaxed.data.data,
           pagination: relaxed.data.pagination,
-          notice: `No exact match for the selected Airline / Cabin class / Max fare filters. Showing all ${relaxed.data.pagination.total} demo flight(s) for ${criteria.origin} → ${criteria.destination} on ${criteria.date} instead.`,
+          notice: `No exact match for the selected Airline / Cabin class / Max fare filters. Showing all ${relaxed.data.pagination.total} flight(s) for ${criteria.origin} → ${criteria.destination} on ${criteria.date} instead.`,
         };
       }
     }
@@ -109,7 +109,7 @@ export default function FlightSearchPage() {
         return {
           data: anyDate.data.data,
           pagination: anyDate.data.pagination,
-          notice: `No demo flights found for ${criteria.date || 'the selected date'} on ${criteria.origin} → ${criteria.destination}. Showing ${anyDate.data.pagination.total} available flight(s) on this route across other demo dates — use the price calendar to pick a date.`,
+          notice: `No flights found for ${criteria.date || 'the selected date'} on ${criteria.origin} → ${criteria.destination}. Showing ${anyDate.data.pagination.total} available flight(s) on this route across other dates — use the price calendar to pick a date.`,
         };
       }
     }
@@ -295,7 +295,7 @@ export default function FlightSearchPage() {
 
   return (
     <Box>
-      <PageHeader title="Search flights" subtitle="Demo flight catalogue · sample fares, not live availability" />
+      <PageHeader title="Search flights" subtitle="Compare fares across airlines, times and cabin classes" />
 
       <Card sx={{ p: 2, mb: 2.5, borderTop: '5px solid #2363EA', background: 'linear-gradient(135deg, #E7F0FF 0%, #FFFFFF 65%, #E8FAF6 100%)' }}>
         <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 1.2, mb: 1.6 }}>
@@ -414,7 +414,7 @@ export default function FlightSearchPage() {
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1, mb: 1.2 }}>
           <Box>
             <Typography sx={{ fontSize: 13.5, fontWeight: 800, color: '#10254F' }}>{isRound ? 'Outbound price calendar · next 7 days' : 'Price calendar · next 7 days'}</Typography>
-            <Typography sx={{ fontSize: 11.5, color: '#5B6B82' }}>Lowest demo fare per day · click a date to search</Typography>
+            <Typography sx={{ fontSize: 11.5, color: '#5B6B82' }}>Lowest fare per day · click a date to search</Typography>
           </Box>
           <Chip label="Fare preview · next 7 days" size="small" sx={{ bgcolor: '#FFF0DC', color: '#9A3B00', fontWeight: 800, fontSize: 10.5 }} />
         </Box>
@@ -482,7 +482,7 @@ export default function FlightSearchPage() {
           <Box component="span" sx={{ fontWeight: 800, color: '#10254F' }}>
             {isRound ? `${activeLeg === 'return' ? 'Return' : 'Outbound'} · ` : ''}{displayPagination.total} flights found
           </Box>
-          <Box component="span" sx={{ color: '#586B86', fontSize: 12, ml: 1 }}>· sample demonstration data</Box>
+          <Box component="span" sx={{ color: '#586B86', fontSize: 12, ml: 1 }}>· fares per person</Box>
         </Typography>
         <TextField
           select label="Sort" value={form.sort}
@@ -497,7 +497,7 @@ export default function FlightSearchPage() {
       </Box>
 
       <Card sx={{ overflow: 'hidden' }}>
-        {loading ? <LoadingBox label={isRound ? 'Searching outbound & return demo flights…' : 'Searching demo flights…'} /> : displayResults.length === 0 ? (
+        {loading ? <LoadingBox label={isRound ? 'Searching outbound & return flights…' : 'Searching flights…'} /> : displayResults.length === 0 ? (
           <EmptyState
             title={isRound ? `No ${activeLeg === 'return' ? 'return' : 'outbound'} flights match your filters` : 'No flights match your filters'}
             subtitle="Try another route, date, cabin class, airline or increase the maximum fare."

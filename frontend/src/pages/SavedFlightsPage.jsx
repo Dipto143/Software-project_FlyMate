@@ -51,7 +51,7 @@ export default function SavedFlightsPage() {
     <Box>
       <PageHeader
         title="Saved flights"
-        subtitle="Bookmarked demo flights · saved flights are not bookings and are independent of trips"
+        subtitle="Bookmarked flights · saved flights are not bookings and are independent of trips"
         action={<Button variant="outlined" onClick={() => navigate('/flights')}>Search more flights</Button>}
       />
       {error && <Alert severity="error" sx={{ mb: 2, borderRadius: 3 }}>{error}</Alert>}
@@ -61,7 +61,7 @@ export default function SavedFlightsPage() {
         {loading ? <LoadingBox label="Loading saved flights…" /> : list.length === 0 ? (
           <EmptyState
             title="No saved flights yet"
-            subtitle="Browse the demo flight catalogue and save options you want to compare later."
+            subtitle="Browse available flights and save options you want to compare later."
             action={<Button variant="contained" onClick={() => navigate('/flights')}>Search flights</Button>}
           />
         ) : (

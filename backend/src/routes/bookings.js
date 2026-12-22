@@ -18,7 +18,7 @@ const createSchema = z.object({
   passportNumber: z.string().trim().regex(/^[A-Za-z0-9]{5,20}$/, 'Passport number must be 5–20 letters or digits').transform((v) => v.toUpperCase()),
   passportExpiry: z.string().refine(isValidDate, 'Passport expiry must be a valid YYYY-MM-DD date'),
   nationality: z.string().trim().min(2, 'Nationality is required').max(60),
-  seats: z.coerce.number().int().min(1, 'At least 1 seat is required').max(4, 'Up to 4 seats per demo booking'),
+  seats: z.coerce.number().int().min(1, 'At least 1 seat is required').max(4, 'Up to 4 seats per booking'),
 }).strict();
 const paySchema = z.object({
   method: z.enum(['card', 'bkash', 'paypal', 'bank_transfer']),
@@ -88,7 +88,7 @@ export function bookingsRouter(db) {
       flight,
       payment: payments[0] || null,
       payments,
-      demoNotice: 'Demo booking and mock payment only — no real charge or ticket is issued.',
+      notice: 'Manage your payment, refund and flight changes from My Bookings.',
     };
   };
 
@@ -101,7 +101,7 @@ export function bookingsRouter(db) {
     throw new Error('Could not generate unique reference');
   };
 
-  // Refund/cancel a confirmed booking according to the demo cabin-based policy.
+  // Refund/cancel a confirmed booking according to the cabin-based refund policy.
   const refundConfirmedBooking = (booking, cabinClass) => {
     const calc = calculateRefund(booking.total_amount, cabinClass);
     const refundRef = uniqueRef('refund_ref', 'bookings', 'RFD');
@@ -149,7 +149,7 @@ export function bookingsRouter(db) {
     try {
       const booking = requireOwnedBooking(req.params.id, req.user.id);
       if (booking.status !== 'confirmed') {
-        throw conflict('Only confirmed demo bookings can be changed', 'CHANGE_NOT_ALLOWED');
+        throw conflict('Only confirmed bookings can be changed', 'CHANGE_NOT_ALLOWED');
       }
       const currentFlight = fetchFlightById(db, booking.flight_id);
       if (!currentFlight) throw notFound('Flight not found', 'FLIGHT_NOT_FOUND');
@@ -176,7 +176,7 @@ export function bookingsRouter(db) {
           remainingChanges,
           changeFeeForCabin: getChangeFee(currentFlight.cabinClass),
           feeByCabin: { First: 0, Business: 20, 'Premium Economy': 35, Economy: 50 },
-          rules: 'Same route and currency only. Change fee is added to the new fare total. Demo changes are simulated — no real charge or ticket is issued.',
+          rules: 'Same route and currency only. Change fee is added to the new fare total.',
         },
         options,
       });
@@ -187,10 +187,10 @@ export function bookingsRouter(db) {
     try {
       const booking = requireOwnedBooking(req.params.id, req.user.id);
       if (booking.status !== 'confirmed') {
-        throw conflict('Only confirmed demo bookings can be changed', 'CHANGE_NOT_ALLOWED');
+        throw conflict('Only confirmed bookings can be changed', 'CHANGE_NOT_ALLOWED');
       }
       if ((booking.change_count || 0) >= MAX_BOOKING_CHANGES) {
-        throw conflict(`This demo booking has reached the maximum of ${MAX_BOOKING_CHANGES} flight changes`, 'CHANGE_LIMIT_REACHED');
+        throw conflict(`This booking has reached the maximum of ${MAX_BOOKING_CHANGES} flight changes`, 'CHANGE_LIMIT_REACHED');
       }
       const newFlight = fetchFlightById(db, req.body.newFlightId);
       if (!newFlight) throw notFound('New flight not found', 'FLIGHT_NOT_FOUND');
@@ -243,7 +243,7 @@ export function bookingsRouter(db) {
 
       const { method, simulateFailure } = req.body;
       const paymentRef = uniqueRef('payment_ref', 'payments', 'PAY');
-      const txRef = simulateFailure ? randomRef('FAILED-MOCK') : randomRef('MOCK');
+      const txRef = simulateFailure ? randomRef('FAILED') : randomRef('TXN');
       const now = new Date().toISOString();
       const pay = db.transaction(() => {
         if (simulateFailure) {
@@ -262,7 +262,7 @@ export function bookingsRouter(db) {
       });
       const result = pay();
       if (result.failed) {
-        return next(new AppError(402, 'PAYMENT_FAILED', 'Mock payment failed (simulated). No amount was charged; you can retry.'));
+        return next(new AppError(402, 'PAYMENT_FAILED', 'Payment failed. No amount was charged; please try again.'));
       }
       const updated = getBookingRow(booking.id);
       const response = bookingResponse(updated);
@@ -274,7 +274,7 @@ export function bookingsRouter(db) {
     try {
       const booking = requireOwnedBooking(req.params.id, req.user.id);
       if (booking.status === 'pending_payment') {
-        throw conflict('Only confirmed demo bookings can be refunded. Cancel a pending booking instead.', 'REFUND_NOT_ALLOWED');
+        throw conflict('Only confirmed bookings can be refunded. Cancel a pending booking instead.', 'REFUND_NOT_ALLOWED');
       }
       if (booking.status === 'cancelled') throw conflict('Booking is already cancelled or refunded', 'BOOKING_ALREADY_CANCELLED');
       const flight = fetchFlightById(db, booking.flight_id);

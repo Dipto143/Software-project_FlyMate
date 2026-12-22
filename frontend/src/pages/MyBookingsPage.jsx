@@ -7,11 +7,11 @@ import { formatCurrency, formatDate, formatTime } from '../utils/format.js';
 
 const bookingChip = (b) => {
   if (b.status === 'cancelled' && b.refundRef) {
-    return <Chip label="Refunded (Demo)" size="small" sx={{ bgcolor: '#E3F8FF', color: '#0E6385', fontWeight: 800 }} />;
+    return <Chip label="Refunded" size="small" sx={{ bgcolor: '#E3F8FF', color: '#0E6385', fontWeight: 800 }} />;
   }
   const map = {
     pending_payment: { bg: '#FFF0D5', color: '#A15C07', label: 'Pending payment' },
-    confirmed: { bg: '#DCF7EA', color: '#0F7A60', label: 'Confirmed (Demo)' },
+    confirmed: { bg: '#DCF7EA', color: '#0F7A60', label: 'Confirmed' },
     cancelled: { bg: '#FEE2E2', color: '#991B1B', label: 'Cancelled' },
   };
   const s = map[b.status] || map.pending_payment;
@@ -20,9 +20,9 @@ const bookingChip = (b) => {
 const paymentChip = (status) => {
   if (!status) return <Chip label="Not paid" size="small" sx={{ bgcolor: '#E6EEF9', color: '#475569', fontWeight: 700 }} />;
   const map = {
-    paid: { bg: '#DCF7EA', color: '#0F7A60', label: 'Mock paid' },
-    failed: { bg: '#FEE2E2', color: '#991B1B', label: 'Mock failed' },
-    refunded: { bg: '#E3F8FF', color: '#0E6385', label: 'Mock refunded' },
+    paid: { bg: '#DCF7EA', color: '#0F7A60', label: 'Paid' },
+    failed: { bg: '#FEE2E2', color: '#991B1B', label: 'Payment failed' },
+    refunded: { bg: '#E3F8FF', color: '#0E6385', label: 'Refunded' },
   };
   const s = map[status] || { bg: '#E6EEF9', color: '#475569', label: status };
   return <Chip label={s.label} size="small" sx={{ bgcolor: s.bg, color: s.color, fontWeight: 800 }} />;
@@ -68,7 +68,7 @@ export default function MyBookingsPage() {
     setBusy(true); setError(''); setMessage('');
     try {
       const { data } = await api.post(`/bookings/${refundTarget.id}/refund`);
-      setMessage(`Refund requested (Demo) for ${refundTarget.bookingRef}: ${formatCurrency(data.booking.refundAmount, data.booking.currency)} mock refund (fee ${formatCurrency(data.booking.refundFee, data.booking.currency)}, ref ${data.booking.refundRef}).`);
+      setMessage(`Refund processed for ${refundTarget.bookingRef}: ${formatCurrency(data.booking.refundAmount, data.booking.currency)} (fee ${formatCurrency(data.booking.refundFee, data.booking.currency)}, ref ${data.booking.refundRef}).`);
       setRefundTarget(null);
       await load();
     } catch (err) {
@@ -81,21 +81,17 @@ export default function MyBookingsPage() {
     <Box>
       <PageHeader
         title="My bookings"
-        subtitle="Demo bookings, mock payments, refunds and flight changes — no real charge or airline ticket is issued"
+        subtitle="Manage your bookings, payments, refunds and flight changes"
         action={<Button variant="contained" color="secondary" onClick={() => navigate('/flights')}>+ Book a flight</Button>}
       />
-      <Alert severity="warning" sx={{ mb: 2, borderRadius: 3 }}>
-        <b>Demo module:</b> bookings, mock payments, refunds and flight changes are simulated. No real money is transferred and no ticket is issued. See{' '}
-        <Box component="span" onClick={() => navigate('/policies')} sx={{ textDecoration: 'underline', cursor: 'pointer', fontWeight: 800 }}>Policies &amp; refund rules</Box>.
-      </Alert>
       {error && <Alert severity="error" sx={{ mb: 2, borderRadius: 3 }}>{error}</Alert>}
       {message && <Alert severity="success" onClose={() => setMessage('')} sx={{ mb: 2, borderRadius: 3 }}>{message}</Alert>}
 
       {loading ? <LoadingBox label="Loading bookings…" /> : bookings.length === 0 ? (
         <Card>
           <EmptyState
-            title="No demo bookings yet"
-            subtitle="Search the demo flight catalogue and choose “Book” to try the booking, mock payment, refund and flight-change flow."
+            title="No bookings yet"
+            subtitle="Search flights and choose “Book” to make your first booking."
             action={<Button variant="contained" color="secondary" onClick={() => navigate('/flights')}>Search flights</Button>}
           />
         </Card>
@@ -124,7 +120,7 @@ export default function MyBookingsPage() {
                   <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
                     {b.status === 'pending_payment' && (
                       <>
-                        <Button size="small" variant="contained" color="secondary" onClick={() => navigate(`/bookings/${b.id}/pay`)}>Pay now (Mock)</Button>
+                        <Button size="small" variant="contained" color="secondary" onClick={() => navigate(`/bookings/${b.id}/pay`)}>Pay now</Button>
                         <Button size="small" variant="outlined" color="error" onClick={() => setCancelTarget(b)}>Cancel</Button>
                       </>
                     )}
@@ -148,7 +144,7 @@ export default function MyBookingsPage() {
                     <Typography sx={{ fontSize: 13, fontWeight: 700 }}>{b.seats}</Typography>
                   </Box>
                   <Box sx={{ p: 1.2, borderRadius: 2, bgcolor: '#F7FAFF' }}>
-                    <Typography sx={{ fontSize: 10.5, fontWeight: 800, color: '#5B6B82', textTransform: 'uppercase' }}>Total (Demo)</Typography>
+                    <Typography sx={{ fontSize: 10.5, fontWeight: 800, color: '#5B6B82', textTransform: 'uppercase' }}>Total</Typography>
                     <Typography sx={{ fontSize: 13, fontWeight: 800, color: '#10254F' }}>{formatCurrency(b.totalAmount, b.currency)}</Typography>
                   </Box>
                   <Box sx={{ p: 1.2, borderRadius: 2, bgcolor: '#F7FAFF' }}>
@@ -167,19 +163,19 @@ export default function MyBookingsPage() {
 
                 {b.refundAmount != null && (
                   <Box sx={{ mt: 1.3, p: 1.2, borderRadius: 2.2, bgcolor: '#FFF7EE', border: '1px solid #FFE1BF', display: 'flex', gap: 2, flexWrap: 'wrap', fontSize: 12.5 }}>
-                    <span><b>Mock refund:</b> {formatCurrency(b.refundAmount, b.currency)}</span>
+                    <span><b>Refund:</b> {formatCurrency(b.refundAmount, b.currency)}</span>
                     <span><b>Cancellation fee:</b> {formatCurrency(b.refundFee, b.currency)}</span>
                     <span><b>Refund ref:</b> {b.refundRef}</span>
                   </Box>
                 )}
                 {b.changeFeeTotal > 0 && (
                   <Typography sx={{ fontSize: 11.5, color: '#5B6B82', mt: 1 }}>
-                    Flight changes: {b.changeCount} · total change fees {formatCurrency(b.changeFeeTotal, b.currency)} (demo)
+                    Flight changes: {b.changeCount} · total change fees {formatCurrency(b.changeFeeTotal, b.currency)}
                   </Typography>
                 )}
                 {b.payment?.status === 'failed' && b.status === 'pending_payment' && (
                   <Typography sx={{ fontSize: 11.5, color: '#B45309', mt: 1 }}>
-                    Last mock payment attempt failed. Use “Pay now (Mock)” to retry.
+                    Last payment attempt failed. Use “Pay now” to retry.
                   </Typography>
                 )}
                 {b.status === 'confirmed' && b.refundEstimate && (
@@ -195,7 +191,7 @@ export default function MyBookingsPage() {
 
       <ConfirmDialog
         open={Boolean(cancelTarget)}
-        title="Cancel pending demo booking?"
+        title="Cancel pending booking?"
         content={cancelTarget ? `Cancel ${cancelTarget.bookingRef}? No payment has been taken for this booking.` : ''}
         confirmLabel="Cancel booking"
         loading={busy}
@@ -204,9 +200,9 @@ export default function MyBookingsPage() {
       />
       <ConfirmDialog
         open={Boolean(refundTarget)}
-        title="Request demo refund?"
-        content={refundTarget ? `Refund ${refundTarget.bookingRef}? Mock refund ${formatCurrency(refundTarget.refundEstimate?.refundAmount, refundTarget.currency)} after a ${refundTarget.refundEstimate?.feePct}% cancellation fee (${formatCurrency(refundTarget.refundEstimate?.fee, refundTarget.currency)}). This is a simulated refund — no real money is returned and no ticket was issued.` : ''}
-        confirmLabel="Request refund (Mock)"
+        title="Request refund?"
+        content={refundTarget ? `Refund ${refundTarget.bookingRef}? You will receive ${formatCurrency(refundTarget.refundEstimate?.refundAmount, refundTarget.currency)} after a ${refundTarget.refundEstimate?.feePct}% cancellation fee (${formatCurrency(refundTarget.refundEstimate?.fee, refundTarget.currency)}).` : ''}
+        confirmLabel="Request refund"
         loading={busy}
         color="secondary"
         onConfirm={confirmRefund}

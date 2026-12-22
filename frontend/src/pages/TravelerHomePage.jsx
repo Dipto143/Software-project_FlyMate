@@ -6,9 +6,9 @@ import { useAuth } from '../contexts/AuthContext.jsx';
 import { formatCurrency, formatDate } from '../utils/format.js';
 
 const FEATURES = [
-  { icon: '✈️', title: 'Search Flights', text: 'Search demo flights by route & date, compare fares and book.', to: '/flights', color: '#2363EA', tint: '#DCE9FF' },
+  { icon: '✈️', title: 'Search Flights', text: 'Search flights by route & date, compare fares and book.', to: '/flights', color: '#2363EA', tint: '#DCE9FF' },
   { icon: '🔖', title: 'Saved Flights', text: 'Keep your favourite flight options together for later.', to: '/saved', color: '#14B7A5', tint: '#D5F7F2' },
-  { icon: '🎫', title: 'My Bookings', text: 'View demo bookings, mock payments, refunds and flight changes.', to: '/bookings', color: '#8C5BF4', tint: '#EADFFF' },
+  { icon: '🎫', title: 'My Bookings', text: 'View bookings, payments, refunds and flight changes.', to: '/bookings', color: '#8C5BF4', tint: '#EADFFF' },
   { icon: '🧳', title: 'Trips & Itinerary', text: 'Plan trips day-by-day with activities and budget tracking.', to: '/trips', color: '#F97216', tint: '#FFE6D0' },
   { icon: '💸', title: 'Expenses & Budget', text: 'Record trip expenses and see your remaining budget automatically.', to: '/trips', color: '#0FBA82', tint: '#D5F8EA' },
   { icon: '📜', title: 'Help & Policies', text: 'Read refund, flight-change, baggage, payment and privacy policies.', to: '/policies', color: '#EF4444', tint: '#FFDCDC' },
@@ -45,7 +45,7 @@ export default function TravelerHomePage() {
               Book Your <Box component="span" sx={{ color: '#FFE3C2' }}>Travel Assistant</Box>
             </Typography>
             <Typography sx={{ fontSize: 13.2, color: 'rgba(255,255,255,0.92)', mt: 0.9, lineHeight: 1.6, maxWidth: 545 }}>
-              Welcome back, <b>{user?.name || 'Traveler'}</b>! Search demo flights, compare fares side by side, save favourites and plan your whole journey — all in one colourful travel workspace.
+              Welcome back, <b>{user?.name || 'Traveler'}</b>! Search flights, compare fares side by side, save favourites and plan your whole journey — all in one colourful travel workspace.
             </Typography>
             <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap', mt: 1.8 }}>
               <Button size="small" variant="contained" color="secondary" onClick={() => navigate('/flights')}>Search Flights</Button>
@@ -89,7 +89,7 @@ export default function TravelerHomePage() {
           <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1, mb: 1.4 }}>
             <Box>
               <Typography sx={{ fontSize: 18, fontWeight: 900, color: '#10254F' }}>🔥 Popular flight deals</Typography>
-              <Typography sx={{ fontSize: 12, color: '#586B86' }}>Handpicked demo routes with their lowest sample fares</Typography>
+              <Typography sx={{ fontSize: 12, color: '#586B86' }}>Handpicked routes with their lowest fares</Typography>
             </Box>
             <Button size="small" variant="outlined" onClick={() => navigate('/flights')}>View all flights →</Button>
           </Box>
@@ -101,13 +101,13 @@ export default function TravelerHomePage() {
                 <Card key={`${deal.origin.iataCode}-${deal.destination.iataCode}-${idx}`} onClick={() => searchDeal(deal)} className="card-hover" sx={{ cursor: 'pointer', borderTop: `5px solid ${color}`, background: 'linear-gradient(135deg,#FFFFFF 0%,#F4F8FF 100%)' }}>
                   <Box sx={{ p: 1.8 }}>
                     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 0.6 }}>
-                      <Chip label="Demo deal" size="small" sx={{ bgcolor: '#E7EFFF', color: '#2363EA', fontWeight: 800, fontSize: 10.5 }} />
+                      <Chip label="Top deal" size="small" sx={{ bgcolor: '#E7EFFF', color: '#2363EA', fontWeight: 800, fontSize: 10.5 }} />
                       <Typography sx={{ fontSize: 11, color: '#586B86' }}>{deal.flightCount} flight(s)</Typography>
                     </Box>
                     <Typography sx={{ fontSize: 16, fontWeight: 900, color: '#10254F' }}>
                       {deal.origin.city} ({deal.origin.iataCode}) → {deal.destination.city} ({deal.destination.iataCode})
                     </Typography>
-                    <Typography sx={{ fontSize: 11.5, color: '#586B86', mt: 0.3 }}>Earliest demo date {formatDate(deal.sampleDate)}</Typography>
+                    <Typography sx={{ fontSize: 11.5, color: '#586B86', mt: 0.3 }}>Earliest departure {formatDate(deal.sampleDate)}</Typography>
                     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mt: 1.2 }}>
                       <Box>
                         <Typography sx={{ fontSize: 10.5, fontWeight: 800, color: '#586B86', textTransform: 'uppercase' }}>From</Typography>
@@ -123,9 +123,6 @@ export default function TravelerHomePage() {
         </Box>
       )}
 
-      <Typography sx={{ fontSize: 11.5, color: '#6B7C93', mt: 1.6 }}>
-        All flights, fares, deals, bookings and payments shown here are demonstration data — not live availability or real charges.
-      </Typography>
     </Box>
   );
 }
