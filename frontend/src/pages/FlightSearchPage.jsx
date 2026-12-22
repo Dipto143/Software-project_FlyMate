@@ -6,6 +6,7 @@ import {
 } from '@mui/material';
 import api, { getApiError } from '../api/client.js';
 import { PageHeader, LoadingBox, EmptyState } from '../components/UI.jsx';
+import AirportAutocomplete from '../components/SearchableSelect.jsx';
 import { CABIN_CLASSES, formatCurrency, formatDate, formatDuration, formatTime, formatDateTimeParts } from '../utils/format.js';
 
 const DEFAULT_FORM = { origin: 'DAC', destination: 'PEK', date: '2026-12-28', airline: '', cabinClass: '', maxPrice: '', sort: 'departure_asc' };
@@ -141,12 +142,8 @@ export default function FlightSearchPage() {
 
       <Card sx={{ p: 2, mb: 2.5, borderTop: '5px solid #2363EA', background: 'linear-gradient(135deg, #E7F0FF 0%, #FFFFFF 65%, #E8FAF6 100%)' }}>
         <Box component="form" onSubmit={handleSearch} sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 1.2, alignItems: 'end' }}>
-          <TextField select label="Origin" value={form.origin} onChange={(e) => setForm({ ...form, origin: e.target.value })}>
-            {airports.map((a) => <MenuItem key={a.id} value={a.iataCode}>{a.city} ({a.iataCode})</MenuItem>)}
-          </TextField>
-          <TextField select label="Destination" value={form.destination} onChange={(e) => setForm({ ...form, destination: e.target.value })}>
-            {airports.map((a) => <MenuItem key={a.id} value={a.iataCode}>{a.city} ({a.iataCode})</MenuItem>)}
-          </TextField>
+          <AirportAutocomplete label="Origin" airports={airports} value={form.origin} onChange={(code) => setForm({ ...form, origin: code })} />
+          <AirportAutocomplete label="Destination" airports={airports} value={form.destination} onChange={(code) => setForm({ ...form, destination: code })} />
           <TextField label="Departure date" type="date" InputLabelProps={{ shrink: true }} value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} />
           <TextField select label="Airline" value={form.airline} onChange={(e) => setForm({ ...form, airline: e.target.value })}>
             <MenuItem value="">Any airline</MenuItem>

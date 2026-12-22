@@ -5,6 +5,7 @@ import {
 } from '@mui/material';
 import api, { getApiError } from '../api/client.js';
 import { PageHeader, LoadingBox, EmptyState, ConfirmDialog } from '../components/UI.jsx';
+import AirportAutocomplete from '../components/SearchableSelect.jsx';
 import { CABIN_CLASSES, formatCurrency, formatDate, formatTime, fromDateTimeLocal, toDateTimeLocal } from '../utils/format.js';
 
 const EMPTY_FORM = {
@@ -209,12 +210,18 @@ export default function AdminFlightsPage() {
               </TextField>
               <TextField label="Flight number" required value={form.flightNumber} onChange={(e) => setForm({ ...form, flightNumber: e.target.value })} />
               <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 1.2 }}>
-                <TextField select label="Origin" required value={form.originAirportId} onChange={(e) => setForm({ ...form, originAirportId: e.target.value })}>
-                  {airports.map((a) => <MenuItem key={a.id} value={a.id}>{a.iataCode}</MenuItem>)}
-                </TextField>
-                <TextField select label="Destination" required value={form.destinationAirportId} onChange={(e) => setForm({ ...form, destinationAirportId: e.target.value })}>
-                  {airports.map((a) => <MenuItem key={a.id} value={a.id}>{a.iataCode}</MenuItem>)}
-                </TextField>
+                <AirportAutocomplete
+                  label="Origin airport"
+                  airports={airports}
+                  value={airports.find((a) => String(a.id) === String(form.originAirportId))?.iataCode || ''}
+                  onChange={(code) => setForm({ ...form, originAirportId: String(airports.find((a) => a.iataCode === code)?.id ?? '') })}
+                />
+                <AirportAutocomplete
+                  label="Destination airport"
+                  airports={airports}
+                  value={airports.find((a) => String(a.id) === String(form.destinationAirportId))?.iataCode || ''}
+                  onChange={(code) => setForm({ ...form, destinationAirportId: String(airports.find((a) => a.iataCode === code)?.id ?? '') })}
+                />
               </Box>
               <TextField label="Departure (UTC)" type="datetime-local" required InputLabelProps={{ shrink: true }} value={form.departureAt} onChange={(e) => setForm({ ...form, departureAt: e.target.value })} />
               <TextField label="Arrival (UTC)" type="datetime-local" required InputLabelProps={{ shrink: true }} value={form.arrivalAt} onChange={(e) => setForm({ ...form, arrivalAt: e.target.value })} />
