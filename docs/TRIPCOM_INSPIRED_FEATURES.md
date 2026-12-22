@@ -1,0 +1,85 @@
+# Trip.com-Inspired Enhancements — Deals, Price Calendar, Policy Center, Refund & Flight Change
+
+**FlyMate · Topic T-15 · Group 17 · Optional Phase 3 extension**
+
+> **Important:** FlyMate does **not** call Trip.com's live API or scrape Trip.com pages. Trip.com does not provide a free public flight API to this project, and scraping/private endpoints would violate access terms. Instead, this extension implements **Trip.com-style travel-booking experiences** using FlyMate's own local demo catalogue and clearly labelled demonstration data. No real charge, refund or ticket is issued.
+
+## 1. What was added
+
+| Area | Addition |
+| --- | --- |
+| Landing page | Dynamic bright blue/cyan/orange Trip.com-inspired palette; **Popular flight deals** strips (6 demo routes with lowest sample fare); **Help & Policies** link |
+| Flight search | **Price calendar** (next 7 days, lowest demo fare per day, click a date to search); orange **Book** CTA |
+| Policy center | New public page `/policies` and API (`policies` table with 5 seeded policies) |
+| Refund policy | Cabin-based mock refund fees: First 0%, Business 10%, Premium Economy 20%, Economy 30%; refund reference `RFD-…` |
+| Flight change | Confirmed demo bookings can switch to another flight on the same route/currency, up to 2 changes, cabin-based change fee; new page `/bookings/:id/change` |
+| Visual design | Trip.com-style dynamic contrast: deep navy `#0F294D`, bright blue `#287DFA`, cyan `#00A8E8`, warm orange `#FF7A00` CTA, vivid radial-gradient background, high-contrast tables/cards/buttons |
+| Database | 11 application tables total: baseline 8 + `bookings`, `payments` + `policies`; booking columns for refund/change added via schema + migration helper |
+| API | 53 total endpoints (baseline 41 + booking extension 5 + policies 2 + deals 1 + price calendar 1 + refund 1 + change options 1 + change 1) |
+| Tests | 28 automated tests (8 unit + 20 API suites, 231 assertions) all pass; functional test cases TC-24–TC-26 added (26 total) |
+
+## 2. New and updated endpoints
+
+| Method | Path | Auth | Purpose |
+| --- | --- | --- | --- |
+| GET | `/api/flights/deals` | Public | Top 6 popular demo routes with lowest sample fare, flight count and earliest sample date |
+| GET | `/api/flights/price-calendar?origin=DAC&destination=PEK&from=2026-12-28&days=7` | Traveler/Admin | Daily lowest demo fare for up to 14 days (`available: false` when no demo flights) |
+| GET | `/api/policies` | Public | List all policy documents (`refund-policy`, `flight-change-policy`, `baggage-policy`, `booking-payment-policy`, `privacy-security-policy`) |
+| GET | `/api/policies/:slug` | Public | Single policy document |
+| GET | `/api/bookings/:id/change-options` | Traveler (owner) | Current booking, change policy, remaining changes and up to 12 alternative demo flights on the same route/currency with new total |
+| POST | `/api/bookings/:id/change` | Traveler (owner) | `{ newFlightId }` — update booking flight and total, increment change count, record fees |
+| POST | `/api/bookings/:id/refund` | Traveler (owner) | Apply cabin-based mock refund to a confirmed booking, mark payment refunded and store `refundRef` |
+| POST | `/api/bookings/:id/cancel` | Traveler (owner) | Cancels pending bookings with no fee; confirmed bookings follow the refund policy |
+
+Booking responses now include `refundEstimate`, `refundAmount`, `refundFee`, `refundRef`, `changeCount`, `changeFeeTotal` and `updatedAt`.
+
+## 3. Policy rules (demo)
+
+### Refund (confirmed bookings)
+| Cabin | Cancellation fee | Mock refund |
+| --- | --- | --- |
+| First | 0% | 100% |
+| Business | 10% | 90% |
+| Premium Economy | 20% | 80% |
+| Economy | 30% | 70% |
+
+Example: Economy booking total $680 → fee $204 → mock refund $476 (`RFD-XXXXXXXX`). Pending unpaid bookings are cancelled with no fee.
+
+### Flight change (confirmed bookings)
+- Maximum **2** changes per booking; same origin, destination and currency required.
+- Change fee by current cabin: **First $0 · Business $20 · Premium Economy $35 · Economy $50**.
+- New booking total = new flight base fare × seats + change fee.
+- After the change limit, `/change-options` returns `options: []` and further changes return `409 CHANGE_LIMIT_REACHED`.
+- All changes are simulated — no real charge or reissued ticket.
+
+## 4. UI pages
+
+| Route | Page | Notes |
+| --- | --- | --- |
+| `/` (landing) | Deals + Help & Policies link | Deals fetched from public `/api/flights/deals`; click prompts sign-in with quick search stored |
+| `/policies` | Policy Center | 5 policy documents with sidebar, colour-coded icons and cabin fee cards |
+| `/flights` | Price calendar strip | 7 date cards showing lowest demo fare, clicking a date runs search for that date |
+| `/bookings` | My Bookings | Confirmed bookings show **Change flight**, **Request refund** (policy estimate dialog), **View receipt**; cards show refund/change info |
+| `/bookings/:id/change` | Change Flight | Alternative flights, fees, new total, policy panel and confirm dialog |
+| `/bookings/:id/pay` | Payment/Receipt | Booking confirmed view includes refund estimate and Change flight action |
+
+## 5. Colour system — Trip.com-inspired dynamic contrast
+
+| Token | Hex | Usage |
+| --- | --- | --- |
+| Deep navy | `#0F294D` | Primary text/headings, gradient start |
+| Travel blue | `#287DFA` | Primary actions, links, table headers, gradients |
+| Sky cyan | `#00A8E8` | Gradient highlight, info badges, secondary accents |
+| Warm orange CTA | `#FF7A00` / `#D9480F` | Book/Pay secondary buttons, deals, policy highlights |
+| Success green | `#00A870` | Confirmed status, positive amounts |
+| Page wash | radial blue → warm peach → aqua on `#F4F8FF` | Bright dynamic background like a modern OTA homepage |
+
+Implemented in `frontend/src/theme.js` and `frontend/src/index.css`; the previous navy/violet palette was replaced across all pages with blue/cyan/orange equivalents.
+
+## 6. Tests & screenshots
+
+- Unit tests `UT-07` (refund calculation) and `UT-08` (change fee/total/limit) added.
+- API tests `TC-24` (policies, deals, price calendar), `TC-25` (refund policy), `TC-26` (flight change policy) added.
+- Updated D-3 report reflects 28 automated tests and 26 functional test cases.
+- New screenshots: `docs/screenshots/15_policies.jpeg`, `17_change_flight.jpeg`; refreshed all app screens with the new Trip.com-inspired palette (`01` … `17`).
+- Run: `cd backend && npm test` → 28 passing.

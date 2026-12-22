@@ -1,11 +1,12 @@
-import { useState } from 'react';
-import { Navigate, useLocation, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link as RouterLink, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import {
   Alert, Box, Button, Card, CardContent, Chip, MenuItem, Tab, Tabs, TextField, Typography,
 } from '@mui/material';
 import { useAuth } from '../contexts/AuthContext.jsx';
-import { getApiError } from '../api/client.js';
+import api, { getApiError } from '../api/client.js';
 import { LoadingBox } from '../components/UI.jsx';
+import { formatCurrency, formatDate } from '../utils/format.js';
 
 const AIRPORTS_QUICK = [
   { code: 'DAC', city: 'Dhaka' }, { code: 'PEK', city: 'Beijing' }, { code: 'SIN', city: 'Singapore' },
@@ -23,6 +24,12 @@ export default function LandingPage() {
   const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
   const [quick, setQuick] = useState({ origin: 'DAC', destination: 'PEK', date: '2026-12-28' });
+  const [deals, setDeals] = useState([]);
+
+  useEffect(() => {
+    if (initializing || user) return;
+    api.get('/flights/deals').then(({ data }) => setDeals(data.data || [])).catch(() => setDeals([]));
+  }, [initializing, user]);
 
   if (initializing) return <LoadingBox label="Loading FlyMate…" />;
   if (user) return <Navigate to={user.role === 'admin' ? '/admin' : '/flights'} replace />;
@@ -55,6 +62,13 @@ export default function LandingPage() {
     } finally { setBusy(false); }
   };
 
+  const quickSearchDeal = (deal) => {
+    sessionStorage.setItem('flymate_quick_search', JSON.stringify({ origin: deal.origin.iataCode, destination: deal.destination.iataCode, date: deal.sampleDate }));
+    setNotice(`Sign in to search ${deal.origin.city} → ${deal.destination.city} demo flights.`);
+    setTab(0);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const quickSearch = () => {
     sessionStorage.setItem('flymate_quick_search', JSON.stringify(quick));
     setNotice('Sign in to view matching demo flights.');
@@ -63,17 +77,18 @@ export default function LandingPage() {
 
   return (
     <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <Box sx={{ height: 64, bgcolor: 'rgba(255,255,255,0.94)', borderBottom: '1px solid #D8E2F2', display: 'flex', alignItems: 'center', px: 4, gap: 2, boxShadow: '0 4px 18px rgba(46,105,180,0.06)' }}>
+      <Box sx={{ height: 64, bgcolor: 'rgba(255,255,255,0.94)', borderBottom: '1px solid #D9E6F7', display: 'flex', alignItems: 'center', px: 4, gap: 2, boxShadow: '0 4px 18px rgba(46,105,180,0.06)' }}>
         <Typography className="brand-gradient" sx={{ fontSize: 26, fontWeight: 900 }}>FlyMate</Typography>
         <Box sx={{ flexGrow: 1 }} />
         <Typography sx={{ fontSize: 13.5, color: '#475569' }}>Explore flights</Typography>
         <Typography sx={{ fontSize: 13.5, color: '#475569' }}>How it works</Typography>
         <Chip label="Demo data" size="small" sx={{ bgcolor: '#E6F0FF', color: '#1F4E9C' }} />
+        <Typography component={RouterLink} to="/policies" sx={{ fontSize: 13.5, color: '#0F294D', fontWeight: 700, '&:hover': { color: '#287DFA' } }}>Help &amp; Policies</Typography>
       </Box>
 
       <Box className="hero-bg" sx={{ flex: 1, display: 'flex', minHeight: 'calc(100vh - 64px)' }}>
         <Box sx={{ width: '55%', px: 4, py: 5 }}>
-          <Chip label="T-15 · Flight & Travel Planning Assistant" size="small" sx={{ bgcolor: '#DBEAFE', color: '#1E40AF', mb: 2 }} />
+          <Chip label="T-15 · Flight & Travel Planning Assistant" size="small" sx={{ bgcolor: '#DCEBFF', color: '#0B4A9E', mb: 2 }} />
           <Typography variant="h2" sx={{ fontSize: 44, fontWeight: 900, lineHeight: 1.12, mb: 1.5 }}>
             <Box component="span" className="brand-gradient">Compare flights.<br />Plan smarter trips.</Box>
           </Typography>
@@ -81,7 +96,7 @@ export default function LandingPage() {
             Search sample flights, compare fares side by side, save favourites and organise every trip, activity and expense in one place.
           </Typography>
 
-          <Card sx={{ p: 2, border: 'none', borderTop: '4px solid #2E75B6', boxShadow: '0 12px 30px rgba(46,117,182,0.16)', maxWidth: 650 }}>
+          <Card sx={{ p: 2, border: 'none', borderTop: '4px solid #287DFA', boxShadow: '0 12px 30px rgba(46,117,182,0.16)', maxWidth: 650 }}>
             <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr auto', gap: 1.5, alignItems: 'end' }}>
               <TextField select label="From" value={quick.origin} onChange={(e) => setQuick({ ...quick, origin: e.target.value })}>
                 {AIRPORTS_QUICK.map((a) => <MenuItem key={a.code} value={a.code}>{a.city} ({a.code})</MenuItem>)}
@@ -97,12 +112,12 @@ export default function LandingPage() {
           <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 2, mt: 4, maxWidth: 650 }}>
             {[
               { icon: '🔍', title: 'Search & filter', text: 'Route, date, airline, cabin class and max price.', bg: '#E0F2FE', color: '#0369A1' },
-              { icon: '⚖️', title: 'Compare side by side', text: 'Fare, duration, airline and departure time.', bg: '#EDE9FE', color: '#6D28D9' },
+              { icon: '⚖️', title: 'Compare side by side', text: 'Fare, duration, airline and departure time.', bg: '#E6F9FF', color: '#0E7490' },
               { icon: '💰', title: 'Plan budgets', text: 'Trips, itinerary activities and expense tracking.', bg: '#FEF3C7', color: '#B45309' },
             ].map((f) => (
               <Box key={f.title} sx={{ p: 1.5, borderRadius: 3, bgcolor: 'rgba(255,255,255,0.6)' }}>
                 <Box sx={{ width: 36, height: 36, borderRadius: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', bgcolor: f.bg, fontSize: 18, mb: 1 }}>{f.icon}</Box>
-                <Typography sx={{ fontSize: 13.5, fontWeight: 800, color: '#1F3864', mb: 0.5 }}>{f.title}</Typography>
+                <Typography sx={{ fontSize: 13.5, fontWeight: 800, color: '#0F294D', mb: 0.5 }}>{f.title}</Typography>
                 <Typography sx={{ fontSize: 12.5, color: '#475569', lineHeight: 1.45 }}>{f.text}</Typography>
               </Box>
             ))}
@@ -113,10 +128,10 @@ export default function LandingPage() {
         </Box>
 
         <Box sx={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', px: 2 }}>
-          <Card sx={{ width: 380, p: 3, border: 'none', borderTop: '5px solid #7C5CDB', boxShadow: '0 14px 36px rgba(124,92,219,0.15)' }}>
-            <Typography sx={{ fontSize: 21, fontWeight: 800, color: '#1F3864' }}>Welcome to FlyMate</Typography>
+          <Card sx={{ width: 380, p: 3, border: 'none', borderTop: '5px solid #00A8E8', boxShadow: '0 14px 36px rgba(124,92,219,0.15)' }}>
+            <Typography sx={{ fontSize: 21, fontWeight: 800, color: '#0F294D' }}>Welcome to FlyMate</Typography>
             <Typography sx={{ fontSize: 12.5, color: '#64748B', mb: 1.5 }}>Sign in to manage your trips and saved flights.</Typography>
-            <Tabs value={tab} onChange={(e, v) => { setTab(v); setError(''); }} sx={{ mb: 2, borderBottom: '1px solid #E2E8F0' }}>
+            <Tabs value={tab} onChange={(e, v) => { setTab(v); setError(''); }} sx={{ mb: 2, borderBottom: '1px solid #E6EEF8' }}>
               <Tab label="Log in" sx={{ flex: 1, fontWeight: 800 }} />
               <Tab label="Register" sx={{ flex: 1, fontWeight: 800 }} />
             </Tabs>
@@ -130,7 +145,7 @@ export default function LandingPage() {
                 <TextField label="Password" type="password" required value={loginForm.password} onChange={(e) => setLoginForm({ ...loginForm, password: e.target.value })} />
                 <Button type="submit" variant="contained" disabled={busy} sx={{ mt: 0.5, height: 42 }}>{busy ? 'Signing in…' : 'Log in'}</Button>
                 <Typography sx={{ textAlign: 'center', fontSize: 12, color: '#64748B' }}>
-                  New here? <Box component="span" onClick={() => setTab(1)} sx={{ color: '#2E75B6', fontWeight: 700, cursor: 'pointer' }}>Create a Traveler account</Box>
+                  New here? <Box component="span" onClick={() => setTab(1)} sx={{ color: '#287DFA', fontWeight: 700, cursor: 'pointer' }}>Create a Traveler account</Box>
                 </Typography>
               </Box>
             ) : (
@@ -142,8 +157,8 @@ export default function LandingPage() {
               </Box>
             )}
 
-            <Box sx={{ mt: 2.5, p: 1.5, borderRadius: 2.5, bgcolor: '#F5F8FC', border: '1px solid #E2E8F0' }}>
-              <Typography sx={{ fontSize: 11, fontWeight: 800, color: '#1F3864', mb: 0.5, textTransform: 'uppercase', letterSpacing: '.04em' }}>Demo accounts</Typography>
+            <Box sx={{ mt: 2.5, p: 1.5, borderRadius: 2.5, bgcolor: '#F5F8FC', border: '1px solid #E6EEF8' }}>
+              <Typography sx={{ fontSize: 11, fontWeight: 800, color: '#0F294D', mb: 0.5, textTransform: 'uppercase', letterSpacing: '.04em' }}>Demo accounts</Typography>
               <Typography sx={{ fontSize: 11.5, color: '#64748B', lineHeight: 1.65 }}>
                 Traveler: dipto@example.com / Traveler123<br />
                 Admin: admin@flymate.com / Admin123!
@@ -154,6 +169,55 @@ export default function LandingPage() {
             </Typography>
           </Card>
         </Box>
+      </Box>
+
+      <Box sx={{ px: 6, py: 5, bgcolor: 'rgba(255,255,255,0.80)', borderTop: '1px solid #D9E8FA' }}>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 2, flexWrap: 'wrap', mb: 2.5 }}>
+          <Box>
+            <Chip label="Trip.com-inspired demo deals" size="small" sx={{ bgcolor: '#FFE8CC', color: '#9A3B00', fontWeight: 800, mb: 1 }} />
+            <Typography variant="h4" sx={{ fontSize: 27, fontWeight: 900, color: '#0F294D' }}>Popular flight deals</Typography>
+            <Typography sx={{ fontSize: 13.5, color: '#5B6B82', mt: 0.5 }}>
+              Frequently searched demo routes with their lowest sample fare — sign in to explore dates and compare.
+            </Typography>
+          </Box>
+          <Button component={RouterLink} to="/policies" variant="outlined">Refund &amp; change policies →</Button>
+        </Box>
+        <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 1.8 }}>
+          {deals.map((deal, idx) => {
+            const accents = ['#287DFA', '#FF7A00', '#00A8E8', '#00A870', '#FF8A00', '#4F6BFF'];
+            return (
+              <Card
+                key={`${deal.origin.iataCode}-${deal.destination.iataCode}-${idx}`}
+                onClick={() => quickSearchDeal(deal)}
+                className="card-hover"
+                sx={{ cursor: 'pointer', border: '1px solid #DCE7F7', borderTop: `5px solid ${accents[idx % accents.length]}` }}
+              >
+                <CardContent sx={{ p: 2.1, '&:last-child': { pb: 2.1 } }}>
+                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
+                    <Chip label="Popular demo route" size="small" sx={{ bgcolor: '#EAF4FF', color: '#0F4C9C', fontSize: 10.5 }} />
+                    <Typography sx={{ fontSize: 11.5, color: '#5B6B82' }}>{deal.flightCount} flight(s)</Typography>
+                  </Box>
+                  <Typography sx={{ fontSize: 18, fontWeight: 900, color: '#0F294D' }}>
+                    {deal.origin.city} ({deal.origin.iataCode}) → {deal.destination.city} ({deal.destination.iataCode})
+                  </Typography>
+                  <Typography sx={{ fontSize: 12, color: '#5B6B82', mt: 0.3 }}>
+                    {deal.origin.country} → {deal.destination.country} · earliest sample date {formatDate(deal.sampleDate)}
+                  </Typography>
+                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', mt: 1.6 }}>
+                    <Box>
+                      <Typography sx={{ fontSize: 10.5, fontWeight: 800, color: '#5B6B82', textTransform: 'uppercase' }}>From (demo fare)</Typography>
+                      <Typography sx={{ fontSize: 25, fontWeight: 900, color: accents[idx % accents.length] }}>{formatCurrency(deal.lowestFare, deal.currency)}</Typography>
+                    </Box>
+                    <Button size="small" variant="contained" color="secondary">Search route</Button>
+                  </Box>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </Box>
+        <Typography sx={{ fontSize: 11.5, color: '#6B7C93', mt: 2 }}>
+          All routes, prices and deals are demonstration data generated locally — FlyMate does not call live Trip.com APIs or display real-time inventory.
+        </Typography>
       </Box>
     </Box>
   );

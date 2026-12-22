@@ -4,8 +4,11 @@ import { z } from 'zod';
 import { badRequest, conflict, forbidden, notFound, AppError } from '../utils/errors.js';
 import { validate } from '../middleware/validate.js';
 import { authRequired } from '../middleware/auth.js';
-import { fetchFlightById } from '../services/flights.js';
+import { FLIGHT_SELECT, mapFlight, fetchFlightById } from '../services/flights.js';
 import { roundMoney } from '../services/budget.js';
+import {
+  calculateRefund, calculateChange, getChangeFee, MAX_BOOKING_CHANGES,
+} from '../services/bookingPolicy.js';
 
 const idParams = z.object({ id: z.coerce.number().int().positive() });
 const createSchema = z.object({
@@ -17,8 +20,7 @@ const paySchema = z.object({
   method: z.enum(['card', 'bkash', 'paypal', 'bank_transfer']),
   simulateFailure: z.boolean().optional().default(false),
 }).strict();
-
-const METHODS = ['card', 'bkash', 'paypal', 'bank_transfer'];
+const changeSchema = z.object({ newFlightId: z.coerce.number().int().positive() }).strict();
 
 function randomRef(prefix) {
   return `${prefix}-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
@@ -56,6 +58,9 @@ export function bookingsRouter(db) {
   const bookingResponse = (row) => {
     const flight = fetchFlightById(db, row.flight_id);
     const payments = db.prepare('SELECT * FROM payments WHERE booking_id = ? ORDER BY id DESC').all(row.id).map(mapPayment);
+    const refundEstimate = row.status === 'confirmed' && flight
+      ? calculateRefund(row.total_amount, flight.cabinClass)
+      : null;
     return {
       id: row.id,
       bookingRef: row.booking_ref,
@@ -65,7 +70,14 @@ export function bookingsRouter(db) {
       totalAmount: Number(row.total_amount),
       currency: row.currency,
       status: row.status,
+      refundAmount: row.refund_amount == null ? null : Number(row.refund_amount),
+      refundFee: row.refund_fee == null ? null : Number(row.refund_fee),
+      refundRef: row.refund_ref || null,
+      changeCount: row.change_count || 0,
+      changeFeeTotal: Number(row.change_fee_total || 0),
+      refundEstimate,
       createdAt: row.created_at,
+      updatedAt: row.updated_at || row.created_at,
       flight,
       payment: payments[0] || null,
       payments,
@@ -82,6 +94,23 @@ export function bookingsRouter(db) {
     throw new Error('Could not generate unique reference');
   };
 
+  // Refund/cancel a confirmed booking according to the demo cabin-based policy.
+  const refundConfirmedBooking = (booking, cabinClass) => {
+    const calc = calculateRefund(booking.total_amount, cabinClass);
+    const refundRef = uniqueRef('refund_ref', 'bookings', 'RFD');
+    const now = new Date().toISOString();
+    db.transaction(() => {
+      const paid = db.prepare("SELECT id FROM payments WHERE booking_id = ? AND status = 'paid' ORDER BY id DESC LIMIT 1").get(booking.id);
+      if (paid) db.prepare("UPDATE payments SET status = 'refunded' WHERE id = ?").run(paid.id);
+      db.prepare(
+        `UPDATE bookings
+         SET status = 'cancelled', refund_amount = ?, refund_fee = ?, refund_ref = ?, updated_at = ?
+         WHERE id = ?`
+      ).run(calc.refundAmount, calc.fee, refundRef, now, booking.id);
+    })();
+    return calc;
+  };
+
   router.get('/', auth, (req, res, next) => {
     try {
       const rows = db.prepare('SELECT * FROM bookings WHERE user_id = ? ORDER BY created_at DESC, id DESC').all(req.user.id);
@@ -96,12 +125,96 @@ export function bookingsRouter(db) {
       if (!flight) throw notFound('Flight not found', 'FLIGHT_NOT_FOUND');
       const totalAmount = roundMoney(flight.baseFare * seats);
       const bookingRef = uniqueRef('booking_ref', 'bookings', 'FM');
+      const now = new Date().toISOString();
       const info = db.prepare(
-        `INSERT INTO bookings (booking_ref, user_id, flight_id, passenger_name, seats, total_amount, currency, status, created_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, 'pending_payment', ?)`
-      ).run(bookingRef, req.user.id, flightId, passengerName, seats, totalAmount, flight.currency, new Date().toISOString());
+        `INSERT INTO bookings (booking_ref, user_id, flight_id, passenger_name, seats, total_amount, currency, status, updated_at, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, 'pending_payment', ?, ?)`
+      ).run(bookingRef, req.user.id, flightId, passengerName, seats, totalAmount, flight.currency, now, now);
       const booking = getBookingRow(info.lastInsertRowid);
       res.status(201).json({ booking: bookingResponse(booking) });
+    } catch (err) { next(err); }
+  });
+
+  router.get('/:id/change-options', auth, validate({ params: idParams }), (req, res, next) => {
+    try {
+      const booking = requireOwnedBooking(req.params.id, req.user.id);
+      if (booking.status !== 'confirmed') {
+        throw conflict('Only confirmed demo bookings can be changed', 'CHANGE_NOT_ALLOWED');
+      }
+      const currentFlight = fetchFlightById(db, booking.flight_id);
+      if (!currentFlight) throw notFound('Flight not found', 'FLIGHT_NOT_FOUND');
+      const changesUsed = booking.change_count || 0;
+      const remainingChanges = Math.max(0, MAX_BOOKING_CHANGES - changesUsed);
+      let options = [];
+      if (remainingChanges > 0) {
+        const rows = db.prepare(
+          `${FLIGHT_SELECT}
+           WHERE f.origin_airport_id = ? AND f.destination_airport_id = ? AND f.currency = ? AND f.id <> ?
+           ORDER BY f.departure_at ASC LIMIT 12`
+        ).all(currentFlight.origin.id, currentFlight.destination.id, booking.currency, booking.flight_id);
+        options = rows.map((row) => {
+          const flight = mapFlight(row);
+          const calc = calculateChange(flight.baseFare, booking.seats, currentFlight.cabinClass);
+          return { flight, ...calc, currency: booking.currency };
+        });
+      }
+      res.json({
+        booking: bookingResponse(booking),
+        policy: {
+          maxChanges: MAX_BOOKING_CHANGES,
+          changesUsed,
+          remainingChanges,
+          changeFeeForCabin: getChangeFee(currentFlight.cabinClass),
+          feeByCabin: { First: 0, Business: 20, 'Premium Economy': 35, Economy: 50 },
+          rules: 'Same route and currency only. Change fee is added to the new fare total. Demo changes are simulated — no real charge or ticket is issued.',
+        },
+        options,
+      });
+    } catch (err) { next(err); }
+  });
+
+  router.post('/:id/change', auth, validate({ params: idParams, body: changeSchema }), (req, res, next) => {
+    try {
+      const booking = requireOwnedBooking(req.params.id, req.user.id);
+      if (booking.status !== 'confirmed') {
+        throw conflict('Only confirmed demo bookings can be changed', 'CHANGE_NOT_ALLOWED');
+      }
+      if ((booking.change_count || 0) >= MAX_BOOKING_CHANGES) {
+        throw conflict(`This demo booking has reached the maximum of ${MAX_BOOKING_CHANGES} flight changes`, 'CHANGE_LIMIT_REACHED');
+      }
+      const newFlight = fetchFlightById(db, req.body.newFlightId);
+      if (!newFlight) throw notFound('New flight not found', 'FLIGHT_NOT_FOUND');
+      const currentFlight = fetchFlightById(db, booking.flight_id);
+      if (req.body.newFlightId === booking.flight_id) {
+        throw badRequest('New flight must differ from the current flight', [{ field: 'newFlightId', message: 'Choose a different flight' }], 'SAME_FLIGHT');
+      }
+      if (newFlight.origin.id !== currentFlight.origin.id || newFlight.destination.id !== currentFlight.destination.id) {
+        throw badRequest('Flight changes must keep the same origin and destination', [{ field: 'newFlightId', message: 'Route must match the current booking' }], 'INVALID_CHANGE_ROUTE');
+      }
+      if (newFlight.currency !== booking.currency) {
+        throw badRequest('Flight changes must use the same currency as the booking', [{ field: 'newFlightId', message: 'Currency must match the booking currency' }], 'INVALID_CHANGE_CURRENCY');
+      }
+      const calc = calculateChange(newFlight.baseFare, booking.seats, currentFlight.cabinClass);
+      const now = new Date().toISOString();
+      const newFeeTotal = roundMoney(Number(booking.change_fee_total || 0) + calc.changeFee);
+      const newCount = (booking.change_count || 0) + 1;
+      db.prepare(
+        `UPDATE bookings
+         SET flight_id = ?, total_amount = ?, change_count = ?, change_fee_total = ?, updated_at = ?
+         WHERE id = ?`
+      ).run(newFlight.id, calc.newTotal, newCount, newFeeTotal, now, booking.id);
+      const updated = getBookingRow(booking.id);
+      res.json({
+        booking: bookingResponse(updated),
+        change: {
+          fromFlightId: currentFlight.id,
+          toFlightId: newFlight.id,
+          newBase: calc.newBase,
+          changeFee: calc.changeFee,
+          newTotal: calc.newTotal,
+          remainingChanges: Math.max(0, MAX_BOOKING_CHANGES - newCount),
+        },
+      });
     } catch (err) { next(err); }
   });
 
@@ -134,7 +247,7 @@ export function bookingsRouter(db) {
           `INSERT INTO payments (payment_ref, booking_id, amount, currency, method, status, transaction_ref, paid_at, created_at)
            VALUES (?, ?, ?, ?, ?, 'paid', ?, ?, ?)`
         ).run(paymentRef, booking.id, Number(booking.total_amount), booking.currency, method, txRef, now, now);
-        db.prepare("UPDATE bookings SET status = 'confirmed' WHERE id = ?").run(booking.id);
+        db.prepare("UPDATE bookings SET status = 'confirmed', updated_at = ? WHERE id = ?").run(now, booking.id);
         return { failed: false };
       });
       const result = pay();
@@ -147,18 +260,29 @@ export function bookingsRouter(db) {
     } catch (err) { next(err); }
   });
 
+  router.post('/:id/refund', auth, validate({ params: idParams }), (req, res, next) => {
+    try {
+      const booking = requireOwnedBooking(req.params.id, req.user.id);
+      if (booking.status === 'pending_payment') {
+        throw conflict('Only confirmed demo bookings can be refunded. Cancel a pending booking instead.', 'REFUND_NOT_ALLOWED');
+      }
+      if (booking.status === 'cancelled') throw conflict('Booking is already cancelled or refunded', 'BOOKING_ALREADY_CANCELLED');
+      const flight = fetchFlightById(db, booking.flight_id);
+      const calc = refundConfirmedBooking(booking, flight?.cabinClass || 'Economy');
+      res.json({ booking: bookingResponse(getBookingRow(booking.id)), refund: { ...calc, refundRef: getBookingRow(booking.id).refund_ref } });
+    } catch (err) { next(err); }
+  });
+
   router.post('/:id/cancel', auth, validate({ params: idParams }), (req, res, next) => {
     try {
       const booking = requireOwnedBooking(req.params.id, req.user.id);
       if (booking.status === 'cancelled') throw conflict('Booking is already cancelled', 'BOOKING_ALREADY_CANCELLED');
-      const cancel = db.transaction(() => {
-        if (booking.status === 'confirmed') {
-          const paid = db.prepare("SELECT id FROM payments WHERE booking_id = ? AND status = 'paid' ORDER BY id DESC LIMIT 1").get(booking.id);
-          if (paid) db.prepare("UPDATE payments SET status = 'refunded' WHERE id = ?").run(paid.id);
-        }
-        db.prepare("UPDATE bookings SET status = 'cancelled' WHERE id = ?").run(booking.id);
-      });
-      cancel();
+      if (booking.status === 'confirmed') {
+        const flight = fetchFlightById(db, booking.flight_id);
+        refundConfirmedBooking(booking, flight?.cabinClass || 'Economy');
+      } else {
+        db.prepare("UPDATE bookings SET status = 'cancelled', updated_at = ? WHERE id = ?").run(new Date().toISOString(), booking.id);
+      }
       res.json({ booking: bookingResponse(getBookingRow(booking.id)) });
     } catch (err) { next(err); }
   });

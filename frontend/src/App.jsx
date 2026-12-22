@@ -10,6 +10,8 @@ import ExpensesPage from './pages/ExpensesPage.jsx';
 import ProfilePage from './pages/ProfilePage.jsx';
 import BookingPage from './pages/BookingPage.jsx';
 import MyBookingsPage from './pages/MyBookingsPage.jsx';
+import ChangeFlightPage from './pages/ChangeFlightPage.jsx';
+import PoliciesPage from './pages/PoliciesPage.jsx';
 import AdminDashboardPage from './pages/AdminDashboardPage.jsx';
 import AdminFlightsPage from './pages/AdminFlightsPage.jsx';
 import AdminCataloguePage from './pages/AdminCataloguePage.jsx';
@@ -21,6 +23,7 @@ export default function App() {
       <Route path="/" element={<LandingPage />} />
       <Route path="/login" element={<LandingPage />} />
       <Route path="/register" element={<LandingPage />} />
+      <Route path="/policies" element={<PoliciesPage />} />
 
       <Route element={<ProtectedRoute />}>
         <Route element={<Layout />}>
@@ -30,6 +33,7 @@ export default function App() {
           <Route path="/bookings" element={<MyBookingsPage />} />
           <Route path="/bookings/new" element={<BookingPage />} />
           <Route path="/bookings/:id/pay" element={<BookingPage />} />
+          <Route path="/bookings/:id/change" element={<ChangeFlightPage />} />
           <Route path="/trips" element={<TripsPage />} />
           <Route path="/trips/:id/expenses" element={<ExpensesPage />} />
           <Route path="/profile" element={<ProfilePage />} />

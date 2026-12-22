@@ -179,6 +179,12 @@ CREATE TABLE IF NOT EXISTS bookings (
   currency       TEXT    NOT NULL CHECK (length(currency) = 3),
   status         TEXT    NOT NULL DEFAULT 'pending_payment'
                          CHECK (status IN ('pending_payment', 'confirmed', 'cancelled')),
+  refund_amount  NUMERIC,
+  refund_fee     NUMERIC,
+  refund_ref     TEXT,
+  change_count   INTEGER NOT NULL DEFAULT 0,
+  change_fee_total NUMERIC NOT NULL DEFAULT 0,
+  updated_at     TEXT,
   created_at     TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
 );
 
@@ -198,3 +204,17 @@ CREATE TABLE IF NOT EXISTS payments (
 CREATE INDEX IF NOT EXISTS idx_bookings_user ON bookings (user_id);
 CREATE INDEX IF NOT EXISTS idx_bookings_flight ON bookings (flight_id);
 CREATE INDEX IF NOT EXISTS idx_payments_booking ON payments (booking_id);
+
+
+-- ------------------------------------------------------------
+-- Policy center (Trip.com-inspired demo policy content)
+-- ------------------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS policies (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  slug       TEXT    NOT NULL UNIQUE,
+  title      TEXT    NOT NULL,
+  summary    TEXT    NOT NULL,
+  content    TEXT    NOT NULL,
+  updated_at TEXT    NOT NULL
+);

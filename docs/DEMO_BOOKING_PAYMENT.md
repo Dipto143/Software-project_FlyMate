@@ -81,3 +81,14 @@ pending_payment --(mock pay success)--> confirmed --(cancel)--> cancelled
 - `backend/tests/api.test.js`: `TC-21 / TC-22 demo booking and mock payment extension` (2 test suites, 31 assertions) — **pass**.
 - Functional test cases `TC-21`–`TC-23` in `FlyMate_D3_Test_Report.docx`: booking creation/validation, mock payment failure/success/cancel-refund, UI booking + payment screens at 1280×900 — **pass**.
 - Reseed before demo: `cd backend && npm run seed` (restores clean demo booking `FM-DEMO01`).
+
+## 7. Update — refund & flight-change policy engine
+
+The booking extension now also supports:
+
+- `POST /api/bookings/:id/refund` — confirmed bookings get a cabin-based mock refund: First 0% / Business 10% / Premium Economy 20% / Economy 30% fee; stores `refund_amount`, `refund_fee`, `refund_ref (RFD-…)`, marks the paid mock payment `refunded` and booking `cancelled`.
+- `GET /api/bookings/:id/change-options` and `POST /api/bookings/:id/change` — up to 2 changes per confirmed booking, same origin/destination/currency, change fee by cabin: First $0 / Business $20 / Premium Economy $35 / Economy $50; `newTotal = newFlight.baseFare × seats + changeFee`; stores `change_count`, `change_fee_total`, `updated_at`.
+- Additional columns are created by `database/schema.sql` and back-filled for existing databases by `ensureMigrations()` in `backend/src/db.js`.
+- UI: `/bookings/:id/change` (Change Flight page), refund/change actions on `/bookings` and confirmed receipt, plus new Policy Center `/policies`.
+
+Full details, new Trip.com-inspired features and the refreshed blue/cyan/orange theme are documented in `docs/TRIPCOM_INSPIRED_FEATURES.md`.

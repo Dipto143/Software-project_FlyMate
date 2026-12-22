@@ -172,15 +172,15 @@ export default function TripsPage() {
                   className="card-hover"
                   sx={{
                     cursor: 'pointer',
-                    border: active ? '1.5px solid #2E75B6' : '1px solid #D6E0EE',
-                    background: active ? 'linear-gradient(135deg, #EEF6FF, #F4EEFF)' : '#fff',
+                    border: active ? '1.5px solid #287DFA' : '1px solid #D6E0EE',
+                    background: active ? 'linear-gradient(135deg, #EEF6FF, #F0FBFF)' : '#fff',
                     boxShadow: active ? '0 6px 16px rgba(46,117,182,0.12)' : undefined,
                   }}
                 >
                   <CardContent sx={{ p: 1.8, '&:last-child': { pb: 1.8 } }}>
                     <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 1 }}>
-                      <Typography sx={{ fontWeight: 800, color: '#1F3864', fontSize: 14.5 }}>{t.title}</Typography>
-                      {active && <Chip label="Selected" size="small" sx={{ bgcolor: '#DBEAFE', color: '#1E40AF', fontSize: 10 }} />}
+                      <Typography sx={{ fontWeight: 800, color: '#0F294D', fontSize: 14.5 }}>{t.title}</Typography>
+                      {active && <Chip label="Selected" size="small" sx={{ bgcolor: '#DCEBFF', color: '#0B4A9E', fontSize: 10 }} />}
                     </Box>
                     <Typography sx={{ fontSize: 12, color: '#64748B', mt: 0.5, mb: 1 }}>
                       {formatDate(t.startDate)} → {formatDate(t.endDate)}
@@ -202,7 +202,7 @@ export default function TripsPage() {
             <Card sx={{ p: 2.2 }}>
               <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 2 }}>
                 <Box>
-                  <Typography sx={{ fontSize: 20, fontWeight: 800, color: '#1F3864' }}>{detail.title}</Typography>
+                  <Typography sx={{ fontSize: 20, fontWeight: 800, color: '#0F294D' }}>{detail.title}</Typography>
                   <Typography sx={{ fontSize: 12.5, color: '#64748B', mt: 0.5 }}>
                     {detail.destination} · {formatDate(detail.startDate)} → {formatDate(detail.endDate)} · Currency: {detail.currency}
                   </Typography>
@@ -214,9 +214,9 @@ export default function TripsPage() {
               </Box>
 
               <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 1.2, my: 2 }}>
-                <Box sx={{ p: 1.5, borderRadius: 2.5, bgcolor: '#F6FAFF', borderTop: '4px solid #2E75B6' }}>
+                <Box sx={{ p: 1.5, borderRadius: 2.5, bgcolor: '#F6FAFF', borderTop: '4px solid #287DFA' }}>
                   <Typography sx={{ fontSize: 11, color: '#64748B', fontWeight: 700 }}>Planned budget</Typography>
-                  <Typography sx={{ fontSize: 19, fontWeight: 800, color: '#2E75B6' }}>{formatCurrency(budget?.plannedBudget ?? detail.plannedBudget, detail.currency)}</Typography>
+                  <Typography sx={{ fontSize: 19, fontWeight: 800, color: '#287DFA' }}>{formatCurrency(budget?.plannedBudget ?? detail.plannedBudget, detail.currency)}</Typography>
                 </Box>
                 <Box sx={{ p: 1.5, borderRadius: 2.5, bgcolor: '#FFF9EE', borderTop: '4px solid #F59E0B' }}>
                   <Typography sx={{ fontSize: 11, color: '#64748B', fontWeight: 700 }}>Spent</Typography>
@@ -229,7 +229,7 @@ export default function TripsPage() {
               </Box>
 
               <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.2, justifyContent: 'space-between', alignItems: 'center', mb: 1.5 }}>
-                <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#1F3864' }}>Itinerary activities</Typography>
+                <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#0F294D' }}>Itinerary activities</Typography>
                 <Box sx={{ display: 'flex', gap: 1 }}>
                   <Button size="small" variant="outlined" onClick={() => navigate(`/trips/${detail.id}/expenses`)}>Manage expenses & budget</Button>
                   <Button size="small" variant="contained" onClick={openCreateActivity}>+ Add activity</Button>
@@ -244,10 +244,10 @@ export default function TripsPage() {
                 <Box sx={{ ml: 1, pl: 2.2, borderLeft: '2px solid #BFD7F2' }}>
                   {activities.map((a) => (
                     <Box key={a.id} sx={{ position: 'relative', pb: 1.8 }}>
-                      <Box sx={{ position: 'absolute', left: -31, top: 3, width: 12, height: 12, borderRadius: '50%', background: 'linear-gradient(135deg, #2E75B6, #7C5CDB)', border: '2px solid #fff' }} />
+                      <Box sx={{ position: 'absolute', left: -31, top: 3, width: 12, height: 12, borderRadius: '50%', background: 'linear-gradient(135deg, #287DFA, #00A8E8)', border: '2px solid #fff' }} />
                       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 2 }}>
                         <Box>
-                          <Typography sx={{ fontSize: 11, fontWeight: 800, color: '#2E75B6', textTransform: 'uppercase', letterSpacing: '.04em' }}>
+                          <Typography sx={{ fontSize: 11, fontWeight: 800, color: '#287DFA', textTransform: 'uppercase', letterSpacing: '.04em' }}>
                             {formatDate(a.activityDate)}
                           </Typography>
                           <Typography sx={{ fontSize: 14.5, fontWeight: 800, color: '#111827' }}>{a.title}</Typography>
@@ -275,7 +275,7 @@ export default function TripsPage() {
       {/* Trip dialog */}
       <Dialog open={tripDialog.open} onClose={() => !tripDialog.busy && setTripDialog((d) => ({ ...d, open: false }))} maxWidth="sm" fullWidth>
         <Box component="form" onSubmit={submitTrip}>
-          <DialogTitle sx={{ fontWeight: 800, color: '#1F3864' }}>{tripDialog.mode === 'create' ? 'Create a new trip' : 'Edit trip'}</DialogTitle>
+          <DialogTitle sx={{ fontWeight: 800, color: '#0F294D' }}>{tripDialog.mode === 'create' ? 'Create a new trip' : 'Edit trip'}</DialogTitle>
           <DialogContent>
             {tripDialog.error && <Alert severity="error" sx={{ mb: 2 }}>{tripDialog.error}</Alert>}
             <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 1.6, pt: 0.5 }}>
@@ -299,7 +299,7 @@ export default function TripsPage() {
       {/* Activity dialog */}
       <Dialog open={activityDialog.open} onClose={() => !activityDialog.busy && setActivityDialog((d) => ({ ...d, open: false }))} maxWidth="sm" fullWidth>
         <Box component="form" onSubmit={submitActivity}>
-          <DialogTitle sx={{ fontWeight: 800, color: '#1F3864' }}>{activityDialog.mode === 'create' ? 'Add activity' : 'Edit activity'}</DialogTitle>
+          <DialogTitle sx={{ fontWeight: 800, color: '#0F294D' }}>{activityDialog.mode === 'create' ? 'Add activity' : 'Edit activity'}</DialogTitle>
           <DialogContent>
             {activityDialog.error && <Alert severity="error" sx={{ mb: 2 }}>{activityDialog.error}</Alert>}
             <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 1.6, pt: 0.5 }}>

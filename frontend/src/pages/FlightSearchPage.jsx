@@ -13,7 +13,7 @@ const DEFAULT_FORM = { origin: 'DAC', destination: 'PEK', date: '2026-12-28', ai
 const cabinChip = (cabin) => {
   const map = {
     Economy: { bg: '#E6F0FF', color: '#1F4E9C' },
-    'Premium Economy': { bg: '#EDE9FE', color: '#6D28D9' },
+    'Premium Economy': { bg: '#E6F9FF', color: '#0E7490' },
     Business: { bg: '#FFF0D5', color: '#A15C07' },
     First: { bg: '#FFE1E9', color: '#BE185D' },
   };
@@ -33,6 +33,7 @@ export default function FlightSearchPage() {
   const [message, setMessage] = useState('');
   const [selectedIds, setSelectedIds] = useState([]);
   const [savingId, setSavingId] = useState(null);
+  const [calendar, setCalendar] = useState([]);
 
   const runSearch = async (criteria, page = 1) => {
     setLoading(true);
@@ -74,12 +75,31 @@ export default function FlightSearchPage() {
     } catch { /* ignore */ }
     setForm(initial);
     runSearch(initial, 1);
+    loadCalendar(initial);
     return () => { cancelled = true; };
   }, []);
+
+  const loadCalendar = async (criteria) => {
+    if (!criteria.origin || !criteria.destination || !criteria.date) { setCalendar([]); return; }
+    try {
+      const { data } = await api.get('/flights/price-calendar', {
+        params: { origin: criteria.origin, destination: criteria.destination, from: criteria.date, days: 7 },
+      });
+      setCalendar(data.data || []);
+    } catch { setCalendar([]); }
+  };
+
+  const selectCalendarDate = (date) => {
+    const next = { ...form, date };
+    setForm(next);
+    runSearch(next, 1);
+    loadCalendar(next);
+  };
 
   const handleSearch = (e) => {
     e.preventDefault();
     runSearch(form, 1);
+    loadCalendar(form);
   };
 
   const toggleCompare = (id) => {
@@ -141,12 +161,49 @@ export default function FlightSearchPage() {
         </Box>
       </Card>
 
+      <Card sx={{ p: 1.7, mb: 2.2, borderTop: '4px solid #FF7A00', background: 'linear-gradient(180deg, #FFFBF5, #FFFFFF)' }}>
+        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1, mb: 1.2 }}>
+          <Box>
+            <Typography sx={{ fontSize: 13.5, fontWeight: 800, color: '#0F294D' }}>Price calendar · next 7 days</Typography>
+            <Typography sx={{ fontSize: 11.5, color: '#5B6B82' }}>Lowest demo fare per day · click a date to search</Typography>
+          </Box>
+          <Chip label="Trip.com-style fare preview" size="small" sx={{ bgcolor: '#FFF0DC', color: '#9A3B00', fontWeight: 800, fontSize: 10.5 }} />
+        </Box>
+        <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', gap: 1 }}>
+          {calendar.map((day) => {
+            const active = day.date === form.date;
+            return (
+              <Box
+                component="button"
+                type="button"
+                key={day.date}
+                onClick={() => selectCalendarDate(day.date)}
+                sx={{
+                  border: active ? '2px solid #FF7A00' : '1.5px solid #DCE7F7',
+                  background: active ? '#FFF3E3' : '#FFFFFF',
+                  borderRadius: 2.5, p: 1.1, textAlign: 'left', cursor: 'pointer',
+                  opacity: day.available ? 1 : 0.55, fontFamily: 'inherit',
+                  transition: 'border-color .15s ease, transform .15s ease',
+                  '&:hover': { borderColor: '#FF9F4A', transform: 'translateY(-1px)' },
+                }}
+              >
+                <Typography sx={{ fontSize: 10.5, fontWeight: 800, color: '#5B6B82', textTransform: 'uppercase' }}>{formatDate(day.date).slice(0, 6)}</Typography>
+                <Typography sx={{ fontSize: 14, fontWeight: 900, color: active ? '#D9480F' : (day.available ? '#0F294D' : '#8494AA') }}>
+                  {day.available ? formatCurrency(day.lowestFare, day.currency) : '—'}
+                </Typography>
+                <Typography sx={{ fontSize: 10, color: '#6B7C93' }}>{day.available ? 'lowest' : 'no flights'}</Typography>
+              </Box>
+            );
+          })}
+        </Box>
+      </Card>
+
       {error && <Alert severity="error" sx={{ mb: 2, borderRadius: 3 }}>{error}</Alert>}
       {message && <Alert severity={message.toLowerCase().includes('could not') || message.includes('up to') || message.includes('at least') ? 'warning' : 'success'} sx={{ mb: 2, borderRadius: 3 }}>{message}</Alert>}
 
       <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1.2 }}>
         <Typography sx={{ fontSize: 14 }}>
-          <Box component="span" sx={{ fontWeight: 800, color: '#1F3864' }}>{pagination.total} flights found</Box>
+          <Box component="span" sx={{ fontWeight: 800, color: '#0F294D' }}>{pagination.total} flights found</Box>
           <Box component="span" sx={{ color: '#64748B', fontSize: 12, ml: 1 }}>· sample demonstration data</Box>
         </Typography>
         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, alignItems: 'center' }}>
@@ -203,13 +260,13 @@ export default function FlightSearchPage() {
                       </TableCell>
                       <TableCell>{formatDuration(f.durationMinutes)}</TableCell>
                       <TableCell>{cabinChip(f.cabinClass)}</TableCell>
-                      <TableCell align="right"><Typography sx={{ fontWeight: 800, color: '#1F3864' }}>{formatCurrency(f.baseFare, f.currency)}</Typography></TableCell>
+                      <TableCell align="right"><Typography sx={{ fontWeight: 800, color: '#0F294D' }}>{formatCurrency(f.baseFare, f.currency)}</Typography></TableCell>
                       <TableCell align="right">
                         <Box sx={{ display: 'flex', gap: 0.6, justifyContent: 'flex-end' }}>
                           <Button size="small" variant="outlined" onClick={() => saveFlight(f)} disabled={savingId === f.id}>
                             {savingId === f.id ? 'Saving…' : 'Save'}
                           </Button>
-                          <Button size="small" variant="contained" onClick={() => navigate(`/bookings/new?flightId=${f.id}`)}>
+                          <Button size="small" variant="contained" color="secondary" onClick={() => navigate(`/bookings/new?flightId=${f.id}`)}>
                             Book
                           </Button>
                         </Box>

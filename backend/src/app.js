@@ -11,6 +11,7 @@ import { savedFlightsRouter } from './routes/savedFlights.js';
 import { tripsRouter } from './routes/trips.js';
 import { adminRouter } from './routes/admin.js';
 import { bookingsRouter } from './routes/bookings.js';
+import { policiesRouter } from './routes/policies.js';
 import { notFoundHandler, errorHandler } from './middleware/error.js';
 
 export function createApp(db, options = {}) {
@@ -29,6 +30,7 @@ export function createApp(db, options = {}) {
   app.use('/api', tripsRouter(db));
   app.use('/api/admin', adminRouter(db));
   app.use('/api/bookings', bookingsRouter(db));
+  app.use('/api/policies', policiesRouter(db));
   app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(openApiSpec));
 
   app.use(notFoundHandler);

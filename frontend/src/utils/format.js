@@ -53,11 +53,11 @@ export function fromDateTimeLocal(value) {
 
 export const CATEGORY_COLORS = {
   Transport: { bg: '#E0F2FE', color: '#0369A1' },
-  Accommodation: { bg: '#EDE9FE', color: '#6D28D9' },
+  Accommodation: { bg: '#E6F9FF', color: '#0E7490' },
   Tickets: { bg: '#FEF3C7', color: '#92400E' },
   Food: { bg: '#FFE4E6', color: '#BE123C' },
   Shopping: { bg: '#DCFCE7', color: '#166534' },
-  Other: { bg: '#E2E8F0', color: '#334155' },
+  Other: { bg: '#E6EEF8', color: '#334155' },
 };
 
 export const EXPENSE_CATEGORIES = ['Transport', 'Accommodation', 'Tickets', 'Food', 'Shopping', 'Other'];

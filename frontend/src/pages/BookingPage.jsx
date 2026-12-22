@@ -6,7 +6,7 @@ import {
 } from '@mui/material';
 import api, { getApiError } from '../api/client.js';
 import { useAuth } from '../contexts/AuthContext.jsx';
-import { PageHeader, LoadingBox } from '../components/UI.jsx';
+import { PageHeader, LoadingBox, ConfirmDialog } from '../components/UI.jsx';
 import { formatCurrency, formatDate, formatDuration, formatTime } from '../utils/format.js';
 
 const METHODS = [
@@ -43,6 +43,7 @@ export default function BookingPage() {
   const [form, setForm] = useState({ passengerName: user?.name || '', seats: '1' });
   const [method, setMethod] = useState('card');
   const [simulateFailure, setSimulateFailure] = useState(false);
+  const [refundOpen, setRefundOpen] = useState(false);
 
   const loadBooking = async () => {
     const { data } = await api.get(`/bookings/${id}`);
@@ -100,16 +101,29 @@ export default function BookingPage() {
     } finally { setBusy(false); }
   };
 
+  const submitRefund = async () => {
+    setBusy(true); setError(''); setMessage('');
+    try {
+      const { data } = await api.post(`/bookings/${id}/refund`);
+      setBooking(data.booking);
+      setMessage(`Mock refund completed: ${formatCurrency(data.booking.refundAmount, data.booking.currency)} (fee ${formatCurrency(data.booking.refundFee, data.booking.currency)}, ref ${data.booking.refundRef}).`);
+      setRefundOpen(false);
+    } catch (err) {
+      setError(getApiError(err, 'Could not refund booking'));
+      setRefundOpen(false);
+    } finally { setBusy(false); }
+  };
+
   if (loading) return <LoadingBox label="Loading booking…" />;
 
   const currentFlight = booking?.flight || flight;
   const total = booking ? booking.totalAmount : (currentFlight ? currentFlight.baseFare * Number(form.seats || 1) : 0);
 
   const FlightSummary = currentFlight ? (
-    <Card sx={{ borderTop: '4px solid #2E75B6' }}>
+    <Card sx={{ borderTop: '4px solid #287DFA' }}>
       <CardContent>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1.5 }}>
-          <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#1F3864' }}>Flight summary (Demo data)</Typography>
+          <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#0F294D' }}>Flight summary (Demo data)</Typography>
           <Chip label={currentFlight.cabinClass} size="small" sx={{ bgcolor: '#E6F0FF', color: '#1F4E9C' }} />
         </Box>
         <Typography sx={{ fontSize: 18, fontWeight: 800 }}>{currentFlight.airline.name} · {currentFlight.flightNumber}</Typography>
@@ -121,7 +135,7 @@ export default function BookingPage() {
             <Typography sx={{ fontSize: 11, color: '#64748B', fontWeight: 700 }}>Departure</Typography>
             <Typography sx={{ fontSize: 13.5, fontWeight: 800 }}>{formatDate(currentFlight.departureAt)} · {formatTime(currentFlight.departureAt)}</Typography>
           </Box>
-          <Box sx={{ p: 1.4, borderRadius: 2.5, bgcolor: '#F7F3FF' }}>
+          <Box sx={{ p: 1.4, borderRadius: 2.5, bgcolor: '#F2FBFF' }}>
             <Typography sx={{ fontSize: 11, color: '#64748B', fontWeight: 700 }}>Arrival</Typography>
             <Typography sx={{ fontSize: 13.5, fontWeight: 800 }}>{formatDate(currentFlight.arrivalAt)} · {formatTime(currentFlight.arrivalAt)}</Typography>
           </Box>
@@ -132,7 +146,7 @@ export default function BookingPage() {
         </Box>
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <Typography sx={{ fontSize: 12.5, color: '#64748B' }}>Base fare per seat</Typography>
-          <Typography sx={{ fontSize: 18, fontWeight: 800, color: '#1F3864' }}>{formatCurrency(currentFlight.baseFare, currentFlight.currency)}</Typography>
+          <Typography sx={{ fontSize: 18, fontWeight: 800, color: '#0F294D' }}>{formatCurrency(currentFlight.baseFare, currentFlight.currency)}</Typography>
         </Box>
       </CardContent>
     </Card>
@@ -150,9 +164,9 @@ export default function BookingPage() {
             {FlightSummary}
             <Card sx={{ borderTop: '5px solid #10B981' }}>
               <CardContent>
-                <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#1F3864', mb: 1.2 }}>Booking receipt (Demo)</Typography>
+                <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#0F294D', mb: 1.2 }}>Booking receipt (Demo)</Typography>
                 <Typography sx={{ fontSize: 12.5, color: '#64748B' }}>Booking reference</Typography>
-                <Typography sx={{ fontSize: 20, fontWeight: 900, color: '#1F3864', letterSpacing: '.04em', mb: 1.2 }}>{booking.bookingRef}</Typography>
+                <Typography sx={{ fontSize: 20, fontWeight: 900, color: '#0F294D', letterSpacing: '.04em', mb: 1.2 }}>{booking.bookingRef}</Typography>
                 <Typography sx={{ fontSize: 13 }}><b>Passenger:</b> {booking.passengerName}</Typography>
                 <Typography sx={{ fontSize: 13 }}><b>Seats:</b> {booking.seats}</Typography>
                 <Typography sx={{ fontSize: 13 }}><b>Total:</b> {formatCurrency(booking.totalAmount, booking.currency)}</Typography>
@@ -161,13 +175,35 @@ export default function BookingPage() {
                 <Alert severity="info" sx={{ mt: 2, borderRadius: 2.5, fontSize: 12 }}>
                   This is a demonstration booking. No real payment was taken and no airline ticket was issued.
                 </Alert>
-                <Box sx={{ display: 'flex', gap: 1, mt: 2 }}>
-                  <Button variant="contained" onClick={() => navigate('/bookings')}>My bookings</Button>
-                  <Button variant="outlined" onClick={() => navigate('/flights')}>Search flights</Button>
+                <Box sx={{ display: 'flex', gap: 1, mt: 2, flexWrap: 'wrap' }}>
+                  <Button variant="contained" color="secondary" onClick={() => navigate(`/bookings/${booking.id}/change`)} disabled={booking.changeCount >= 2}>Change flight</Button>
+                  <Button variant="outlined" color="secondary" onClick={() => setRefundOpen(true)}>Request refund</Button>
+                  <Button variant="outlined" onClick={() => navigate('/bookings')}>My bookings</Button>
+                  <Button variant="text" onClick={() => navigate('/flights')}>Search flights</Button>
                 </Box>
+                {booking.refundEstimate && (
+                  <Typography sx={{ fontSize: 11.5, color: '#5B6B82', mt: 1.2 }}>
+                    Refund policy (Demo): {booking.refundEstimate.feePct}% fee now → mock refund {formatCurrency(booking.refundEstimate.refundAmount, booking.currency)}.
+                  </Typography>
+                )}
+                {booking.changeCount > 0 && (
+                  <Typography sx={{ fontSize: 11.5, color: '#5B6B82', mt: 0.5 }}>
+                    Flight changes used: {booking.changeCount} of 2 · change fees paid (demo): {formatCurrency(booking.changeFeeTotal, booking.currency)}
+                  </Typography>
+                )}
               </CardContent>
             </Card>
           </Box>
+          <ConfirmDialog
+            open={refundOpen}
+            title="Request demo refund?"
+            content={booking.refundEstimate ? `Refund ${booking.bookingRef}? Mock refund ${formatCurrency(booking.refundEstimate.refundAmount, booking.currency)} after a ${booking.refundEstimate.feePct}% fee (${formatCurrency(booking.refundEstimate.fee, booking.currency)}). Simulated only — no real money is returned.` : ''}
+            confirmLabel="Request refund (Mock)"
+            loading={busy}
+            color="secondary"
+            onConfirm={submitRefund}
+            onCancel={() => setRefundOpen(false)}
+          />
         </Box>
       );
     }
@@ -175,16 +211,25 @@ export default function BookingPage() {
       return (
         <Box>
           <PageHeader title="Booking cancelled" subtitle={`Reference ${booking.bookingRef}`} />
-          <Alert severity="warning" sx={{ mb: 2, borderRadius: 3 }}>
-            This demo booking was cancelled. {booking.payment?.status === 'refunded' ? 'The mock payment was refunded (demo only).' : 'No payment was taken.'}
+          {message && <Alert severity="success" onClose={() => setMessage('')} sx={{ mb: 2, borderRadius: 3 }}>{message}</Alert>}
+          <Alert severity={booking.refundAmount != null ? 'info' : 'warning'} sx={{ mb: 2, borderRadius: 3 }}>
+            This demo booking was cancelled. {booking.refundAmount != null
+              ? `Mock refund ${formatCurrency(booking.refundAmount, booking.currency)} after ${formatCurrency(booking.refundFee, booking.currency)} fee (refund ref ${booking.refundRef}) — no real money was returned.`
+              : 'No payment was taken.'}
           </Alert>
           <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 360px', gap: 2, alignItems: 'start' }}>
             {FlightSummary}
             <Card><CardContent>
-              <Typography sx={{ fontSize: 14, fontWeight: 800, color: '#1F3864', mb: 1 }}>Booking details</Typography>
+              <Typography sx={{ fontSize: 14, fontWeight: 800, color: '#0F294D', mb: 1 }}>Booking details</Typography>
               <Typography sx={{ fontSize: 13 }}><b>Reference:</b> {booking.bookingRef}</Typography>
               <Typography sx={{ fontSize: 13 }}><b>Passenger:</b> {booking.passengerName} · {booking.seats} seat(s)</Typography>
               <Typography sx={{ fontSize: 13 }}><b>Total:</b> {formatCurrency(booking.totalAmount, booking.currency)}</Typography>
+              {booking.refundAmount != null && (
+                <>
+                  <Typography sx={{ fontSize: 13 }}><b>Mock refund:</b> {formatCurrency(booking.refundAmount, booking.currency)} (fee {formatCurrency(booking.refundFee, booking.currency)})</Typography>
+                  <Typography sx={{ fontSize: 12, color: '#5B6B82' }}>Refund ref: {booking.refundRef}</Typography>
+                </>
+              )}
               <Button variant="contained" sx={{ mt: 2 }} onClick={() => navigate('/bookings')}>My bookings</Button>
             </CardContent></Card>
           </Box>
@@ -208,7 +253,7 @@ export default function BookingPage() {
             {FlightSummary}
             <Card>
               <CardContent>
-                <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#1F3864', mb: 1.2 }}>Booking summary</Typography>
+                <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#0F294D', mb: 1.2 }}>Booking summary</Typography>
                 <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 0.8, fontSize: 13 }}>
                   <Typography sx={{ fontSize: 13 }}><b>Passenger:</b> {booking.passengerName}</Typography>
                   <Typography sx={{ fontSize: 13 }}><b>Seats:</b> {booking.seats}</Typography>
@@ -218,23 +263,23 @@ export default function BookingPage() {
               </CardContent>
             </Card>
           </Box>
-          <Card sx={{ p: 2.4, borderTop: '5px solid #7C5CDB' }}>
+          <Card sx={{ p: 2.4, borderTop: '5px solid #00A8E8' }}>
             <Box component="form" onSubmit={submitPayment}>
-              <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#1F3864' }}>Mock payment method</Typography>
+              <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#0F294D' }}>Mock payment method</Typography>
               <Typography sx={{ fontSize: 12, color: '#64748B', mt: 0.3, mb: 1.5 }}>Simulated checkout for project demonstration.</Typography>
               <TextField select fullWidth label="Payment method" value={method} onChange={(e) => setMethod(e.target.value)}>
                 {METHODS.map((m) => <MenuItem key={m.value} value={m.value}>{m.label}</MenuItem>)}
               </TextField>
-              <Box sx={{ p: 1.5, mt: 1.5, borderRadius: 2.5, bgcolor: '#F7F3FF', border: '1px solid #E5DBFF' }}>
-                <Typography sx={{ fontSize: 11, fontWeight: 800, color: '#6D28D9', textTransform: 'uppercase', letterSpacing: '.05em' }}>Amount to pay (mock)</Typography>
-                <Typography sx={{ fontSize: 25, fontWeight: 900, color: '#5B21B6' }}>{formatCurrency(total, booking.currency)}</Typography>
+              <Box sx={{ p: 1.5, mt: 1.5, borderRadius: 2.5, bgcolor: '#F2FBFF', border: '1px solid #E5DBFF' }}>
+                <Typography sx={{ fontSize: 11, fontWeight: 800, color: '#0E7490', textTransform: 'uppercase', letterSpacing: '.05em' }}>Amount to pay (mock)</Typography>
+                <Typography sx={{ fontSize: 25, fontWeight: 900, color: '#0E7490' }}>{formatCurrency(total, booking.currency)}</Typography>
               </Box>
               <FormControlLabel
                 sx={{ mt: 1.2 }}
                 control={<Checkbox checked={simulateFailure} onChange={(e) => setSimulateFailure(e.target.checked)} size="small" />}
                 label={<Typography sx={{ fontSize: 12.5, color: '#64748B' }}>Simulate failed payment (demo test)</Typography>}
               />
-              <Button type="submit" variant="contained" fullWidth disabled={busy} sx={{ mt: 1.5, height: 42 }}>
+              <Button type="submit" variant="contained" color="secondary" fullWidth disabled={busy} sx={{ mt: 1.5, height: 42 }}>
                 {busy ? 'Processing mock payment…' : `Pay ${formatCurrency(total, booking.currency)} (Mock)`}
               </Button>
               <Button variant="text" fullWidth sx={{ mt: 1 }} onClick={() => navigate('/bookings')} disabled={busy}>
@@ -270,9 +315,9 @@ export default function BookingPage() {
         {error && <Alert severity="error" sx={{ mb: 2, borderRadius: 3 }}>{error}</Alert>}
         <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 360px', gap: 2, alignItems: 'start' }}>
           {FlightSummary}
-          <Card sx={{ p: 2.4, borderTop: '5px solid #2E75B6' }}>
+          <Card sx={{ p: 2.4, borderTop: '5px solid #287DFA' }}>
             <Box component="form" onSubmit={submitBooking}>
-              <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#1F3864' }}>Passenger details</Typography>
+              <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#0F294D' }}>Passenger details</Typography>
               <Typography sx={{ fontSize: 12, color: '#64748B', mt: 0.3, mb: 1.5 }}>Up to 4 seats per demo booking.</Typography>
               <TextField label="Passenger full name" required fullWidth value={form.passengerName} onChange={(e) => setForm({ ...form, passengerName: e.target.value })} sx={{ mb: 1.5 }} />
               <TextField select label="Seats" fullWidth value={form.seats} onChange={(e) => setForm({ ...form, seats: e.target.value })} sx={{ mb: 1.5 }}>
@@ -280,12 +325,12 @@ export default function BookingPage() {
               </TextField>
               <Box sx={{ p: 1.6, borderRadius: 2.5, bgcolor: '#F6FAFF', border: '1px solid #D8E7FB', mb: 1.6 }}>
                 <Typography sx={{ fontSize: 11, fontWeight: 800, color: '#1F4E9C', textTransform: 'uppercase', letterSpacing: '.05em' }}>Estimated total</Typography>
-                <Typography sx={{ fontSize: 25, fontWeight: 900, color: '#1F3864' }}>{currentFlight ? formatCurrency(total, currentFlight.currency) : '—'}</Typography>
+                <Typography sx={{ fontSize: 25, fontWeight: 900, color: '#0F294D' }}>{currentFlight ? formatCurrency(total, currentFlight.currency) : '—'}</Typography>
                 <Typography sx={{ fontSize: 11.5, color: '#64748B' }}>
                   {currentFlight ? `${formatCurrency(currentFlight.baseFare, currentFlight.currency)} × ${form.seats} seat(s)` : ''}
                 </Typography>
               </Box>
-              <Button type="submit" variant="contained" fullWidth disabled={busy || !currentFlight} sx={{ height: 42 }}>
+              <Button type="submit" variant="contained" color="secondary" fullWidth disabled={busy || !currentFlight} sx={{ height: 42 }}>
                 {busy ? 'Creating booking…' : 'Continue to mock payment →'}
               </Button>
               <Button variant="text" fullWidth sx={{ mt: 1 }} onClick={() => navigate('/flights')} disabled={busy}>Cancel</Button>

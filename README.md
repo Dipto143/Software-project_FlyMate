@@ -22,8 +22,8 @@ FlyMate is a full-stack web application that helps travelers search and compare 
 
 - **Frontend:** React 18, Vite, Material UI (MUI 6), React Router, Axios
 - **Backend:** Node.js 20, Express.js 4, JWT (`jsonwebtoken`), bcryptjs, Zod validation, Swagger UI
-- **Database:** SQLite 3 (`better-sqlite3`) with `PRAGMA foreign_keys = ON`, 10 tables in 3NF (8 baseline + 2 optional booking/payment extension tables), CHECK constraints and date-range triggers
-- **Testing:** Vitest + Supertest (6 unit tests, 16 API test suites / 22 tests, 149 assertions; 23 functional test cases)
+- **Database:** SQLite 3 (`better-sqlite3`) with `PRAGMA foreign_keys = ON`, 11 tables in 3NF (8 baseline + bookings/payments + policies), CHECK constraints and date-range triggers
+- **Testing:** Vitest + Supertest (8 unit tests, 20 API test suites / 28 tests, 231 assertions; 26 functional test cases)
 
 ## Implemented features (Phase 3 — working app)
 
@@ -31,7 +31,8 @@ FlyMate is a full-stack web application that helps travelers search and compare 
 - **Flight discovery:** Search by origin, destination and date; filter by airline, cabin class and price; sort; pagination; 2–4 flight side-by-side comparison with mixed-currency notice; save/remove saved flights.
 - **Trip planning:** Trip CRUD with date validation; itinerary activity CRUD within trip dates; expense CRUD with non-negative amounts; automatic budget summary (`remaining = planned − expenses`).
 - **Profile:** View and update own name/email; role and status changes rejected.
-- **Demo booking & mock payment (optional extension):** clearly-labelled demo booking (passenger, 1–4 seats, total = fare × seats) and mock checkout with card/bKash/PayPal/bank-transfer methods, simulated payment failure, retry, cancel and mock refund. No real charge, card data or airline ticket. See `docs/DEMO_BOOKING_PAYMENT.md`.
+- **Demo booking & mock payment (optional extension):** clearly-labelled demo booking (passenger, 1–4 seats, total = fare × seats), mock checkout (card/bKash/PayPal/bank-transfer), simulated failure/retry, cancel, **cabin-based refund policy** (`RFD-…`), **flight change** (up to 2 changes, same route/currency, $0–$50 fee). No real charge, card data or ticket. See `docs/DEMO_BOOKING_PAYMENT.md`.
+- **Trip.com-inspired features (demo data only — no live Trip.com API):** **Popular flight deals** strip on landing page, **7-day price calendar** on flight search, **Policy Center** (`/policies`, 5 seeded policies), refund & flight-change policies, and a **bright blue/cyan/orange dynamic high-contrast theme**. See `docs/TRIPCOM_INSPIRED_FEATURES.md`.
 - **Administration:** Flight CRUD with referential delete restrictions; airline and airport CRUD; user listing and block/unblock; aggregate statistics dashboard.
 - **Colourful UI:** gradient hero, gradient primary buttons, violet/blue brand, colour-coded stat and budget cards, pastel badges, role-specific sidebar navigation, loading/empty/error states, dialogs for forms and destructive confirmations.
 - **API docs:** 41 REST endpoints documented in the D-2 report and explorable in Swagger UI.
@@ -45,7 +46,7 @@ Prerequisites: **Node.js 20+** and npm. No separate database server is required 
 cd backend && npm install && cd ..
 cd frontend && npm install && cd ..
 
-# 2. Create the demo database (4 users, 24 airlines, 86 airports, 500 flights, sample trips, 1 demo booking)
+# 2. Create the demo database (4 users, 24 airlines, 86 airports, 500 flights, sample trips, 1 demo booking, 5 policies)
 cd backend && npm run seed && cd ..
 
 # 3. Start backend API (port 5050) and frontend (port 5173) in two terminals
@@ -78,8 +79,8 @@ FlyMate/
 │   ├── src/
 │   │   ├── app.js, server.js, config.js, db.js, seed.js, swagger.js
 │   │   ├── middleware/      # auth, validation, error handling
-│   │   ├── routes/          # auth, profile, catalogue, flights, savedFlights, trips, admin
-│   │   ├── services/        # budget, flight mapping/query helpers
+│   │   ├── routes/          # auth, profile, catalogue, flights, savedFlights, trips, bookings, policies, admin
+│   │   ├── services/        # budget, flight mapping/query helpers, booking policy (refund/change)
 │   │   └── utils/           # errors, validation helpers
 │   ├── tests/               # Vitest unit tests + Supertest API tests
 │   └── .env.example
@@ -88,17 +89,18 @@ FlyMate/
 │   │   ├── api/             # Axios client + interceptors
 │   │   ├── components/      # Layout, ProtectedRoute, UI helpers
 │   │   ├── contexts/        # AuthContext
-│   │   ├── pages/           # Landing, FlightSearch, Compare, SavedFlights, Trips, Expenses, Profile, Admin pages
+│   │   ├── pages/           # Landing, FlightSearch, Compare, SavedFlights, Trips, Expenses, Profile, Bookings, ChangeFlight, Policies, Admin pages
 │   │   ├── utils/           # formatting + constants
 │   │   ├── theme.js, index.css
 │   └── vite.config.js       # dev proxy /api -> http://localhost:5050
 ├── database/
-│   ├── schema.sql           # 8-table 3NF SQLite schema (tested)
+│   ├── schema.sql           # 11-table 3NF SQLite schema (tested)
 │   └── flymate.db           # generated by seed script (ignored by Git)
 ├── diagrams/                # use case, architecture and ER diagrams (SVG + PNG)
 ├── wireframes/              # 9 colourful desktop wireframes (PNG + HTML source)
-├── docs/screenshots/        # 14 app screenshots at 1280 × 900 (including booking/mock payment)
+├── docs/screenshots/        # 16 app screenshots at 1280 × 900 (refreshed with Trip.com-inspired palette)
 ├── docs/DEMO_BOOKING_PAYMENT.md # addendum for optional booking/payment extension
+├── docs/TRIPCOM_INSPIRED_FEATURES.md # deals, price calendar, policies, refund/change, theme
 ├── FlyMate_D1_SRS.docx/.pdf           # Phase 1 D-1 SRS
 ├── FlyMate_D2_Design_Report.docx/.pdf # Phase 2 D-2 design report
 ├── FlyMate_D3_Test_Report.docx/.pdf   # Phase 4 D-3 test report
@@ -110,7 +112,7 @@ FlyMate/
 
 ```bash
 cd backend
-npm test        # 6 unit tests + 16 API test suites (22 tests, 149 assertions), all passing
+npm test        # 8 unit tests + 20 API test suites (28 tests, 231 assertions), all passing
 ```
 
 Frontend production build:
@@ -152,13 +154,13 @@ Status: **Final v1.0 (complete)**.
 | Artifact | File |
 | --- | --- |
 | Test Report (16 pages) | `FlyMate_D3_Test_Report.docx` / `FlyMate_D3_Test_Report.pdf` |
-| UI evidence screenshots (1280 × 900) | `docs/screenshots/01_landing_login.jpeg` … `14_mock_payment.jpeg` |
+| UI evidence screenshots (1280 × 900) | `docs/screenshots/01_landing_login.jpeg` … `17_change_flight.jpeg` |
 
-Test results: **22/22 automated tests passed** (6 unit tests with 22 assertions + 16 API test suites with 127 assertions), **23/23 functional test cases passed** (TC-01 to TC-23, including the booking/mock payment extension), 14/14 functional requirements covered, NFR-04 performance target met (20/20 search requests within 2 s; average 3.3 ms, p95 4.2 ms on 500 seeded flights), 9 bugs logged (3 High fixed, 5 Low fixed, 1 Low accepted limitation), 0 open Critical/High defects. Database `PRAGMA integrity_check` = ok and no foreign key violations.
+Test results: **28/28 automated tests passed** (8 unit tests with 34 assertions + 20 API test suites with 197 assertions), **26/26 functional test cases passed** (TC-01 to TC-26, including demo booking/refund/change and Trip.com-inspired deals/price calendar/policies), 14/14 functional requirements covered, NFR-04 performance target met (20/20 search requests within 2 s; average 3.3 ms, p95 4.2 ms on 500 seeded flights), 10 bugs logged (3 High fixed, 6 Low fixed, 1 Low accepted limitation), 0 open Critical/High defects. Database `PRAGMA integrity_check` = ok and no foreign key violations.
 
 ### Visual direction
 
-The UI is **colourful and presentation-ready**, matching the energy of the project PPT: navy/blue base (`#1F3864`, `#2E75B6`) with violet (`#7C5CDB`), teal (`#14B8A6`), amber (`#F59E0B`), coral/pink (`#EC4899`) and green (`#10B981`) accents, soft page gradients, gradient primary buttons, colour-coded stat/budget cards and pastel badges (defined in D-2 Section 5.5 and implemented in `frontend/src/theme.js` + `index.css`).
+The UI uses a **Trip.com-inspired dynamic, high-contrast palette**: deep navy (`#0F294D`), bright travel blue (`#287DFA`), sky cyan (`#00A8E8`) and warm orange CTAs (`#FF7A00` / `#D9480F`), with radial blue/peach/aqua page washes, gradient buttons, colour-coded stat/budget cards and pastel badges (implemented in `frontend/src/theme.js` + `index.css`; see `docs/TRIPCOM_INSPIRED_FEATURES.md`).
 
 ## Notes for the live defense
 

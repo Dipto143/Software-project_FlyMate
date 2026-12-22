@@ -336,10 +336,15 @@ describe('TC-21 / TC-22 demo booking and mock payment extension', () => {
     const payAgain = await request(app).post(`/api/bookings/${bookingId}/pay`).set(auth(demoToken)).send({ method: 'card' });
     expect(payAgain.status).toBe(409);
 
+    const refundPreview = await request(app).get(`/api/bookings/${bookingId}`).set(auth(demoToken));
+    expect(refundPreview.body.booking.refundEstimate).toMatchObject({ feePct: 30, fee: 387, refundAmount: 903 });
     const cancelled = await request(app).post(`/api/bookings/${bookingId}/cancel`).set(auth(demoToken));
     expect(cancelled.status).toBe(200);
     expect(cancelled.body.booking.status).toBe('cancelled');
     expect(cancelled.body.booking.payment.status).toBe('refunded');
+    expect(cancelled.body.booking.refundAmount).toBe(903);
+    expect(cancelled.body.booking.refundFee).toBe(387);
+    expect(cancelled.body.booking.refundRef).toMatch(/^RFD-/);
     const cancelAgain = await request(app).post(`/api/bookings/${bookingId}/cancel`).set(auth(demoToken));
     expect(cancelAgain.status).toBe(409);
   });
@@ -357,5 +362,129 @@ describe('TC-21 / TC-22 demo booking and mock payment extension', () => {
     const demoFlight = db.prepare("SELECT flight_id FROM bookings WHERE booking_ref = 'FM-DEMO01'").get().flight_id;
     const restricted = await request(app).delete(`/api/admin/flights/${demoFlight}`).set(auth(adminToken));
     expect(restricted.status).toBe(409);
+  });
+});
+
+describe('TC-24 Trip.com-inspired policies, deals and price calendar', () => {
+  it('serves public policy center content', async () => {
+    const list = await request(app).get('/api/policies');
+    expect(list.status).toBe(200);
+    expect(list.body.data.length).toBe(5);
+    const slugs = list.body.data.map((p) => p.slug);
+    expect(slugs).toContain('refund-policy');
+    expect(slugs).toContain('flight-change-policy');
+    expect(slugs).toContain('baggage-policy');
+    const refund = await request(app).get('/api/policies/refund-policy');
+    expect(refund.status).toBe(200);
+    expect(refund.body.policy.content).toContain('Economy');
+    const missing = await request(app).get('/api/policies/unknown-policy');
+    expect(missing.status).toBe(404);
+  });
+
+  it('serves public popular demo deals and protected price calendar', async () => {
+    const deals = await request(app).get('/api/flights/deals');
+    expect(deals.status).toBe(200);
+    expect(deals.body.data.length).toBe(6);
+    expect(deals.body.data[0].origin.iataCode).toBeTruthy();
+    expect(deals.body.data[0].destination.iataCode).toBeTruthy();
+    expect(deals.body.data[0].lowestFare).toBeGreaterThan(0);
+    expect(deals.body.demoNotice).toContain('demo');
+
+    const noAuth = await request(app).get('/api/flights/price-calendar?origin=DAC&destination=PEK&from=2026-12-28&days=7');
+    expect(noAuth.status).toBe(401);
+    const cal = await request(app).get('/api/flights/price-calendar?origin=DAC&destination=PEK&from=2026-12-28&days=7').set(auth(demoToken));
+    expect(cal.status).toBe(200);
+    expect(cal.body.data.length).toBe(7);
+    expect(cal.body.data[0]).toEqual({ date: '2026-12-28', available: true, lowestFare: 645, currency: 'USD' });
+    expect(cal.body.data[1].date).toBe('2026-12-29');
+    const same = await request(app).get('/api/flights/price-calendar?origin=DAC&destination=DAC&from=2026-12-28').set(auth(demoToken));
+    expect(same.status).toBe(400);
+    const badFrom = await request(app).get('/api/flights/price-calendar?origin=DAC&destination=PEK&from=bad').set(auth(demoToken));
+    expect(badFrom.status).toBe(400);
+  });
+});
+
+describe('TC-25 refund policy', () => {
+  it('applies cabin-based refund fees and rejects invalid refund states', async () => {
+    const flight = db.prepare("SELECT id FROM flights WHERE flight_number = 'BG087'").get();
+    const created = await request(app).post('/api/bookings').set(auth(demoToken)).send({ flightId: flight.id, passengerName: 'MONDOL DIPTO', seats: 1 });
+    expect(created.status).toBe(201);
+    expect(created.body.booking.totalAmount).toBe(1140);
+    const bookingId = created.body.booking.id;
+    const pendingRefund = await request(app).post(`/api/bookings/${bookingId}/refund`).set(auth(demoToken));
+    expect(pendingRefund.status).toBe(409);
+    expect(pendingRefund.body.error.code).toBe('REFUND_NOT_ALLOWED');
+    const pendingCancel = await request(app).post(`/api/bookings/${bookingId}/cancel`).set(auth(demoToken));
+    expect(pendingCancel.status).toBe(200);
+    expect(pendingCancel.body.booking.status).toBe('cancelled');
+    expect(pendingCancel.body.booking.refundAmount).toBeNull();
+
+    const flight2 = db.prepare("SELECT id FROM flights WHERE flight_number = 'BG087'").get();
+    const b2 = await request(app).post('/api/bookings').set(auth(demoToken)).send({ flightId: flight2.id, passengerName: 'MONDOL DIPTO', seats: 1 });
+    const paid = await request(app).post(`/api/bookings/${b2.body.booking.id}/pay`).set(auth(demoToken)).send({ method: 'card' });
+    expect(paid.status).toBe(200);
+    expect(paid.body.booking.refundEstimate).toMatchObject({ feePct: 10, fee: 114, refundAmount: 1026 });
+    const refund = await request(app).post(`/api/bookings/${b2.body.booking.id}/refund`).set(auth(demoToken));
+    expect(refund.status).toBe(200);
+    expect(refund.body.booking.status).toBe('cancelled');
+    expect(refund.body.booking.refundAmount).toBe(1026);
+    expect(refund.body.booking.refundFee).toBe(114);
+    expect(refund.body.booking.refundRef).toMatch(/^RFD-/);
+    expect(refund.body.booking.payment.status).toBe('refunded');
+    expect(refund.body.refund.refundAmount).toBe(1026);
+    const refundAgain = await request(app).post(`/api/bookings/${b2.body.booking.id}/refund`).set(auth(demoToken));
+    expect(refundAgain.status).toBe(409);
+  });
+});
+
+describe('TC-26 flight change policy', () => {
+  it('offers alternatives and enforces fees, route rules and max two changes', async () => {
+    const demo = db.prepare("SELECT id FROM bookings WHERE booking_ref = 'FM-DEMO01'").get();
+    const opts = await request(app).get(`/api/bookings/${demo.id}/change-options`).set(auth(demoToken));
+    expect(opts.status).toBe(200);
+    expect(opts.body.policy.maxChanges).toBe(2);
+    expect(opts.body.policy.changeFeeForCabin).toBe(50);
+    expect(opts.body.options.length).toBeGreaterThanOrEqual(3);
+    const cz = opts.body.options.find((o) => o.flight.flightNumber === 'CZ392');
+    expect(cz).toMatchObject({ changeFee: 50, newBase: 645, newTotal: 695, currency: 'USD' });
+
+    const sameFlight = await request(app).post(`/api/bookings/${demo.id}/change`).set(auth(demoToken)).send({ newFlightId: 1 });
+    expect(sameFlight.status).toBe(400);
+    expect(sameFlight.body.error.code).toBe('SAME_FLIGHT');
+    const otherRoute = db.prepare("SELECT id FROM flights WHERE flight_number = 'SQ447'").get();
+    const badRoute = await request(app).post(`/api/bookings/${demo.id}/change`).set(auth(demoToken)).send({ newFlightId: otherRoute.id });
+    expect(badRoute.status).toBe(400);
+    expect(badRoute.body.error.code).toBe('INVALID_CHANGE_ROUTE');
+
+    const first = await request(app).post(`/api/bookings/${demo.id}/change`).set(auth(demoToken)).send({ newFlightId: cz.flight.id });
+    expect(first.status).toBe(200);
+    expect(first.body.booking.flight.flightNumber).toBe('CZ392');
+    expect(first.body.booking.totalAmount).toBe(695);
+    expect(first.body.booking.changeCount).toBe(1);
+    expect(first.body.booking.changeFeeTotal).toBe(50);
+    expect(first.body.change.remainingChanges).toBe(1);
+
+    const ca102 = opts.body.options.find((o) => o.flight.flightNumber === 'CA102');
+    const second = await request(app).post(`/api/bookings/${demo.id}/change`).set(auth(demoToken)).send({ newFlightId: ca102.flight.id });
+    expect(second.status).toBe(200);
+    expect(second.body.booking.flight.flightNumber).toBe('CA102');
+    expect(second.body.booking.totalAmount).toBe(748);
+    expect(second.body.booking.changeCount).toBe(2);
+    expect(second.body.booking.changeFeeTotal).toBe(100);
+    expect(second.body.change.remainingChanges).toBe(0);
+
+    const mu = opts.body.options.find((o) => o.flight.flightNumber === 'MU564');
+    const third = await request(app).post(`/api/bookings/${demo.id}/change`).set(auth(demoToken)).send({ newFlightId: mu.flight.id });
+    expect(third.status).toBe(409);
+    expect(third.body.error.code).toBe('CHANGE_LIMIT_REACHED');
+    const optsAfter = await request(app).get(`/api/bookings/${demo.id}/change-options`).set(auth(demoToken));
+    expect(optsAfter.status).toBe(200);
+    expect(optsAfter.body.policy.remainingChanges).toBe(0);
+    expect(optsAfter.body.options.length).toBe(0);
+
+    const pending = await request(app).post('/api/bookings').set(auth(demoToken)).send({ flightId: ca102.flight.id, passengerName: 'Pending Change', seats: 1 });
+    const pendingOpts = await request(app).get(`/api/bookings/${pending.body.booking.id}/change-options`).set(auth(demoToken));
+    expect(pendingOpts.status).toBe(409);
+    expect(pendingOpts.body.error.code).toBe('CHANGE_NOT_ALLOWED');
   });
 });

@@ -8,9 +8,27 @@ export function openDb(dbPath = config.dbPath) {
   return db;
 }
 
+export function ensureMigrations(db) {
+  // Add optional booking-extension columns to existing databases created before the policy update.
+  const bookingCols = new Set(db.prepare('PRAGMA table_info(bookings)').all().map((c) => c.name));
+  const additions = [
+    ['refund_amount', 'NUMERIC'],
+    ['refund_fee', 'NUMERIC'],
+    ['refund_ref', 'TEXT'],
+    ['change_count', 'INTEGER NOT NULL DEFAULT 0'],
+    ['change_fee_total', 'NUMERIC NOT NULL DEFAULT 0'],
+    ['updated_at', 'TEXT'],
+  ];
+  for (const [name, ddl] of additions) {
+    if (!bookingCols.has(name)) db.exec(`ALTER TABLE bookings ADD COLUMN ${name} ${ddl}`);
+  }
+  return db;
+}
+
 export function initSchema(db, schemaPath = config.schemaPath) {
   const sql = fs.readFileSync(schemaPath, 'utf8');
   db.exec(sql);
+  ensureMigrations(db);
   db.pragma('foreign_keys = ON');
   return db;
 }

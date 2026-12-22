@@ -93,7 +93,7 @@ export default function ComparePage() {
             <TableBody>
               {rows.map(([label, render]) => (
                 <TableRow key={label}>
-                  <TableCell sx={{ fontWeight: 800, color: '#1F3864', bgcolor: '#F8FAFD' }}>{label}</TableCell>
+                  <TableCell sx={{ fontWeight: 800, color: '#0F294D', bgcolor: '#F8FAFD' }}>{label}</TableCell>
                   {flights.map((f) => (
                     <TableCell key={f.id} sx={{ fontWeight: ['Base fare', 'Duration'].includes(label) ? 800 : 400 }}>
                       {render(f)}
@@ -102,14 +102,14 @@ export default function ComparePage() {
                 </TableRow>
               ))}
               <TableRow>
-                <TableCell sx={{ fontWeight: 800, color: '#1F3864', bgcolor: '#F8FAFD' }}>Actions</TableCell>
+                <TableCell sx={{ fontWeight: 800, color: '#0F294D', bgcolor: '#F8FAFD' }}>Actions</TableCell>
                 {flights.map((f) => (
                   <TableCell key={f.id}>
                     <Box sx={{ display: 'flex', gap: 0.8, flexWrap: 'wrap' }}>
                       <Button size="small" variant="outlined" disabled={savingId === f.id} onClick={() => saveFlight(f)}>
                         {savingId === f.id ? 'Saving…' : 'Save flight'}
                       </Button>
-                      <Button size="small" variant="contained" onClick={() => navigate(`/bookings/new?flightId=${f.id}`)}>
+                      <Button size="small" variant="contained" color="secondary" onClick={() => navigate(`/bookings/new?flightId=${f.id}`)}>
                         Book (Demo)
                       </Button>
                     </Box>

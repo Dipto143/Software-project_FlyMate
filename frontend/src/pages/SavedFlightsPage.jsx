@@ -8,7 +8,7 @@ import { PageHeader, LoadingBox, EmptyState, ConfirmDialog } from '../components
 import { formatCurrency, formatDate, formatDuration, formatTime } from '../utils/format.js';
 
 const cabinChip = (cabin) => {
-  const map = { Economy: ['#E6F0FF', '#1F4E9C'], 'Premium Economy': ['#EDE9FE', '#6D28D9'], Business: ['#FFF0D5', '#A15C07'], First: ['#FFE1E9', '#BE185D'] };
+  const map = { Economy: ['#E6F0FF', '#1F4E9C'], 'Premium Economy': ['#E6F9FF', '#0E7490'], Business: ['#FFF0D5', '#A15C07'], First: ['#FFE1E9', '#BE185D'] };
   const [bgcolor, color] = map[cabin] || map.Economy;
   return <Chip label={cabin} size="small" sx={{ bgcolor, color, fontSize: 11 }} />;
 };
@@ -92,11 +92,11 @@ export default function SavedFlightsPage() {
                     <TableCell>{formatDate(f.arrivalAt)} · {formatTime(f.arrivalAt)}</TableCell>
                     <TableCell>{formatDuration(f.durationMinutes)}</TableCell>
                     <TableCell>{cabinChip(f.cabinClass)}</TableCell>
-                    <TableCell align="right"><Typography sx={{ fontWeight: 800, color: '#1F3864' }}>{formatCurrency(f.baseFare, f.currency)}</Typography></TableCell>
+                    <TableCell align="right"><Typography sx={{ fontWeight: 800, color: '#0F294D' }}>{formatCurrency(f.baseFare, f.currency)}</Typography></TableCell>
                     <TableCell sx={{ fontSize: 12, color: '#64748B' }}>{formatDate(f.savedAt)}</TableCell>
                     <TableCell align="right">
                       <Box sx={{ display: 'flex', gap: 0.6, justifyContent: 'flex-end' }}>
-                        <Button size="small" variant="contained" onClick={() => navigate(`/bookings/new?flightId=${f.id}`)}>Book</Button>
+                        <Button size="small" variant="contained" color="secondary" onClick={() => navigate(`/bookings/new?flightId=${f.id}`)}>Book</Button>
                         <Button size="small" variant="outlined" color="error" onClick={() => setRemoveTarget(f)}>Remove</Button>
                       </Box>
                     </TableCell>

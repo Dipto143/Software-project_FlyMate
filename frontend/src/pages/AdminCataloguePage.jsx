@@ -90,7 +90,7 @@ export default function AdminCataloguePage() {
       {message && <Alert severity="success" onClose={() => setMessage('')} sx={{ mb: 2, borderRadius: 3 }}>{message}</Alert>}
 
       <Card sx={{ mb: 2 }}>
-        <Tabs value={tab} onChange={(e, v) => { setTab(v); setFormError(''); }} sx={{ px: 2, borderBottom: '1px solid #E2E8F0' }}>
+        <Tabs value={tab} onChange={(e, v) => { setTab(v); setFormError(''); }} sx={{ px: 2, borderBottom: '1px solid #E6EEF8' }}>
           <Tab label={`Airlines (${airlines.length})`} sx={{ fontWeight: 800 }} />
           <Tab label={`Airports (${airports.length})`} sx={{ fontWeight: 800 }} />
         </Tabs>
@@ -119,7 +119,7 @@ export default function AdminCataloguePage() {
           </Card>
           <Card sx={{ p: 2 }}>
             <Box component="form" onSubmit={submitAirline}>
-              <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#1F3864' }}>{editingAirlineId ? 'Edit airline' : 'Add airline'}</Typography>
+              <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#0F294D' }}>{editingAirlineId ? 'Edit airline' : 'Add airline'}</Typography>
               <Typography sx={{ fontSize: 12, color: '#64748B', mt: 0.3, mb: 1.4 }}>Code is 2–3 letters/digits and unique.</Typography>
               {formError && <Alert severity="error" sx={{ mb: 1.5, fontSize: 12 }}>{formError}</Alert>}
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.3 }}>
@@ -157,7 +157,7 @@ export default function AdminCataloguePage() {
           </Card>
           <Card sx={{ p: 2 }}>
             <Box component="form" onSubmit={submitAirport}>
-              <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#1F3864' }}>{editingAirportId ? 'Edit airport' : 'Add airport'}</Typography>
+              <Typography sx={{ fontSize: 15, fontWeight: 800, color: '#0F294D' }}>{editingAirportId ? 'Edit airport' : 'Add airport'}</Typography>
               <Typography sx={{ fontSize: 12, color: '#64748B', mt: 0.3, mb: 1.4 }}>IATA code is 3 letters and unique.</Typography>
               {formError && <Alert severity="error" sx={{ mb: 1.5, fontSize: 12 }}>{formError}</Alert>}
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.2 }}>

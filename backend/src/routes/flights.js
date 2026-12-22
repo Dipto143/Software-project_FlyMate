@@ -24,6 +24,12 @@ const searchSchema = z.object({
 
 const idSchema = z.object({ id: z.coerce.number().int().positive() });
 const compareSchema = z.object({ ids: z.string().min(1, 'ids query parameter is required') });
+const calendarSchema = z.object({
+  origin: z.string().trim().length(3).transform((v) => v.toUpperCase()),
+  destination: z.string().trim().length(3).transform((v) => v.toUpperCase()),
+  from: z.string().refine(isValidDate, 'from must use YYYY-MM-DD format'),
+  days: z.preprocess(emptyToUndefined, z.coerce.number().int().min(1).max(14).default(7)),
+});
 
 const SORT_SQL = {
   departure_asc: 'f.departure_at ASC, f.base_fare ASC',
@@ -65,6 +71,59 @@ export function flightsRouter(db) {
         data: rows.map(mapFlight),
         pagination: { page: q.page, limit: q.limit, total, totalPages: Math.ceil(total / q.limit) },
       });
+    } catch (err) { next(err); }
+  });
+
+  // Public Trip.com-inspired deal strip on the landing page (demo data only)
+  router.get('/deals', (req, res, next) => {
+    try {
+      const rows = db.prepare(`
+        SELECT o.id AS origin_id, o.iata_code AS origin_iata, o.name AS origin_name, o.city AS origin_city, o.country AS origin_country,
+               d.id AS destination_id, d.iata_code AS destination_iata, d.name AS destination_name, d.city AS destination_city, d.country AS destination_country,
+               MIN(f.base_fare) AS lowest_fare, MIN(substr(f.departure_at, 1, 10)) AS sample_date, f.currency, COUNT(*) AS flight_count
+        FROM flights f
+        JOIN airports o ON o.id = f.origin_airport_id
+        JOIN airports d ON d.id = f.destination_airport_id
+        GROUP BY f.origin_airport_id, f.destination_airport_id, f.currency
+        ORDER BY flight_count DESC, lowest_fare ASC
+        LIMIT 6
+      `).all();
+      const data = rows.map((r) => ({
+        origin: { id: r.origin_id, iataCode: r.origin_iata, name: r.origin_name, city: r.origin_city, country: r.origin_country },
+        destination: { id: r.destination_id, iataCode: r.destination_iata, name: r.destination_name, city: r.destination_city, country: r.destination_country },
+        lowestFare: Number(r.lowest_fare),
+        currency: r.currency,
+        sampleDate: r.sample_date,
+        flightCount: r.flight_count,
+      }));
+      res.json({ data, demoNotice: 'Popular demo routes and sample fares — not live Trip.com inventory.' });
+    } catch (err) { next(err); }
+  });
+
+  router.get('/price-calendar', auth, validate({ query: calendarSchema }), (req, res, next) => {
+    try {
+      const { origin, destination, from, days } = req.validatedQuery;
+      if (origin === destination) {
+        throw badRequest('Origin and destination must differ', [{ field: 'destination', message: 'Must differ from origin' }]);
+      }
+      const start = new Date(`${from}T00:00:00.000Z`);
+      const end = new Date(start.getTime() + (days - 1) * 86400000).toISOString().slice(0, 10);
+      const rows = db.prepare(`
+        SELECT substr(f.departure_at, 1, 10) AS date, MIN(f.base_fare) AS lowest_fare, f.currency
+        FROM flights f
+        JOIN airports o ON o.id = f.origin_airport_id
+        JOIN airports d ON d.id = f.destination_airport_id
+        WHERE o.iata_code = ? AND d.iata_code = ?
+          AND substr(f.departure_at, 1, 10) BETWEEN ? AND ?
+        GROUP BY substr(f.departure_at, 1, 10)
+      `).all(origin, destination, from, end);
+      const byDate = new Map(rows.map((r) => [r.date, r]));
+      const data = Array.from({ length: days }, (_, i) => {
+        const date = new Date(start.getTime() + i * 86400000).toISOString().slice(0, 10);
+        const row = byDate.get(date);
+        return { date, available: Boolean(row), lowestFare: row ? Number(row.lowest_fare) : null, currency: row ? row.currency : null };
+      });
+      res.json({ origin, destination, from, days, data });
     } catch (err) { next(err); }
   });
 
