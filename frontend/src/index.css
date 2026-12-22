@@ -254,13 +254,13 @@ a { color: inherit; text-decoration: none; }
 
 .welcome-card {
   position: relative;
-  width: min(480px, 94vw);
+  width: min(710px, 94vw);
   border: none !important;
-  border-radius: 28px !important;
+  border-radius: 36px !important;
   overflow: hidden !important;
   cursor: default;
   text-align: center;
-  padding: 32px 30px 24px !important;
+  padding: 48px 46px 36px !important;
   background: linear-gradient(160deg, #10254F 0%, #1B46B8 36%, #2363EA 62%, #14B7A5 100%) !important;
   background-image: linear-gradient(160deg, #10254F 0%, #1B46B8 36%, #2363EA 62%, #14B7A5 100%) !important;
   box-shadow: 0 32px 80px rgba(5, 18, 48, 0.58), inset 0 0 0 1px rgba(255, 255, 255, 0.16) !important;
@@ -271,31 +271,31 @@ a { color: inherit; text-decoration: none; }
 .wc-sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .wc-route { position: absolute; inset: 0; width: 100%; height: 100%; }
 .wc-sun {
-  position: absolute; width: 190px; height: 190px; right: -60px; top: -80px; border-radius: 50%;
+  position: absolute; width: 280px; height: 280px; right: -80px; top: -110px; border-radius: 50%;
   background: radial-gradient(circle, rgba(255, 214, 128, 0.72) 0%, rgba(255, 190, 78, 0.22) 45%, rgba(255, 190, 78, 0) 70%);
 }
 .wc-cloud { position: absolute; border-radius: 999px; background: rgba(255, 255, 255, 0.20); filter: blur(1px); }
-.wc-cloud-a { width: 150px; height: 36px; left: -34px; top: 46px; box-shadow: 36px -14px 0 4px rgba(255,255,255,0.16); }
-.wc-cloud-b { width: 110px; height: 28px; right: 18px; bottom: 94px; opacity: .7; box-shadow: -26px -10px 0 2px rgba(255,255,255,0.12); }
+.wc-cloud-a { width: 200px; height: 46px; left: -46px; top: 62px; box-shadow: 46px -18px 0 5px rgba(255,255,255,0.16); }
+.wc-cloud-b { width: 150px; height: 36px; right: 24px; bottom: 120px; opacity: .7; box-shadow: -34px -13px 0 3px rgba(255,255,255,0.12); }
 
 .wc-badge {
   position: relative;
-  width: 72px; height: 72px; margin: 0 auto;
+  width: 102px; height: 102px; margin: 0 auto;
   display: flex; align-items: center; justify-content: center;
-  border-radius: 50%; font-size: 33px;
+  border-radius: 50%; font-size: 48px;
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.08));
-  border: 2px solid rgba(255, 255, 255, 0.55);
-  box-shadow: 0 12px 28px rgba(4, 18, 48, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  border: 2.5px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 16px 34px rgba(4, 18, 48, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.5);
   animation: wc-badge-float 2.2s ease-in-out infinite alternate;
 }
 
-.wc-track-wrap { position: relative; margin-top: 20px; padding-top: 15px; }
+.wc-track-wrap { position: relative; margin-top: 32px; padding-top: 22px; max-width: 560px; margin-left: auto; margin-right: auto; }
 .wc-plane-run {
-  position: absolute; top: -2px; left: 0; font-size: 14px; line-height: 1;
+  position: absolute; top: -2px; left: 0; font-size: 21px; line-height: 1;
   animation: wc-plane-run 2s linear forwards;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
 }
-.wc-track { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); overflow: hidden; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22); }
+.wc-track { height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); overflow: hidden; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22); }
 .wc-progress {
   display: block; height: 100%; width: 0%; border-radius: 999px;
   background: linear-gradient(90deg, #FFE08A 0%, #FFB067 45%, #FF8A65 100%);
@@ -331,8 +331,14 @@ a { color: inherit; text-decoration: none; }
   to { transform: translateY(5px) rotate(4deg); }
 }
 @keyframes wc-progress { from { width: 0%; } to { width: 100%; } }
-@keyframes wc-plane-run { from { left: 0; } to { left: calc(100% - 16px); } }
+@keyframes wc-plane-run { from { left: 0; } to { left: calc(100% - 24px); } }
 
+@media (max-width: 600px) {
+  .welcome-card { padding: 34px 22px 26px !important; border-radius: 28px !important; }
+  .wc-badge { width: 82px; height: 82px; font-size: 38px; }
+  .wc-track-wrap { margin-top: 24px; }
+  .wc-cloud-b { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   .welcome-overlay, .welcome-card, .wc-badge, .wc-plane-run, .wc-progress, .login-card-pulse { animation-duration: 0.01s !important; }
   .wc-progress { width: 100%; }
