@@ -234,3 +234,106 @@ a { color: inherit; text-decoration: none; }
 }
 .side-active .MuiListItemIcon-root { color: #2363EA !important; }
 .mono { font-family: Consolas, 'SFMono-Regular', Menlo, monospace; }
+
+/* ================= Welcome To FlyMate popup (landing page open) ================= */
+.welcome-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  cursor: pointer;
+  background: radial-gradient(circle at 50% 38%, rgba(35, 99, 234, 0.34), rgba(6, 18, 42, 0.66));
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  animation: wc-fade-in .32s ease both;
+}
+.welcome-overlay.is-leaving { animation: wc-fade-out .42s ease forwards; pointer-events: none; }
+
+.welcome-card {
+  position: relative;
+  width: min(480px, 94vw);
+  border: none !important;
+  border-radius: 28px !important;
+  overflow: hidden !important;
+  cursor: default;
+  text-align: center;
+  padding: 32px 30px 24px !important;
+  background: linear-gradient(160deg, #10254F 0%, #1B46B8 36%, #2363EA 62%, #14B7A5 100%) !important;
+  background-image: linear-gradient(160deg, #10254F 0%, #1B46B8 36%, #2363EA 62%, #14B7A5 100%) !important;
+  box-shadow: 0 32px 80px rgba(5, 18, 48, 0.58), inset 0 0 0 1px rgba(255, 255, 255, 0.16) !important;
+  animation: wc-pop-in .58s cubic-bezier(.2, .9, .25, 1.08) both;
+}
+.welcome-overlay.is-leaving .welcome-card { animation: wc-pop-out .4s ease forwards; }
+
+.wc-sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.wc-route { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wc-sun {
+  position: absolute; width: 190px; height: 190px; right: -60px; top: -80px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 214, 128, 0.72) 0%, rgba(255, 190, 78, 0.22) 45%, rgba(255, 190, 78, 0) 70%);
+}
+.wc-cloud { position: absolute; border-radius: 999px; background: rgba(255, 255, 255, 0.20); filter: blur(1px); }
+.wc-cloud-a { width: 150px; height: 36px; left: -34px; top: 46px; box-shadow: 36px -14px 0 4px rgba(255,255,255,0.16); }
+.wc-cloud-b { width: 110px; height: 28px; right: 18px; bottom: 94px; opacity: .7; box-shadow: -26px -10px 0 2px rgba(255,255,255,0.12); }
+
+.wc-badge {
+  position: relative;
+  width: 72px; height: 72px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; font-size: 33px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.08));
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 12px 28px rgba(4, 18, 48, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  animation: wc-badge-float 2.2s ease-in-out infinite alternate;
+}
+
+.wc-track-wrap { position: relative; margin-top: 20px; padding-top: 15px; }
+.wc-plane-run {
+  position: absolute; top: -2px; left: 0; font-size: 14px; line-height: 1;
+  animation: wc-plane-run 2s linear forwards;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+.wc-track { height: 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); overflow: hidden; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22); }
+.wc-progress {
+  display: block; height: 100%; width: 0%; border-radius: 999px;
+  background: linear-gradient(90deg, #FFE08A 0%, #FFB067 45%, #FF8A65 100%);
+  box-shadow: 0 0 12px rgba(255, 176, 103, 0.65);
+  animation: wc-progress 2s linear forwards;
+}
+
+/* Login card highlight pulse after the popup scrolls to it */
+.login-card-pulse {
+  animation: login-card-pulse 2.1s ease-out 1;
+}
+@keyframes login-card-pulse {
+  0% { box-shadow: 0 16px 40px rgba(35, 99, 234, 0.24), 0 0 0 0 rgba(249, 114, 22, 0.72); transform: scale(1); }
+  22% { box-shadow: 0 18px 46px rgba(35, 99, 234, 0.30), 0 0 0 7px rgba(249, 114, 22, 0.34); transform: scale(1.022); }
+  55% { box-shadow: 0 16px 40px rgba(35, 99, 234, 0.24), 0 0 0 3px rgba(35, 99, 234, 0.22); transform: scale(1.008); }
+  80% { box-shadow: 0 16px 40px rgba(35, 99, 234, 0.24), 0 0 0 8px rgba(20, 183, 165, 0.24); transform: scale(1.018); }
+  100% { box-shadow: 0 16px 40px rgba(35, 99, 234, 0.24), 0 0 0 0 rgba(20, 183, 165, 0); transform: scale(1); }
+}
+
+@keyframes wc-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wc-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes wc-pop-in {
+  0% { opacity: 0; transform: translateY(26px) scale(0.86); }
+  60% { opacity: 1; transform: translateY(-4px) scale(1.02); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes wc-pop-out {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-16px) scale(0.94); }
+}
+@keyframes wc-badge-float {
+  from { transform: translateY(-4px) rotate(-6deg); }
+  to { transform: translateY(5px) rotate(4deg); }
+}
+@keyframes wc-progress { from { width: 0%; } to { width: 100%; } }
+@keyframes wc-plane-run { from { left: 0; } to { left: calc(100% - 16px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-overlay, .welcome-card, .wc-badge, .wc-plane-run, .wc-progress, .login-card-pulse { animation-duration: 0.01s !important; }
+  .wc-progress { width: 100%; }
+}

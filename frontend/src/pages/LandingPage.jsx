@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link as RouterLink, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import {
   Alert, Box, Button, Card, CardContent, Chip, MenuItem, Tab, Tabs, TextField, Typography,
@@ -8,6 +8,7 @@ import api, { getApiError } from '../api/client.js';
 import { LoadingBox } from '../components/UI.jsx';
 import ThemeModeSwitch from '../components/ThemeModeSwitch.jsx';
 import TravelBackground from '../components/TravelBackground.jsx';
+import WelcomePopup from '../components/WelcomePopup.jsx';
 import { formatCurrency, formatDate } from '../utils/format.js';
 
 const AIRPORTS_QUICK = [
@@ -27,6 +28,18 @@ export default function LandingPage() {
   const [busy, setBusy] = useState(false);
   const [quick, setQuick] = useState({ origin: 'DAC', destination: 'PEK', date: '2026-12-28' });
   const [deals, setDeals] = useState([]);
+  const [showWelcome, setShowWelcome] = useState(true);
+  const [loginPulse, setLoginPulse] = useState(false);
+  const loginCardRef = useRef(null);
+
+  const handleWelcomeDone = useCallback(() => {
+    setShowWelcome(false);
+    setLoginPulse(true);
+    window.requestAnimationFrame(() => {
+      loginCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    window.setTimeout(() => setLoginPulse(false), 2300);
+  }, []);
 
   useEffect(() => {
     if (initializing || user) return;
@@ -128,8 +141,8 @@ export default function LandingPage() {
           </Box>
         </Box>
 
-        <Box sx={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', px: 2 }}>
-          <Card sx={{ width: 380, p: 0, border: 'none', overflow: 'hidden', boxShadow: '0 16px 40px rgba(35,99,234,0.24)' }}>
+        <Box id="login" sx={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', px: 2 }}>
+          <Card ref={loginCardRef} className={loginPulse ? 'login-card-pulse' : ''} sx={{ width: 380, p: 0, border: 'none', overflow: 'hidden', boxShadow: '0 16px 40px rgba(35,99,234,0.24)', scrollMarginTop: 90 }}>
             <Box sx={{ p: '22px 24px 18px', background: 'linear-gradient(135deg, #10254F 0%, #2363EA 48%, #14B7A5 100%)' }}>
               <Typography sx={{ fontSize: 21, fontWeight: 900, color: '#FFFFFF' }}>Welcome to FlyMate</Typography>
               <Typography sx={{ fontSize: 12.5, color: 'rgba(255,255,255,0.88)', mt: 0.3 }}>Sign in to manage your trips and saved flights.</Typography>
@@ -221,6 +234,7 @@ export default function LandingPage() {
           })}
         </Box>
       </Box>
+      {showWelcome && <WelcomePopup onDone={handleWelcomeDone} />}
     </Box>
   );
 }
