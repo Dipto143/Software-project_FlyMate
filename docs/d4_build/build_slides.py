@@ -1,4 +1,4 @@
-import os, html, json, shutil
+import os, json
 
 BASE = "/Users/mac/Downloads/FlyMate"
 BUILD = os.path.join(BASE, "docs/d4_build")
@@ -9,54 +9,51 @@ PLANE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M2
 css = r'''
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1600px;height:900px;overflow:hidden;background:#0b172d}
-body{font-family:'Helvetica Neue',Helvetica,Arial,-apple-system,sans-serif;color:#10254F;-webkit-font-smoothing:antialiased}
-.slide{position:relative;width:1600px;height:900px;overflow:hidden;background:linear-gradient(135deg,#F8FBFF 0%,#F2FAF8 52%,#FFF9F3 100%)}
-.blob1{position:absolute;width:420px;height:420px;border-radius:50%;right:-160px;top:-180px;background:radial-gradient(circle,rgba(140,91,244,.10),rgba(140,91,244,0) 68%);pointer-events:none}
-.blob2{position:absolute;width:380px;height:380px;border-radius:50%;left:-160px;bottom:-170px;background:radial-gradient(circle,rgba(20,183,165,.10),rgba(20,183,165,0) 68%);pointer-events:none}
-.hdr{position:absolute;left:56px;right:56px;top:28px;height:42px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+body{font-family:'Helvetica Neue',Helvetica,Arial,-apple-system,sans-serif;color:#12284F;-webkit-font-smoothing:antialiased}
+.slide{position:relative;width:1600px;height:900px;overflow:hidden;background:linear-gradient(160deg,#F8FAFE 0%,#EEF4FB 58%,#F6FAF9 100%)}
+.slide:not(.cover)::before{content:"";position:absolute;left:0;top:0;width:100%;height:5px;background:linear-gradient(90deg,#0E2350 0%,#2363EA 40%,#14B7A5 76%,#F9A23B 100%);z-index:9}
+.hdr{position:absolute;left:56px;right:56px;top:27px;height:42px;display:flex;align-items:center;justify-content:flex-start;z-index:5}
 .logo{display:flex;align-items:center;gap:10px}
 .logo .mark{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#F97216,#FFB067);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(249,114,22,.25)}
 .logo .word{font-size:24px;font-weight:900;letter-spacing:-.4px;color:#10254F}
-.hdr .tag{font-size:11.5px;font-weight:800;color:#7B8CA3;letter-spacing:.06em}
-.foot{position:absolute;left:56px;right:56px;bottom:20px;display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:700;color:#8696AC;z-index:5}
-.foot .pg{color:#2363EA;font-weight:900}
+.foot{position:absolute;left:56px;right:56px;bottom:18px;display:flex;justify-content:flex-end;align-items:center;font-size:11.5px;font-weight:700;color:#7A8BA5;z-index:5}
+.foot .pg{color:#31517F;font-weight:900}
 /* ============ screenshot page ============ */
-.page{position:absolute;left:56px;right:56px;top:94px;bottom:52px;display:grid;grid-template-columns:minmax(0,1.66fr) minmax(0,.84fr);gap:36px;align-items:center}
-.shot-card{background:#fff;border:1px solid #D9E5F5;border-radius:20px;padding:10px;box-shadow:0 14px 36px rgba(16,37,79,.12)}
+.page{position:absolute;left:56px;right:56px;top:92px;bottom:46px;display:grid;grid-template-columns:minmax(0,1.66fr) minmax(0,.84fr);gap:36px;align-items:center}
+.shot-card{background:#fff;border:1px solid #D7E3F2;border-radius:20px;padding:10px;box-shadow:0 14px 34px rgba(15,35,70,.12)}
 .shot-card img{display:block;width:100%;height:auto;border-radius:12px}
 .shot-card.tall{align-self:center}
 .shot-card.tall img{max-height:700px;width:auto;max-width:100%;margin:0 auto}
 .side{padding-right:6px}
-.chip{display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:#2363EA;background:#E8F1FF;border:1px solid #CFE0FA;border-radius:99px;padding:6px 12px}
-.side h1{font-size:36px;line-height:1.08;font-weight:900;letter-spacing:-.7px;color:#10254F;margin-top:13px}
+.chip{display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.13em;text-transform:uppercase;color:#1B4BB8;background:#EAF2FF;border:1px solid #CDDDF7;border-radius:99px;padding:6px 12px}
+.side h1{font-size:36px;line-height:1.08;font-weight:900;letter-spacing:-.7px;color:#0F2247;margin-top:13px}
 .side .accent{width:66px;height:5px;border-radius:99px;background:linear-gradient(90deg,#2363EA,#14B7A5);margin:16px 0 20px}
 .side ul{list-style:none;display:flex;flex-direction:column;gap:14px}
 .side li{display:flex;align-items:flex-start;gap:11px;font-size:17.5px;line-height:1.33;font-weight:800;color:#1B3A64}
 .side li .dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#2363EA,#14B7A5);margin-top:7px;flex-shrink:0}
 .side li:nth-child(2) .dot{background:linear-gradient(135deg,#14B7A5,#0FBA82)}
-.side li:nth-child(3) .dot{background:linear-gradient(135deg,#8C5BF4,#2363EA)}
+.side li:nth-child(3) .dot{background:linear-gradient(135deg,#6C63D9,#2363EA)}
 .side li:nth-child(4) .dot{background:linear-gradient(135deg,#F97216,#FFB067)}
 /* ============ cover / thanks ============ */
-.cover{background:linear-gradient(135deg,#0C1E40 0%,#123B7F 30%,#2363EA 55%,#14B7A5 82%,#8C5BF4 114%)}
+.cover{background:linear-gradient(135deg,#0A1E4C 0%,#10388C 30%,#1B58D6 56%,#1A9DC0 82%,#2CC9BA 100%)}
 .cover .deco{position:absolute;inset:0;width:1600px;height:900px}
-.cover-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:30px;z-index:2}
-.cover .mark{width:132px;height:132px;border-radius:50%;background:linear-gradient(135deg,#F97216,#FFB067);display:flex;align-items:center;justify-content:center;box-shadow:0 18px 44px rgba(0,0,0,.30)}
-.cover .word{font-size:138px;font-weight:900;color:#FFFFFF;letter-spacing:-5px;line-height:1}
-.cover .mark svg{width:82px;height:82px}
-.thanks .word{font-size:110px;letter-spacing:-3.6px}
-.thanks .sub{position:absolute;bottom:76px;left:0;right:0;text-align:center;font-size:17px;font-weight:700;color:rgba(255,255,255,.86);letter-spacing:.04em;z-index:2}
+.cover-center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:32px;z-index:2}
+.cover .mark{width:152px;height:152px;border-radius:50%;background:linear-gradient(135deg,#F97216,#FFB067);display:flex;align-items:center;justify-content:center;border:4px solid rgba(255,255,255,.88);box-shadow:0 22px 58px rgba(4,18,56,.38),0 0 0 18px rgba(255,255,255,.07)}
+.cover .word{font-size:148px;font-weight:900;color:#FFFFFF;letter-spacing:-5.2px;line-height:1;text-shadow:0 10px 32px rgba(4,18,56,.28)}
+.cover .word .accent-word{color:#FFC46B}
+.cover .mark svg{width:92px;height:92px}
+.thanks .word{font-size:122px;letter-spacing:-4px}
 /* ============ home activities ============ */
 .acts{list-style:none;display:flex;flex-direction:column;gap:10px}
 .acts li{display:flex;align-items:center;gap:11px;font-size:16.5px;font-weight:800;color:#17345F;line-height:1.2}
 .acts li .ic{width:31px;height:31px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
 /* ============ team page ============ */
-.instr{position:absolute;left:56px;right:56px;top:90px;height:200px;border-radius:22px;background:linear-gradient(120deg,#10254F 0%,#2363EA 42%,#14B7A5 78%,#8C5BF4 100%);box-shadow:0 14px 32px rgba(16,63,180,.24);overflow:hidden}
+.instr{position:absolute;left:56px;right:56px;top:90px;height:200px;border-radius:22px;background:linear-gradient(120deg,#0E2350 0%,#1B4BB8 45%,#0E9AA7 82%,#2A7FD4 100%);box-shadow:0 14px 32px rgba(14,45,110,.22);overflow:hidden}
 .instr .glow{position:absolute;right:-36px;top:-50px;width:210px;height:210px;border-radius:50%;background:rgba(255,255,255,.10)}
 .instr .glow2{position:absolute;right:170px;bottom:-80px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.08)}
 .teacher-photo{position:absolute;left:38px;top:27px;width:146px;height:146px;border-radius:50%;padding:5px;background:linear-gradient(135deg,#FFE08A,#FF8A65,#8C5BF4);box-shadow:0 10px 24px rgba(0,0,0,.25);z-index:2}
 .teacher-photo .inner{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#EAF2FF;border:4px solid #fff}
 .teacher-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 27%}
-.teacher-badge{position:absolute;left:34px;top:158px;z-index:3;background:#fff;border:1px solid #C9DDF8;color:#586B86;font-size:8px;font-weight:900;border-radius:99px;padding:4px 10px;box-shadow:0 4px 10px rgba(0,0,0,.12)}
 .instr-text{position:absolute;left:216px;top:22px;right:130px;z-index:2;color:#fff}
 .inst-chip{display:inline-block;background:linear-gradient(90deg,#FFE08A,#FFB067,#FF8A65);color:#10254F;font-size:10.5px;font-weight:900;letter-spacing:1.1px;border-radius:99px;padding:5px 13px}
 .inst-name{font-size:33px;font-weight:900;letter-spacing:-.5px;margin-top:7px;line-height:1.05;color:#fff}
@@ -65,16 +62,14 @@ body{font-family:'Helvetica Neue',Helvetica,Arial,-apple-system,sans-serif;color
 .inst-research{font-size:11.4px;font-weight:600;color:#D5E6FF;margin-top:4px}
 .inst-cap{position:absolute;right:55px;top:55px;font-size:52px;opacity:.95;z-index:2}
 .team-head{position:absolute;left:56px;top:308px;display:flex;align-items:center;gap:13px}
-.team-head h2{font-size:26px;font-weight:900;letter-spacing:-.4px;color:#10254F}
-.team-head .chip{font-size:10.5px;padding:6px 12px;color:#A15C07;background:#FFF0DC;border-color:#FFD9AE}
-.team-note{position:absolute;right:56px;top:316px;font-size:12px;font-weight:700;color:#6B7C93}
+.team-head h2{font-size:26px;font-weight:900;letter-spacing:-.4px;color:#0F2247}
 .team-grid{position:absolute;left:56px;right:56px;top:352px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.tcard{background:#fff;border:1px solid #D9E5F5;border-radius:19px;box-shadow:0 8px 22px rgba(16,37,79,.09);position:relative;height:432px;padding:18px 18px 14px;text-align:center;overflow:hidden}
+.tcard{background:#fff;border:1px solid #D7E3F2;border-radius:19px;box-shadow:0 8px 22px rgba(15,35,70,.09);position:relative;height:432px;padding:18px 18px 14px;text-align:center;overflow:hidden}
 .tcard .num{position:absolute;left:22px;top:19px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:900}
 .tphoto{width:154px;height:154px;border-radius:50%;margin:22px auto 0;padding:6px;position:relative}
 .tphoto .in{width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff;border:4px solid #fff}
 .tphoto img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
-.tname{font-size:21.5px;font-weight:900;color:#10254F;margin-top:11px;letter-spacing:-.2px;line-height:1.1}
+.tname{font-size:21.5px;font-weight:900;color:#0F2247;margin-top:11px;letter-spacing:-.2px;line-height:1.1}
 .tid{display:inline-block;background:#E8F1FF;color:#2363EA;font-weight:800;font-size:12.5px;border-radius:99px;padding:5px 14px;margin-top:5px}
 .tline{height:1.5px;background:#E3ECF9;margin:11px 8px 9px}
 .trole-l{font-size:9px;font-weight:900;color:#8597AD;letter-spacing:1.1px;margin-bottom:6px}
@@ -82,57 +77,63 @@ body{font-family:'Helvetica Neue',Helvetica,Arial,-apple-system,sans-serif;color
 /* ============ advantages ============ */
 .adv-grid{position:absolute;left:56px;right:56px;top:102px;bottom:54px;display:flex;flex-direction:column;justify-content:center}
 .adv-title{text-align:center}
-.adv-title h1{font-size:36px;font-weight:900;letter-spacing:-.7px;color:#10254F;margin-top:10px}
-.adv-title .accent{width:72px;height:5px;border-radius:99px;background:linear-gradient(90deg,#2363EA,#14B7A5,#8C5BF4);margin:14px auto 0}
+.adv-title h1{font-size:36px;font-weight:900;letter-spacing:-.7px;color:#0F2247;margin-top:10px}
+.adv-title .accent{width:72px;height:5px;border-radius:99px;background:linear-gradient(90deg,#2363EA,#14B7A5,#6C63D9);margin:14px auto 0}
 .adv-cols{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:26px}
-.adv-card{background:#fff;border:1px solid #D9E5F5;border-radius:22px;padding:22px 26px;box-shadow:0 10px 28px rgba(16,37,79,.08)}
+.adv-card{background:#fff;border:1px solid #D7E3F2;border-radius:22px;padding:22px 26px;box-shadow:0 10px 28px rgba(15,35,70,.08)}
 .adv-card h2{font-size:21px;font-weight:900;display:flex;align-items:center;gap:9px;margin-bottom:14px}
 .adv-card.green h2{color:#0A7A5B}.adv-card.orange h2{color:#B4530A}
 .adv-list{list-style:none;display:flex;flex-direction:column;gap:12px}
 .adv-list li{display:flex;gap:11px;align-items:flex-start;font-size:16.5px;font-weight:800;color:#1B3A64;line-height:1.32}
 .adv-list li .ic{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;margin-top:1px}
-.adv-list li b{color:#10254F}
+.adv-list li b{color:#0F2247}
 .adv-list li span.arr{color:#7B8CA3;font-weight:700}
 /* ============ future ============ */
 .future-wrap{position:absolute;left:56px;right:56px;top:102px;bottom:54px;display:flex;flex-direction:column;justify-content:center}
 .fut-title{text-align:center}
-.fut-title h1{font-size:35px;font-weight:900;letter-spacing:-.7px;color:#10254F;margin-top:10px}
-.fut-title .accent{width:72px;height:5px;border-radius:99px;background:linear-gradient(90deg,#F97216,#8C5BF4);margin:14px auto 0}
+.fut-title h1{font-size:35px;font-weight:900;letter-spacing:-.7px;color:#0F2247;margin-top:10px}
+.fut-title .accent{width:72px;height:5px;border-radius:99px;background:linear-gradient(90deg,#F97216,#6C63D9);margin:14px auto 0}
 .fut-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:26px}
-.fut-card{background:#fff;border:1px solid #D9E5F5;border-radius:19px;padding:17px 18px;box-shadow:0 8px 22px rgba(16,37,79,.08);border-top:5px solid var(--fc,#2363EA)}
+.fut-card{background:#fff;border:1px solid #D7E3F2;border-radius:19px;padding:17px 18px;box-shadow:0 8px 22px rgba(15,35,70,.08);border-top:5px solid var(--fc,#2363EA)}
 .fut-card .fi{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;background:var(--fb,#E8F1FF)}
-.fut-card h3{font-size:17px;font-weight:900;color:#10254F;margin-top:10px;line-height:1.2}
+.fut-card h3{font-size:17px;font-weight:900;color:#0F2247;margin-top:10px;line-height:1.2}
 .fut-card p{font-size:12.5px;line-height:1.45;color:#5F728B;font-weight:700;margin-top:4px}
 '''
 open(os.path.join(BUILD,'style.css'),'w').write(css)
 
-def hdr(tag='D-4 Presentation · T-15 · Group 17'):
-    return f'<div class="hdr"><div class="logo"><div class="mark">{PLANE}</div><div class="word">FlyMate</div></div><div class="tag">{tag}</div></div>'
+def hdr():
+    return f'<div class="hdr"><div class="logo"><div class="mark">{PLANE}</div><div class="word">FlyMate</div></div></div>'
 
 def foot(n):
-    return f'<div class="foot"><div>FlyMate · T-15 · Group 17 · D-4 Presentation · 23 December 2026</div><div class="pg">{n:02d} / {TOTAL}</div></div>'
+    return f'<div class="foot"><div class="pg">{n:02d} / {TOTAL}</div></div>'
 
 def page(n, body, cls='', header=True, footer=True):
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>FlyMate D-4 · Slide {n:02d}</title><link rel="stylesheet" href="style.css"></head>
-<body><div class="slide {cls}"><div class="blob1"></div><div class="blob2"></div>
+<body><div class="slide {cls}">
 {hdr() if header else ''}
 {body}
 {foot(n) if footer else ''}
 </div></body></html>'''
 
-slides={}  # n -> (html, note)
+slides={}
 
-# ---------- 1 COVER ----------
+# ---------- 1 COVER (theme inspired by FlyMate welcome popup) ----------
 cover_deco = '''<svg class="deco" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-<defs><radialGradient id="gl" cx=".82" cy=".08" r=".7"><stop stop-color="#FFE08A" stop-opacity=".28"/><stop offset="1" stop-color="#FFE08A" stop-opacity="0"/></radialGradient></defs>
-<rect width="1600" height="900" fill="url(#gl)"/>
-<circle cx="1480" cy="70" r="210" fill="#fff" opacity=".05"/><circle cx="980" cy="860" r="250" fill="#fff" opacity=".04"/>
-<path d="M -40 660 C 300 380, 680 260, 1080 400 S 1560 700, 1680 530" stroke="#fff" stroke-opacity=".22" stroke-width="2.5" stroke-dasharray="4 12" stroke-linecap="round"/>
-<path d="M -40 780 C 380 580, 820 640, 1180 780 S 1540 800, 1660 670" stroke="#FFE08A" stroke-opacity=".22" stroke-width="2" stroke-dasharray="3 11" stroke-linecap="round"/>
-<g transform="translate(1310 650) rotate(18)"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#fff" opacity=".45" transform="scale(2.2)"/></g>
+<defs>
+ <radialGradient id="warm" cx=".84" cy=".10" r=".58"><stop stop-color="#FFD58A" stop-opacity=".38"/><stop offset="1" stop-color="#FFD58A" stop-opacity="0"/></radialGradient>
+ <radialGradient id="cool" cx=".10" cy=".90" r=".58"><stop stop-color="#35E0CF" stop-opacity=".26"/><stop offset="1" stop-color="#35E0CF" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1600" height="900" fill="url(#warm)"/>
+<rect width="1600" height="900" fill="url(#cool)"/>
+<g fill="#fff" opacity=".07"><circle cx="210" cy="170" r="130"/><circle cx="1430" cy="760" r="190"/><circle cx="1310" cy="120" r="70"/><circle cx="760" cy="820" r="90"/></g>
+<g fill="#fff" opacity=".11"><ellipse cx="292" cy="516" rx="100" ry="34"/><ellipse cx="356" cy="500" rx="62" ry="32"/><ellipse cx="1255" cy="256" rx="92" ry="30"/><ellipse cx="1308" cy="242" rx="56" ry="26"/></g>
+<path d="M -40 728 C 260 474, 620 330, 980 432 S 1500 708, 1660 566" stroke="#fff" stroke-opacity=".36" stroke-width="3" stroke-dasharray="5 17" stroke-linecap="round"/>
+<path d="M -60 800 C 340 614, 760 654, 1140 774 S 1520 818, 1660 696" stroke="#C7ECFF" stroke-opacity=".24" stroke-width="2.5" stroke-dasharray="4 14" stroke-linecap="round"/>
+<g transform="translate(1340 600) rotate(22)"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#fff" opacity=".9" transform="scale(2.0)"/></g>
+<g transform="translate(176 706) rotate(-14)"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#fff" opacity=".42" transform="scale(1.2)"/></g>
 </svg>'''
 big_plane = '<svg viewBox="0 0 24 24" fill="none"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#fff"/></svg>'
-slides[1] = (page(1, f'''{cover_deco}<div class="cover-center"><div class="mark">{big_plane}</div><div class="word">FlyMate</div></div>''', cls='cover', header=False, footer=False),
+slides[1] = (page(1, f'''{cover_deco}<div class="cover-center"><div class="mark">{big_plane}</div><div class="word"><span>Fly</span><span class="accent-word">Mate</span></div></div>''', cls='cover', header=False, footer=False),
  "Welcome everyone. This is FlyMate — our Smart Flight and Travel Planning Assistant, Topic T-15, Group 17.")
 
 # ---------- 2 INSTRUCTOR & TEAM ----------
@@ -147,19 +148,18 @@ cards=''.join(f'''<div class="tcard" style="border-top:6px solid {col}"><div cla
 <div class="tname">{name}</div><div class="tid">{sid}</div><div class="tline"></div><div class="trole-l">PROJECT WORK / ROLE</div>
 <div class="trole">{roles[0]}<br>{roles[1]}</div></div>''' for num,name,sid,roles,col,tint,img in team)
 body2=f'''<div class="instr"><div class="glow"></div><div class="glow2"></div>
-<div class="teacher-photo"><div class="inner"><img src="teacher_tanling.jpg" alt="Prof. Tan Ling"></div></div><div class="teacher-badge">NUIST FACULTY PROFILE</div>
+<div class="teacher-photo"><div class="inner"><img src="teacher_tanling.jpg" alt="Prof. Tan Ling"></div></div>
 <div class="instr-text"><span class="inst-chip">COURSE INSTRUCTOR</span><div class="inst-name">Prof. Tan Ling (谈玲)</div>
 <div class="inst-title">Professor · Supervisor of Doctorate Candidates</div>
 <div class="inst-dept">School of Computer Science and Software (Public Computer Teaching Department) · NUIST</div>
 <div class="inst-research">Research: Artificial Intelligence · Intelligent IoT · Computer Vision · Deep Learning · Meteorological Big Data</div></div>
 <div class="inst-cap">🎓</div></div>
-<div class="team-head"><h2>Meet Our Team</h2><span class="chip">GROUP 17 · 4 MEMBERS</span></div>
-<div class="team-note">T-15 · Flight &amp; Travel Planning Assistant · individual roles</div>
+<div class="team-head"><h2>Meet Our Team</h2></div>
 <div class="team-grid">{cards}</div>'''
 slides[2] = (page(2, body2, cls='team-slide'),
  "Our instructor is Prof. Tan Ling from the School of Computer Science and Software at NUIST — Professor and Supervisor of Doctorate Candidates. Our four members are Abrar Abdullah, MONDOL DIPTO, Mahamud Nadem and Sagor Anup Chandra, with their individual project roles shown under their photos.")
 
-# ---------- 3+ screenshot pages helper ----------
+# ---------- screenshot page helper ----------
 def shot_page(n, title, img, bullets, chip, note, tall=False):
     lis=''.join(f'<li><span class="dot"></span><div>{b}</div></li>' for b in bullets)
     body=f'''<div class="page">
@@ -172,38 +172,40 @@ def shot_page(n, title, img, bullets, chip, note, tall=False):
 slides[3] = shot_page(3, "Login &amp; Welcome", "../screenshots/01_landing_login.jpeg",
     ["Real landing page with travel theme","Welcome popup → auto focus on login","Secure JWT login + role-based access"], "GET STARTED",
     "This is FlyMate's login page. The travel-themed landing welcomes the user, then the sign-in form with demo accounts is shown. Authentication is secured with JWT and role-based access.")
-# 4 Home main activities (custom right list)
+# 4 Home main activities
 acts = [
     ("🏠","Home Dashboard","#E8F1FF"),("🤖","AI Assistant","#E6FBF3"),("✈️","Search Flights","#E8F1FF"),("🔖","Saved Flights","#FFF0DC"),
     ("🎫","My Bookings","#F0E7FF"),("🧳","Trips & Itinerary","#FFE9E2"),("👤","My Profile","#E6FBF3"),("📜","Help & Policies","#FFF0DC"),
 ]
 acts_html=''.join(f'<li><span class="ic" style="background:{bg}">{ic}</span><div>{t}</div></li>' for ic,t,bg in acts)
 body4=f'''<div class="page">
-  <div class="shot-card"><img src="shots/home_cards.jpeg" alt="FlyMate Home Page — main activities"></div>
+  <div class="shot-card"><img src="shots/home_top.jpeg" alt="FlyMate Home Page — main activities"></div>
   <div class="side"><span class="chip">HOME PAGE</span><h1>Main Activities</h1><div class="accent"></div><ul class="acts">{acts_html}</ul></div>
 </div>'''
-slides[4] = (page(4, body4), "This is our Home page, which acts as the main hub. The sidebar and quick cards give access to the main activities: Home dashboard, AI Assistant, Search Flights, Saved Flights, My Bookings, Trips & Itinerary, My Profile and Help & Policies. Popular flight deals are shown at the bottom.")
+slides[4] = (page(4, body4), "This is our Home page, the main hub. The top banner links to Search Flights, My Bookings and Trips; the AI Travel Assistant plans a trip from budget, date and interests; and the quick cards plus sidebar open all main activities.")
 # 5 AI
 slides[5] = shot_page(5, "AI Travel Assistant", "shots/ai_transit_plan.jpeg",
     ["Budget + Date + Days + Interests","Auto Flight + Hotel + Areas","Budget Breakdown + Day Plan","Transit &amp; Layover Guidance"], "SMART PLANNER",
     "The AI Travel Assistant takes budget, date, number of days and interests, then builds a complete plan: recommended flight, hotel, areas to visit, budget breakdown and a day-by-day itinerary. If the selected flight has a layover, it also provides transit guidance.")
-# 6-20 serial screenshots
+# 6-20: USER INTERFACE slides first, then ADMIN PANEL slides
 seq = [
+    # ---- Traveler / User Interface ----
     (6,"Search Flights","../screenshots/02_flight_search.jpeg","FLIGHT DISCOVERY",["One-way &amp; Round-trip Search","Searchable 86 Airports + Swap","7-Day Price Calendar","Filters, Sort &amp; Smart Fallback"],"The Search Flights page supports one-way and round-trip searches, searchable airports, swap, a 7-day price calendar, filters, sorting and smart fallback."),
     (7,"Compare Flights","../screenshots/03_flight_compare.jpeg","COMPARE",["Compare 2–4 Flights Side-by-Side","Fare · Duration · Cabin Class","Mixed-Currency Notice","Book from Comparison"],"Users can select two to four flights and compare fare, duration and cabin class side by side, with a currency notice and direct booking."),
     (8,"Saved Flights","../screenshots/04_saved_flights.jpeg","SAVED",["Save Favourite Flights","Quick Book &amp; Remove","Personal Saved List"],"Travelers can bookmark flights for later, open the saved list and book or remove options quickly."),
     (9,"Trips &amp; Itinerary","../screenshots/05_trips_itinerary.jpeg","PLANNING",["Trip Cards &amp; Date Range","Day-wise Activity Timeline","Budget Progress Cards","Add Activity Inside Trip Dates"],"The Trips page manages trip cards, day-wise activities, budget progress and activity dates inside each trip's date range."),
     (10,"Expenses &amp; Budget","../screenshots/06_expenses_budget.jpeg","BUDGET",["Add &amp; Edit Trip Expenses","Category-wise Breakdown","Automatic Remaining Budget"],"Users can record trip expenses and view category totals, spent amount and the automatically calculated remaining budget."),
     (11,"My Profile &amp; Settings","../screenshots/07_profile_mondol_dipto.jpeg","ACCOUNT",["Personal Information","Profile Photo Upload","Language · Country · Currency","White / Dark Mode"],"The profile page allows users to update personal details, upload a profile photo and choose language, country, currency and light or dark mode."),
-    (12,"Admin Dashboard","../screenshots/08_admin_dashboard.jpeg","ADMIN",["Live System Statistics","Users · Flights · Airlines · Airports","Quick Actions","Admin-Only Access"],"The Admin Dashboard shows live system statistics and quick actions; it is protected and accessible only to administrators."),
-    (13,"Manage Flights","../screenshots/09_admin_flights.jpeg","ADMIN",["Add / Edit / Delete Flights","Search &amp; Filter Flights","Referential Delete Protection"],"Administrators can add, edit, delete, search and filter flights, with protection against deleting referenced records."),
-    (14,"Airlines &amp; Airports","../screenshots/10_admin_catalogue.jpeg","ADMIN",["Airlines 24 · Airports 86","Add / Edit / Delete Entries","Protected Reference Catalogue"],"The catalogue page manages airlines and airports used by flights, with add, edit and delete actions."),
-    (15,"Manage Users","../screenshots/11_admin_users.jpeg","ADMIN",["Search &amp; Filter Users","Block / Unblock Accounts","Admin Route Protection"],"Administrators can search users and block or unblock accounts; normal travelers cannot access admin routes."),
-    (16,"My Bookings","../screenshots/12_my_bookings.jpeg","BOOKING",["All Bookings &amp; Status","Receipt · Pay · Cancel","Refund &amp; Flight Change"],"My Bookings shows all bookings with their status and allows payment, receipt view, cancellation, refund and flight change."),
-    (17,"Book Flight","../screenshots/13_booking_form.jpeg","BOOKING",["Passenger &amp; Passport Details","Choose 1–4 Seats","Live Total Calculation"],"The booking form collects passenger and passport details, lets the user choose up to four seats and calculates the total."),
-    (18,"Payment","../screenshots/14_mock_payment.jpeg","PAYMENT",["Select Payment Method","Transaction Receipt","Refund &amp; Change Support"],"The payment page completes the booking with a selected payment method and generates a receipt with a transaction reference."),
-    (19,"Help &amp; Policies","../screenshots/15_policies.jpeg","HELP",["Refund &amp; Flight Change Rules","Baggage &amp; Payment Policy","Privacy &amp; Security"],"The Policy Center lists refund, flight-change, baggage, payment and privacy policies for users."),
-    (20,"Change Flight","../screenshots/17_change_flight.jpeg","MANAGE",["Alternative Same-Route Flights","Cabin-Based Change Fee","Maximum 2 Changes"],"The Change Flight page lists alternative flights on the same route, shows the cabin-based change fee and allows up to two changes."),
+    (12,"My Bookings","../screenshots/12_my_bookings.jpeg","BOOKING",["All Bookings &amp; Status","Receipt · Pay · Cancel","Refund &amp; Flight Change"],"My Bookings shows all bookings with their status and allows payment, receipt view, cancellation, refund and flight change."),
+    (13,"Book Flight","../screenshots/13_booking_form.jpeg","BOOKING",["Passenger &amp; Passport Details","Choose 1–4 Seats","Live Total Calculation"],"The booking form collects passenger and passport details, lets the user choose up to four seats and calculates the total."),
+    (14,"Payment","../screenshots/14_mock_payment.jpeg","PAYMENT",["Select Payment Method","Transaction Receipt","Refund &amp; Change Support"],"The payment page completes the booking with a selected payment method and generates a receipt with a transaction reference."),
+    (15,"Help &amp; Policies","../screenshots/15_policies.jpeg","HELP",["Refund &amp; Flight Change Rules","Baggage &amp; Payment Policy","Privacy &amp; Security"],"The Policy Center lists refund, flight-change, baggage, payment and privacy policies for users."),
+    (16,"Change Flight","../screenshots/17_change_flight.jpeg","MANAGE",["Alternative Same-Route Flights","Cabin-Based Change Fee","Maximum 2 Changes"],"The Change Flight page lists alternative flights on the same route, shows the cabin-based change fee and allows up to two changes."),
+    # ---- Admin Panel ----
+    (17,"Admin Dashboard","../screenshots/08_admin_dashboard.jpeg","ADMIN",["Live System Statistics","Users · Flights · Airlines · Airports","Quick Actions","Admin-Only Access"],"The Admin Dashboard shows live system statistics and quick actions; it is protected and accessible only to administrators."),
+    (18,"Manage Flights","../screenshots/09_admin_flights.jpeg","ADMIN",["Add / Edit / Delete Flights","Search &amp; Filter Flights","Referential Delete Protection"],"Administrators can add, edit, delete, search and filter flights, with protection against deleting referenced records."),
+    (19,"Airlines &amp; Airports","../screenshots/10_admin_catalogue.jpeg","ADMIN",["Airlines 24 · Airports 86","Add / Edit / Delete Entries","Protected Reference Catalogue"],"The catalogue page manages airlines and airports used by flights, with add, edit and delete actions."),
+    (20,"Manage Users","../screenshots/11_admin_users.jpeg","ADMIN",["Search &amp; Filter Users","Block / Unblock Accounts","Admin Route Protection"],"Administrators can search users and block or unblock accounts; normal travelers cannot access admin routes."),
 ]
 for n,title,img,chip,bullets,note in seq:
     slides[n]=shot_page(n,title,img,bullets,chip,note)
@@ -244,7 +246,7 @@ body24=f'''<div class="future-wrap">
 </div>'''
 slides[24]=(page(24,body24),"For future work, we plan to integrate live airline and hotel APIs, add a real payment gateway, deploy on the cloud with CI/CD, build a mobile/PWA version, add an AI chatbot and support multi-currency and languages.")
 # 25 Thank you
-slides[25]=(page(25, f'''{cover_deco}<div class="cover-center"><div class="mark">{big_plane}</div><div class="word">Thank You</div></div><div class="sub">FlyMate · T-15 · Group 17</div>''', cls='cover thanks', header=False, footer=False),
+slides[25]=(page(25, f'''{cover_deco}<div class="cover-center"><div class="mark">{big_plane}</div><div class="word"><span>Thank </span><span class="accent-word">You</span></div></div>''', cls='cover thanks', header=False, footer=False),
  "Thank you for your attention. We are ready for your questions.")
 
 # write html + notes
@@ -252,6 +254,4 @@ notes_map={}
 for i in range(1,TOTAL+1):
     h,n=slides[i]; fn=f'slide{i:02d}.html'; open(os.path.join(BUILD,fn),'w').write(h); notes_map[f'slide{i:02d}']=n
 open(os.path.join(BUILD,'notes.json'),'w').write(json.dumps(notes_map,ensure_ascii=False,indent=2))
-# keep a copy of build script for source
-shutil.copy('/tmp/build_d4_simple.py', os.path.join(BUILD,'build_slides.py'))
-print('built', TOTAL, 'simple slides')
+print('built', TOTAL, 'slides')

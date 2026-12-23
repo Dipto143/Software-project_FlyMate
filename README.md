@@ -239,19 +239,20 @@ Status: **Complete** — simple, screenshot-focused final presentation ready.
 | Presentation source | `docs/d4_build/` | HTML/CSS slide source, `notes.json`, `build_slides.py`, screenshots, team & instructor photos |
 
 **Slide deck structure (25 slides)**
-1. **Cover** — only FlyMate logo + wordmark on a full-bleed gradient cover
+1. **Cover** — only FlyMate logo + wordmark on a full-bleed blue/teal travel-gradient theme with dashed flight path (inspired by the FlyMate Welcome popup style)
 2. **Course Instructor & Our Team** — Prof. Tan Ling (谈玲) · Professor, Supervisor of Doctorate Candidates, School of Computer Science and Software, NUIST · four member photo cards in order: **Abrar Abdullah (202353080124)**, **MONDOL DIPTO (202353080143)**, **Mahamud Nadem (202353080023)**, **Sagor Anup Chandra (202353080061)** with each member's individual project role
 3. **Login & Welcome** — real landing/login screenshot; travel-themed landing, welcome popup → login focus, JWT + role-based access
-4. **Home — Main Activities** — clean home-page screenshot with the 8 main activities (dashboard, AI Assistant, Search Flights, Saved Flights, My Bookings, Trips & Itinerary, My Profile, Help & Policies)
+4. **Home — Main Activities** — home page top screenshot (hero banner, AI Assistant form, quick cards) with the 8 main activities (dashboard, AI Assistant, Search Flights, Saved Flights, My Bookings, Trips & Itinerary, My Profile, Help & Policies)
 5. **AI Travel Assistant** — budget/date/days/interests → flight, hotel, areas, budget breakdown, day plan, transit & layover guidance
-6–20. **Real website screenshots in serial order** — Search Flights · Compare Flights · Saved Flights · Trips & Itinerary · Expenses & Budget · Profile & Settings · Admin Dashboard · Manage Flights · Airlines & Airports · Manage Users · My Bookings · Book Flight · Payment · Help & Policies · Change Flight
+6–16. **Traveler / User Interface screenshots (serial order first)** — Search Flights · Compare Flights · Saved Flights · Trips & Itinerary · Expenses & Budget · Profile & Settings · My Bookings · Book Flight · Payment · Help & Policies · Change Flight
+17–20. **Admin Panel screenshots (after all user UI slides)** — Admin Dashboard · Manage Flights · Airlines & Airports · Manage Users
 21. **System Architecture** — React SPA → Express REST API → SQLite diagram, JWT + bcrypt, 55 REST APIs / Swagger UI
 22. **ER Diagram** — 8 core + 3 extension = 11 tables (3NF), PK/FK, bookings · payments · policies extension
 23. **Advantages & Problems Solved** — key advantages beside the problem each one solves
 24. **Future Work & Implementation Ideas** — 6 idea cards (live airline/hotel APIs, payment gateway, cloud deployment, mobile/PWA, AI chatbot & recommendations, multi-currency & languages)
 25. **Thank You** — FlyMate logo + wordmark closing slide
 
-**Design:** minimal text, large real screenshots, short bold highlight bullets, consistent FlyMate blue/teal gradient theme, English only. **Live defense:** 10-minute demo + 5-minute Q&A. Run `cd backend && npm run seed` before starting; app at `http://127.0.0.1:5173`, API at `http://localhost:5050`, Swagger at `/api/docs`. Speaker notes for every slide are embedded in the PPTX (View → Notes) and stored in `docs/d4_build/notes.json`.
+**Design:** minimal text, large real screenshots, short bold highlight bullets, clean professional light background for content slides, English only. Redundant meta labels/badges (top-right course tag, page-footer course/date line, "NUIST FACULTY PROFILE" badge, team-subtitle line) are removed. All Traveler/User Interface slides are placed before all Admin Panel slides. **Live defense:** 10-minute demo + 5-minute Q&A. Run `cd backend && npm run seed` before starting; app at `http://127.0.0.1:5173`, API at `http://localhost:5050`, Swagger at `/api/docs`. Speaker notes for every slide are embedded in the PPTX (View → Notes) and stored in `docs/d4_build/notes.json`.
 
 ## Phase 4 deliverable (D-3 — Test Report)
 
