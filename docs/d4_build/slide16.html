@@ -1,35 +1,9 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>FlyMate D-4 · Slide B1</title>
-<link rel="stylesheet" href="style.css"></head>
-<body>
-<div class="slide ">
-  <div class="bg-a"></div><div class="bg-b"></div><div class="bg-c"></div>
-  <div class="topbar">
-  <div class="brandmark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#fff"/></svg></div>
-  <div class="brand">FlyMate</div>
-  <div class="tb-right">
-    <div class="tb-tag">D-4 PRESENTATION · TOPIC T-15 · GROUP 17</div>
-    <div class="tb-sub">Software Project Development Training · Nanjing University of Information Science &amp; Technology</div>
-  </div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>FlyMate D-4 · Slide 16</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="slide "><div class="blob1"></div><div class="blob2"></div>
+<div class="hdr"><div class="logo"><div class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#fff"/></svg></div><div class="word">FlyMate</div></div><div class="tag">D-4 Presentation · T-15 · Group 17</div></div>
+<div class="page">
+  <div class="shot-card "><img src="../screenshots/12_my_bookings.jpeg" alt="My Bookings — FlyMate website screenshot"></div>
+  <div class="side"><span class="chip">BOOKING</span><h1>My Bookings</h1><div class="accent"></div><ul><li><span class="dot"></span><div>All Bookings &amp; Status</div></li><li><span class="dot"></span><div>Receipt · Pay · Cancel</div></li><li><span class="dot"></span><div>Refund &amp; Flight Change</div></li></ul></div>
 </div>
-  <div class="content">
-<div class="kicker k-blue">BACKUP 1 · API INVENTORY</div>
-<div class="h1 small"><span class="bk-tag">BACKUP</span> 55 REST operations across 9 modules</div>
-<div class="lead">Every operation is documented in Swagger UI at <b>http://localhost:5050/api/docs</b> · JSON request/response · consistent status codes · 41 paths.</div>
-<table class="bk-table tight" style="margin-top:8px">
-<thead><tr><th>Module</th><th>Ops</th><th>Representative endpoints</th><th>Access</th></tr></thead>
-<tbody><tr><td>Auth</td><td><b>4</b></td><td>POST /api/auth/register · /login · /logout · GET /me</td><td><span class="bk-pill o">50 protected · 5 public</span></td></tr><tr><td>Profile</td><td><b>2</b></td><td>GET /api/profile · PUT /api/profile</td><td><span class="bk-pill b">Bearer + own account</span></td></tr><tr><td>Catalogue</td><td><b>2</b></td><td>GET /api/airlines · GET /api/airports</td><td><span class="bk-pill b">Bearer</span></td></tr><tr><td>Flights</td><td><b>5</b></td><td>GET /api/flights · /deals · /price-calendar · /compare · /:id</td><td><span class="bk-pill b">deals public; rest Bearer</span></td></tr><tr><td>Saved flights</td><td><b>3</b></td><td>GET /api/saved-flights · POST · DELETE /:flightId</td><td><span class="bk-pill b">Bearer + ownership</span></td></tr><tr><td>Trips, activities, expenses</td><td><b>14</b></td><td>Trips CRUD · budget · activities list/create/update/delete · expenses list/create/update/delete</td><td><span class="bk-pill b">Bearer + ownership</span></td></tr><tr><td>Admin</td><td><b>13</b></td><td>Flights CRUD · airlines create/update/delete · airports create/update/delete · users list + status · stats</td><td><span class="bk-pill b">Admin role</span></td></tr><tr><td>Bookings</td><td><b>8</b></td><td>list · create · get · pay · refund · cancel · change-options · change</td><td><span class="bk-pill b">Bearer + ownership</span></td></tr><tr><td>Policies</td><td><b>2</b></td><td>GET /api/policies · GET /api/policies/:slug</td><td><span class="bk-pill b">Public</span></td></tr><tr><td>AI assistant &amp; guide</td><td><b>2</b></td><td>GET /api/travel-guide · POST /api/assistant/plan</td><td><span class="bk-pill b">Bearer</span></td></tr>
-<tr><td><b>Total</b></td><td><b>55</b></td><td><b>41 paths</b> · 50 Bearer-protected + 5 public (register, login, deals, policies list/detail)</td><td><span class="bk-pill g">All verified</span></td></tr>
-</tbody></table>
-<div class="bk-cols" style="margin-top:0">
-  <div class="bk-card compact"><h3>🔐 Security checks exercised</h3><ul>
-    <li><b>401</b> missing/invalid/expired JWT · <b>403</b> forbidden role/ownership/blocked account</li>
-    <li><b>400</b> Zod validation + SQLite CHECK/trigger · <b>404</b> missing resources · <b>409</b> duplicates/references/state</li>
-    <li><b>402</b> payment failure retry · <b>200/201/204</b> success</li>
-  </ul></div>
-  <div class="bk-card compact"><h3>🧾 Response envelopes</h3><div class="codebox" style="margin-top:4px;font-size:10.2px;padding:9px 11px;line-height:1.55">200 { "data": [...], "pagination": {"page":1,"limit":20,"total":5} }<br>201 { "booking": { "bookingRef": "FM-…", "status": "pending_payment" } }<br>400 { "error": { "code": "VALIDATION_ERROR", "message": "...", "details": [...] } }</div></div>
-</div>
-</div>
-  <div class="footer"><div>FlyMate · T-15 · Group 17 · D-4 Presentation · 23 December 2026</div><div class="right">Backup B1 / 19</div></div>
-</div>
-</body></html>
+<div class="foot"><div>FlyMate · T-15 · Group 17 · D-4 Presentation · 23 December 2026</div><div class="pg">16 / 25</div></div>
+</div></body></html>

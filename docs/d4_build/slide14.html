@@ -1,23 +1,9 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>FlyMate D-4 · Slide 14</title>
-<link rel="stylesheet" href="style.css"></head>
-<body>
-<div class="slide ">
-  <div class="bg-a"></div><div class="bg-b"></div><div class="bg-c"></div>
-  <div class="topbar">
-  <div class="brandmark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#fff"/></svg></div>
-  <div class="brand">FlyMate</div>
-  <div class="tb-right">
-    <div class="tb-tag">D-4 PRESENTATION · TOPIC T-15 · GROUP 17</div>
-    <div class="tb-sub">Software Project Development Training · Nanjing University of Information Science &amp; Technology</div>
-  </div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>FlyMate D-4 · Slide 14</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="slide "><div class="blob1"></div><div class="blob2"></div>
+<div class="hdr"><div class="logo"><div class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#fff"/></svg></div><div class="word">FlyMate</div></div><div class="tag">D-4 Presentation · T-15 · Group 17</div></div>
+<div class="page">
+  <div class="shot-card "><img src="../screenshots/10_admin_catalogue.jpeg" alt="Airlines &amp; Airports — FlyMate website screenshot"></div>
+  <div class="side"><span class="chip">ADMIN</span><h1>Airlines &amp; Airports</h1><div class="accent"></div><ul><li><span class="dot"></span><div>Airlines 24 · Airports 86</div></li><li><span class="dot"></span><div>Add / Edit / Delete Entries</div></li><li><span class="dot"></span><div>Protected Reference Catalogue</div></li></ul></div>
 </div>
-  <div class="content">
-<div class="kicker k-blue">06 · CHALLENGES &amp; SOLUTIONS</div>
-<div class="h1 small">What broke along the way — and <span class="grad">how we fixed it</span></div>
-<div class="lead">Real engineering challenges from the build and test cycle, each with a concrete change and verified outcome.</div>
-<div class="chal-grid" style="margin-top:10px"><div class="chal-card"><div class="cbar" style="background:#2363EA"></div><div class="ch-top"><div class="ch-ico" style="background:#E8F1FF">🔌</div><h3>Port 5000 conflict</h3></div><div class="cproblem">⚠️ API could not bind locally — macOS AirPlay Receiver occupies port 5000.</div><div class="csol"><b>Fix →</b> Moved API to port 5050; Vite proxy /api → localhost:5050; documented in .env.example &amp; README.</div><div class="cres">✅ ✔ stable local full-stack run</div></div><div class="chal-card"><div class="cbar" style="background:#F97216"></div><div class="ch-top"><div class="ch-ico" style="background:#FFF0DC">🔎</div><h3>Zero-result searches</h3></div><div class="cproblem">⚠️ Popular Dhaka → Nanjing/Beijing filters returned no matching flights.</div><div class="csol"><b>Fix →</b> Seeded popular routes + smart fallback: relax airline/cabin/fare first, then show same-route other dates + Reset filters.</div><div class="cres">✅ ✔ CA701 $620 · useful recovery</div></div><div class="chal-card"><div class="cbar" style="background:#8C5BF4"></div><div class="ch-top"><div class="ch-ico" style="background:#F0E7FF">🗓️</div><h3>Round-trip UX glitch</h3></div><div class="cproblem">⚠️ Return-date helper text changed field height; field floated out of alignment.</div><div class="csol"><b>Fix →</b> Removed helper text below field, moved validation to inline alert, restructured to two-row form + Outbound/Return tabs.</div><div class="cres">✅ ✔ aligned &amp; validated</div></div><div class="chal-card"><div class="cbar" style="background:#14B7A5"></div><div class="ch-top"><div class="ch-ico" style="background:#D5F7F2">🌙</div><h3>Dark-mode contrast</h3></div><div class="cproblem">⚠️ Cards, chips, tables, inputs and active nav were hard to read in dark mode.</div><div class="csol"><b>Fix →</b> Added targeted dark.css overrides + persisted ThemeModeContext; verified every route at 1280/1440 px.</div><div class="cres">✅ ✔ readable · zero console errors</div></div><div class="chal-card"><div class="cbar" style="background:#EF4444"></div><div class="ch-top"><div class="ch-ico" style="background:#FFE4E6">🧪</div><h3>Phase 4 planner bugs</h3></div><div class="cproblem">⚠️ Transit = destination accepted; unknown flightId ignored; EUR fare counted as USD; loading state passed string to disabled.</div><div class="csol"><b>Fix →</b> Validation guards + USD-only planner queries + typed loading state; added regression tests; re-ran all 33 tests &amp; 16 flows.</div><div class="cres">✅ ✔ P4-01…P4-04 fixed &amp; verified</div></div><div class="chal-card"><div class="cbar" style="background:#0FBA82"></div><div class="ch-top"><div class="ch-ico" style="background:#DCF7EA">🗃️</div><h3>Integrity &amp; data safety</h3></div><div class="cproblem">⚠️ Referenced catalogue records could be deleted or orphaned; dates could escape trip range.</div><div class="csol"><b>Fix →</b> FK CASCADE/RESTRICT + CHECK/UNIQUE + 5 triggers + global 409 mapping + additive migrations; integrity checks in tests.</div><div class="cres">✅ ✔ 0 orphan rows · integrity ok</div></div></div>
-</div>
-  <div class="footer"><div>FlyMate · T-15 · Group 17 · D-4 Presentation · 23 December 2026</div><div class="right">Slide 14 / 15</div></div>
-</div>
-</body></html>
+<div class="foot"><div>FlyMate · T-15 · Group 17 · D-4 Presentation · 23 December 2026</div><div class="pg">14 / 25</div></div>
+</div></body></html>
