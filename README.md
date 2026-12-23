@@ -115,6 +115,9 @@ FlyMate/
 ├── FlyMate_D1_SRS.docx/.pdf           # Phase 1 D-1 SRS
 ├── FlyMate_D2_Design_Report.docx/.pdf # Phase 2 D-2 design report
 ├── FlyMate_D3_Test_Report.docx/.pdf   # Phase 4 baseline D-3 test report
+├── FlyMate_D4_Presentation_Slides.pptx   # D-4 Presentation — 19 slides (15 main + 4 backup) + speaker notes
+├── FlyMate_D4_Presentation_Slides.pdf    # D-4 PDF preview of all 19 slides
+├── FlyMate_D4_Demo_Script_and_QA.md      # 10-min live demo runbook, speaker script & Q&A prep
 ├── Phase4_Testing_Report_Abrar_Abdullah.pdf     # Phase 4 individual testing reports (PDF only)
 ├── Phase4_Testing_Report_Mahamud_Nadem.pdf
 ├── Phase4_Testing_Report_Sagor_Anup_Chandra.pdf
@@ -226,6 +229,37 @@ Phase 4 Testing (Sessions 12–14, 6 hours) verified the final Phase 3 system: a
 | Sagor Anup Chandra | 202353080061 | Frontend E2E testing, UI validation & defect fix | `Phase4_Testing_Report_Sagor_Anup_Chandra.pdf` |
 | Mondol Dipto | 202353080143 | Test execution, performance, repository & code freeze | `Phase4_Testing_Report_MONDOL_DIPTO.pdf` |
 
+## Phase 5 / D-4 deliverable — Presentation Slides & Live Defense
+
+Status: **Complete** — final presentation and defense pack ready.
+
+| Artifact | File | Notes |
+| --- | --- | --- |
+| Presentation slides (editable PPTX) | `FlyMate_D4_Presentation_Slides.pptx` | **19 slides** (15 main + 4 backup), 16:9, English, **speaker notes on every slide** |
+| PDF preview of slides | `FlyMate_D4_Presentation_Slides.pdf` | 19 pages, same visual slides for quick review/backup |
+| Demo script + Q&A prep | `FlyMate_D4_Demo_Script_and_QA.md` | 10-minute timed live demo runbook, reset commands, accounts, per-slide notes, likely Q&A answers, troubleshooting |
+| Presentation source | `docs/d4_build/` | HTML/CSS slide source, notes.json, fresh AI/transit/guide screenshots, team & instructor photos, build script |
+
+**Slide deck structure**
+1. **Title** — FlyMate · Smart Flight & Travel Planning Assistant · Topic T-15 · Group 17 · instructor Prof. Tan Ling · team names · live app screenshots
+2. **Course Instructor & our team** — Prof. Tan Ling (谈玲) · Professor, Supervisor of Doctorate Candidates, School of Computer Science and Software, NUIST · four member photo cards in order: **Abrar Abdullah (202353080124)**, **MONDOL DIPTO (202353080143)**, **Mahamud Nadem (202353080023)**, **Sagor Anup Chandra (202353080061)** with each member's individual project role
+3. **Agenda & at-a-glance** — 8-part roadmap + delivered stats (55 APIs · 11 tables · 16 pages/19 routes · 33/33 tests · 34 functional cases · 4/4 defects fixed)
+4. **Problem statement** — fragmented flight search, budget uncertainty, stays/areas afterthought, layover blind spot; Dhaka ↔ Chinese university cities focus
+5. **Our solution** — 6 feature modules (search/compare, trips/budget, booking/payment/changes, AI Travel Assistant, Stay & Explore + layover guide, admin & trust)
+6. **Architecture** — three-tier diagram: React 18 SPA → Express 4 REST API → SQLite 3NF; JWT/bcrypt; request flow
+7. **Database & API** — ER diagram, 11-table 3NF schema details, 55 REST operations by module, swipe/sample endpoints & status codes
+8. **Technology stack** — frontend/backend/database/DevOps + QA cards (React 18.3, Vite 5.4, MUI 6.2, Axios, Router; Node 20, Express 4.21, JWT, bcryptjs 10, Zod, Swagger; SQLite better-sqlite3, SQL DDL/constraints/prepared mappers; Git 52 commits + v1.0-test, Vitest/Supertest)
+9. **Roles & core journey** — Traveler 8-step journey vs Admin control centre; RBAC & ownership; loading/error/empty states
+10. **AI Travel Assistant** — budget + time + date + travelers + interests → flight, stay, areas, budget breakdown, day-by-day itinerary, 1-click Add to My Trips; deterministic local planner notes
+11. **Stay & Explore + transit/layover** — 24 curated cities + fallback; airport transit hotels (day-use/overnight), capsule/lounge, short areas & layover advice; live screenshot
+12. **Live demo storyboard** — 10-minute timed runbook with demo checklist & accounts
+13. **Testing & quality** — 33/33 automated tests (286 assertions), 34/34 functional cases, 16/16 browser flows, avg 3.0 ms search, database integrity, 4 defects found & fixed (P4-01…P4-04)
+14. **Challenges & solutions** — port 5050, smart fallback, round-trip date alignment, dark-mode contrast, planner defects, referential integrity
+15. **Team contribution & Thank You** — member contribution cards with photos, delivery metrics, 52 commits, v1.0-test tag, D-1…D-4 deliverables, Q&A
+- **Backup B1** 55-operation API inventory · **B2** 11-table schema details · **B3** test evidence, defect log & freeze checklist · **B4** Q&A prep, setup/credentials, honest limitations & future work
+
+**Live defense:** 10-minute demo + 5-minute Q&A (English). Run `cd backend && npm run seed` before starting; app at `http://127.0.0.1:5173`, API at `http://localhost:5050`, Swagger at `/api/docs`. See `FlyMate_D4_Demo_Script_and_QA.md` for the timed click-by-click runbook and backup answers.
+
 ## Phase 4 deliverable (D-3 — Test Report)
 
 Status: **Final v1.0 (complete — baseline report)**. *The combined D-3 report records the earlier baseline (28/28 automated tests / 241 assertions, 26 functional cases). After the Phase 4 test cycle and AI/Stay & Explore/transit extensions, the current repository has **33/33 tests / 286 assertions**, **34 functional cases**, **16 browser flows** and **4 defects fixed** — recorded in the four individual PDF-only Phase 4 Testing reports above and in the updated test suites. The D-3 file is kept unchanged as the baseline deliverable.*
@@ -250,3 +284,4 @@ The UI uses a **colourful multi-accent palette matching the training requirement
 - Run the backend and frontend side by side; Vite proxies `/api` requests to port 5050 (`http://127.0.0.1:5173` frontend, `http://localhost:5050` API), so the browser uses a single origin during the demo.
 - Never commit `backend/.env` or database files; `.env.example` documents required variables. GitHub push requires repository-owner authentication / browser upload.
 - Phase 4 froze the code after regression: local tag `v1.0-test` marks the frozen commit; no new features should be added after freeze without re-running the full regression suite (33/33 tests, 34 functional cases, 16 browser flows).
+- **D-4 defense:** use `FlyMate_D4_Presentation_Slides.pptx` (19 slides, speaker notes) and `FlyMate_D4_Presentation_Slides.pdf` preview; follow `FlyMate_D4_Demo_Script_and_QA.md` for the 10-minute demo and 5-minute Q&A; backup slides B1–B4 cover API, schema, test evidence and likely questions. Instructor profile/photo on slide 2 is from `https://faculty.nuist.edu.cn/tanling/zh_CN/index.htm`; team photos supplied by the members. Presentation is in English as required by the course.

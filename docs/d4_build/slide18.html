@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>FlyMate D-4 · Slide B3</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="slide ">
+  <div class="bg-a"></div><div class="bg-b"></div><div class="bg-c"></div>
+  <div class="topbar">
+  <div class="brandmark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#fff"/></svg></div>
+  <div class="brand">FlyMate</div>
+  <div class="tb-right">
+    <div class="tb-tag">D-4 PRESENTATION · TOPIC T-15 · GROUP 17</div>
+    <div class="tb-sub">Software Project Development Training · Nanjing University of Information Science &amp; Technology</div>
+  </div>
+</div>
+  <div class="content">
+<div class="kicker k-blue">BACKUP 3 · TEST EVIDENCE &amp; FREEZE</div>
+<div class="h1 small"><span class="bk-tag">BACKUP</span> How we tested &amp; froze the build</div>
+<div class="bk-cols" style="margin-top:12px">
+  <div class="bk-card">
+    <h3>⚙️ Automated test execution</h3>
+    <div class="codebox">cd backend &amp;&amp; npm test<br><b>✓ tests/unit.test.js</b> (8 tests · 34 assertions)<br><b>✓ tests/api.test.js</b> (25 suites · 252 assertions)<br><b>Test Files 2 passed · Tests 33 passed · 286 assertions</b><br>npm run seed → 4 users · 24 airlines · 86 airports · 500 flights (6 transit) · 3 trips · 1 booking · 5 policies</div>
+    <h3 style="margin-top:12px">🧪 Unit tests UT-01…UT-08</h3>
+    <ul><li><b>UT-01</b> deriveDurationMinutes · 385 min / invalid 0</li><li><b>UT-02</b> isValidPassword (8–72, letter+digit)</li><li><b>UT-03</b> isValidDate / isDateWithinRange</li><li><b>UT-04</b> budget summary + roundMoney 0.1+0.2</li><li><b>UT-05</b> isComparableCurrencies</li><li><b>UT-06</b> normalizeCurrency + mapFlight DTO</li><li><b>UT-07</b> refund fees 0/10/20/30%</li><li><b>UT-08</b> change fee 0/20/35/50 + max 2</li></ul>
+  </div>
+  <div class="bk-card">
+    <h3>🐞 Defect log P4-01…P4-04 (all Fixed &amp; Verified)</h3>
+    <table class="def-table" style="margin-top:2px"><thead><tr><th>ID</th><th>Defect</th><th>Severity</th><th>Status</th></tr></thead><tbody>
+      <tr><td>P4-01</td><td>Transit = destination accepted in travel-guide → fixed 400 INVALID_TRANSIT</td><td><span class="sev major">Major</span></td><td><span class="sev ok">Verified</span></td></tr>
+      <tr><td>P4-02</td><td>Unknown flightId ignored → fixed 404 FLIGHT_NOT_FOUND</td><td><span class="sev major">Major</span></td><td><span class="sev ok">Verified</span></td></tr>
+      <tr><td>P4-03</td><td>EUR fare counted as USD → fixed USD-only planner + 400 UNSUPPORTED_CURRENCY</td><td><span class="sev major">Major</span></td><td><span class="sev ok">Verified</span></td></tr>
+      <tr><td>P4-04</td><td>String loading → invalid disabled prop warning → fixed boolean loading / numeric flightBusy</td><td><span class="sev minor">Minor</span></td><td><span class="sev ok">Verified</span></td></tr>
+    </tbody></table>
+    <h3 style="margin-top:12px">✅ Freeze checklist (Phase 4 DoD)</h3>
+    <ul><li>15+ functional (34) &amp; 5+ unit (8) cases executed · honest results recorded</li><li>P0/P1 bugs closed · 4/4 defects fixed &amp; regression verified · 0 open Critical/Major</li><li>Performance: 20/20 ≤ 2 s · avg 3.0 ms · p95 3.6 ms · max 4.2 ms; DB integrity ok</li><li>README + API notes updated · 4 individual Phase 4 PDF reports generated</li><li>Code frozen · local annotated tag <b>v1.0-test</b> · GitHub sync pending owner action</li></ul>
+  </div>
+</div>
+</div>
+  <div class="footer"><div>FlyMate · T-15 · Group 17 · D-4 Presentation · 23 December 2026</div><div class="right">Backup B3 / 19</div></div>
+</div>
+</body></html>

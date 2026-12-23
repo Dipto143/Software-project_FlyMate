@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>FlyMate D-4 · Slide B4</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="slide ">
+  <div class="bg-a"></div><div class="bg-b"></div><div class="bg-c"></div>
+  <div class="topbar">
+  <div class="brandmark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#fff"/></svg></div>
+  <div class="brand">FlyMate</div>
+  <div class="tb-right">
+    <div class="tb-tag">D-4 PRESENTATION · TOPIC T-15 · GROUP 17</div>
+    <div class="tb-sub">Software Project Development Training · Nanjing University of Information Science &amp; Technology</div>
+  </div>
+</div>
+  <div class="content">
+<div class="kicker k-blue">BACKUP 4 · Q&amp;A PREP · DEMO SETUP &amp; LIMITS</div>
+<div class="h1 small"><span class="bk-tag">BACKUP</span> Likely questions, setup &amp; honest limits</div>
+<div class="bk-cols" style="margin-top:12px">
+  <div class="bk-card">
+    <h3>❓ Likely Q&amp;A — short answers</h3>
+    <div class="qa-item"><div class="qa-q">Why React + Express + SQLite?</div><div class="qa-a">Allowed course stack choices: separated SPA + REST API, zero-config relational SQLite for local defense, JWT/bcrypt security, Swagger contract.</div></div>
+    <div class="qa-item"><div class="qa-q">Is an ORM used?</div><div class="qa-a">No ORM library — we use SQL DDL in schema.sql, parameterised better-sqlite3 statements and explicit mapper functions (mapFlight, mapTrip, mapUser). SQL, FKs, 3NF, indexes and migrations are explicit.</div></div>
+    <div class="qa-item"><div class="qa-q">How does the AI Assistant work without an LLM?</div><div class="qa-a">A deterministic local planner over real FlyMate flight rows + curated city guides: filters USD flights/dates, scores destinations by budget/interest, chooses hotel tier and areas, builds budget + day-by-day itinerary. No external key/API; USD planning estimates only.</div></div>
+    <div class="qa-item"><div class="qa-q">How are auth &amp; ownership enforced?</div><div class="qa-a">bcrypt 10 rounds on register/login; JWT HS256 (8 h) with sub + role; authRequired verifies token and active status; requireRole('admin') + per-resource user_id checks; hashes never returned.</div></div>
+    <div class="qa-item"><div class="qa-q">What is real vs simulated in booking/payment?</div><div class="qa-a">Local booking, payment status, refund and change flows store method labels and TXN/RFD references only — no real payment gateway, card data, money transfer or airline ticket is issued.</div></div>
+    <div class="qa-item" style="margin-bottom:0"><div class="qa-q">Why 55 operations if D-2 says 53?</div><div class="qa-a">D-2 v1.1 documented 53 at Phase 3 sign-off; two AI/guide endpoints and flight transit columns were added afterwards — README and Swagger reflect 55.</div></div>
+  </div>
+  <div class="bk-card">
+    <h3>🚀 Run &amp; demo setup</h3>
+    <div class="codebox">cd FlyMate/backend &amp;&amp; npm install &amp;&amp; npm run seed<br>npm start&nbsp;&nbsp;# API http://localhost:5050<br>cd ../frontend &amp;&amp; npm run dev&nbsp;&nbsp;# app http://127.0.0.1:5173<br>Swagger: http://localhost:5050/api/docs</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px">
+      <div class="qa-item" style="margin:0"><div class="qa-q">Traveler account</div><div class="qa-a">dipto@example.com / Traveler123</div></div>
+      <div class="qa-item" style="margin:0"><div class="qa-q">Admin account</div><div class="qa-a">admin@flymate.com / Admin123!</div></div>
+      <div class="qa-item" style="margin:0"><div class="qa-q">Blocked test account</div><div class="qa-a">blocked@example.com / Traveler123</div></div>
+      <div class="qa-item" style="margin:0"><div class="qa-q">Clean reset</div><div class="qa-a">cd backend &amp;&amp; npm run seed</div></div>
+    </div>
+    <h3 style="margin-top:13px">⚠️ Honest limitations &amp; future work</h3>
+    <ul><li><b>Data:</b> seeded/curated planning data — not live airline/hotel inventory; no FX conversion (USD planning).</li>
+    <li><b>Payments:</b> no real gateway/ticket; no card storage; local status/references only.</li>
+    <li><b>Technical debt:</b> prepared SQL + mappers instead of ORM; SQLite single-file instead of MySQL/PostgreSQL; desktop-first 1280 px layout (mobile-responsive below 960 px not full).</li>
+    <li><b>Next:</b> cloud deployment (optional bonus), mobile PWA polish, accessibility audit, real provider/gateway integration with compliance, password reset/refresh tokens.</li>
+    <li><b>Repository:</b> local commits + <b>v1.0-test</b> tag complete; GitHub push/upload needs owner authentication.</li></ul>
+  </div>
+</div>
+</div>
+  <div class="footer"><div>FlyMate · T-15 · Group 17 · D-4 Presentation · 23 December 2026</div><div class="right">Backup B4 / 19</div></div>
+</div>
+</body></html>

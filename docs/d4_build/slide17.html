@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>FlyMate D-4 · Slide B2</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="slide ">
+  <div class="bg-a"></div><div class="bg-b"></div><div class="bg-c"></div>
+  <div class="topbar">
+  <div class="brandmark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#fff"/></svg></div>
+  <div class="brand">FlyMate</div>
+  <div class="tb-right">
+    <div class="tb-tag">D-4 PRESENTATION · TOPIC T-15 · GROUP 17</div>
+    <div class="tb-sub">Software Project Development Training · Nanjing University of Information Science &amp; Technology</div>
+  </div>
+</div>
+  <div class="content">
+<div class="kicker k-blue">BACKUP 2 · DATABASE SCHEMA</div>
+<div class="h1 small"><span class="bk-tag">BACKUP</span> 11-table SQLite schema in 3NF</div>
+<div class="lead">Primary keys on every table · foreign keys enforced with <b>PRAGMA foreign_keys = ON</b> · CHECK/UNIQUE constraints · 11 indexes · 5 triggers · additive migrations.</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px"><div class="db-tbl-card"><h4>users <span>baseline</span></h4><p>id PK · email UNIQUE · password_hash · role CHECK · status CHECK · created_at</p><p style="color:#7E8FA6;margin-top:3px">Auth, RBAC, profile; owner FK for trips, saved flights, bookings</p></div><div class="db-tbl-card"><h4>airlines <span>baseline</span></h4><p>id PK · code UNIQUE (2–3) · name</p><p style="color:#7E8FA6;margin-top:3px">Catalogue; referenced by flights (RESTRICT)</p></div><div class="db-tbl-card"><h4>airports <span>baseline</span></h4><p>id PK · iata_code UNIQUE (3) · name · city · country · timezone</p><p style="color:#7E8FA6;margin-top:3px">Origin, destination and transit references (RESTRICT)</p></div><div class="db-tbl-card"><h4>flights <span>baseline</span></h4><p>id PK · airline_id / origin / destination / transit_airport_id FKs · flight_no · departure_at · arrival_at · cabin_class CHECK · base_fare ≥ 0 · currency len 3 · layover_minutes · CHECKs: arrival > departure, origin ≠ destination, transit ≠ endpoints · UNIQUE(airline, flight_no, departure_at)</p><p style="color:#7E8FA6;margin-top:3px">Core searchable catalogue (500 seeded; 6 transit)</p></div><div class="db-tbl-card"><h4>trips <span>baseline</span></h4><p>id PK · user_id FK CASCADE · title · destination · start_date · end_date · planned_budget ≥ 0 · currency · CHECK end ≥ start</p><p style="color:#7E8FA6;margin-top:3px">Traveler trip plans</p></div><div class="db-tbl-card"><h4>trip_activities <span>baseline</span></h4><p>id PK · trip_id FK CASCADE · title · activity_date · start_time · location · notes</p><p style="color:#7E8FA6;margin-top:3px">Itinerary items; date inside trip range (trigger)</p></div><div class="db-tbl-card"><h4>expenses <span>baseline</span></h4><p>id PK · trip_id FK CASCADE · category · description · amount ≥ 0 · expense_date</p><p style="color:#7E8FA6;margin-top:3px">Budget tracking; date trigger + summary</p></div><div class="db-tbl-card"><h4>saved_flights <span>baseline</span></h4><p>PK(user_id, flight_id) · user FK CASCADE · flight FK RESTRICT · saved_at</p><p style="color:#7E8FA6;margin-top:3px">Bookmarks; composite key blocks duplicates</p></div><div class="db-tbl-card"><h4>bookings <span>extension</span></h4><p>id PK · booking_ref UNIQUE · user FK CASCADE · flight FK RESTRICT · passenger/passport fields · seats 1–4 · total/currency · status pending/confirmed/cancelled · refund/change fields</p><p style="color:#7E8FA6;margin-top:3px">Booking lifecycle</p></div><div class="db-tbl-card"><h4>payments <span>extension</span></h4><p>id PK · payment_ref UNIQUE · booking FK CASCADE · amount · method CHECK · status paid/failed/refunded · transaction_ref · paid_at</p><p style="color:#7E8FA6;margin-top:3px">Payment attempts and refunds</p></div><div class="db-tbl-card"><h4>policies <span>extension</span></h4><p>id PK · slug UNIQUE · title · summary · content · updated_at</p><p style="color:#7E8FA6;margin-top:3px">5 public policy documents</p></div></div>
+<div class="db-chips" style="margin-top:5px">
+  <span>🗄️ 3NF: atomic columns, no partial/transitive dependencies</span>
+  <span>🔑 CASCADE: user → trips/bookings/saved; trip → activities/expenses</span>
+  <span>🛑 RESTRICT: airline/airport/flight referenced by flight/booking</span>
+  <span>⏱️ 5 triggers: trip date range &amp; activity/expense boundaries</span>
+  <span>⚡ Indexes: route+date, airline, destination, cabin+fare, trips, activities, expenses, saved, bookings, payments</span>
+  <span>✅ PRAGMA integrity_check = ok · foreign_key_check empty</span>
+</div>
+</div>
+  <div class="footer"><div>FlyMate · T-15 · Group 17 · D-4 Presentation · 23 December 2026</div><div class="right">Backup B2 / 19</div></div>
+</div>
+</body></html>
