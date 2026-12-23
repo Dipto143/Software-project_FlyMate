@@ -247,7 +247,7 @@ Status: **Complete** — simple, screenshot-focused final presentation ready.
 3. **Login & Welcome** — real landing/login screenshot; travel-themed landing, welcome popup → login focus, JWT + role-based access
 4. **Home — Main Activities** — home page top screenshot (hero banner, AI Assistant form, quick cards) with the 8 main activities (dashboard, AI Assistant, Search Flights, Saved Flights, My Bookings, Trips & Itinerary, My Profile, Help & Policies)
 5. **AI Travel Assistant** — budget/date/days/interests → flight, hotel, areas, budget breakdown, day plan, transit & layover guidance
-6–16. **Traveler / User Interface screenshots (serial order first)** — Search Flights · Compare Flights · Saved Flights · Trips & Itinerary · Expenses & Budget · Profile & Settings · My Bookings · Book Flight · Payment · Help & Policies · Change Flight
+6–16. **Traveler / User Interface screenshots (grouped in sidebar order)** — Search Flights · Compare Flights · Saved Flights · My Bookings · Book Flight · Payment · Change Flight · Trips & Itinerary · Expenses & Budget · My Profile & Settings · Help & Policies
 17–20. **Admin Panel screenshots (after all user UI slides)** — Admin Dashboard · Manage Flights · Airlines & Airports · Manage Users
 21. **Use Case Diagram (UML)** — system boundary with 3 actors (Visitor, Traveler, Administrator) and 11 use cases (UC-01 to UC-11); UC-02 login unlocks protected use cases; admin-only use cases for flights, catalogue, users and statistics
 22. **System Architecture** — React SPA → Express REST API → SQLite diagram, JWT + bcrypt, 55 REST APIs / Swagger UI
