@@ -2,7 +2,7 @@ import os, json
 
 BASE = "/Users/mac/Downloads/FlyMate"
 BUILD = os.path.join(BASE, "docs/d4_build")
-TOTAL = 25
+TOTAL = 26
 
 PLANE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#fff"/></svg>'
 
@@ -98,6 +98,16 @@ body{font-family:'Helvetica Neue',Helvetica,Arial,-apple-system,sans-serif;color
 .fut-card .fi{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;background:var(--fb,#E8F1FF)}
 .fut-card h3{font-size:17px;font-weight:900;color:#0F2247;margin-top:10px;line-height:1.2}
 .fut-card p{font-size:12.5px;line-height:1.45;color:#5F728B;font-weight:700;margin-top:4px}
+/* ============ live demo video slide ============ */
+.video-card{position:absolute;left:56px;top:180px;width:1032px;height:591px;background:#fff;border:1px solid #D7E3F2;border-radius:20px;padding:12px;box-shadow:0 14px 34px rgba(15,35,70,.12)}
+.video-card img{display:block;width:1008px;height:567px;border-radius:12px;object-fit:cover}
+.video-side{position:absolute;left:1136px;right:56px;top:196px}
+.video-side h1{font-size:38px;line-height:1.08;font-weight:900;letter-spacing:-.7px;color:#0F2247;margin-top:13px}
+.video-side .accent{width:66px;height:5px;border-radius:99px;background:linear-gradient(90deg,#2363EA,#14B7A5);margin:16px 0 18px}
+.video-sub{font-size:15px;line-height:1.5;color:#5B6F88;font-weight:700;margin-bottom:22px}
+.demo-steps{list-style:none;display:flex;flex-direction:column;gap:12px}
+.demo-steps li{display:flex;align-items:center;gap:11px;font-size:16.5px;font-weight:800;color:#1B3A64}
+.demo-steps .n{width:28px;height:28px;border-radius:50%;background:#EAF2FF;color:#1B4BB8;font-size:12.5px;font-weight:900;display:flex;align-items:center;justify-content:center;border:1px solid #CFE0FA;flex-shrink:0}
 '''
 open(os.path.join(BUILD,'style.css'),'w').write(css)
 
@@ -245,8 +255,21 @@ body24=f'''<div class="future-wrap">
  <div class="fut-grid">{fut_html}</div>
 </div>'''
 slides[24]=(page(24,body24),"For future work, we plan to integrate live airline and hotel APIs, add a real payment gateway, deploy on the cloud with CI/CD, build a mobile/PWA version, add an AI chatbot and support multi-currency and languages.")
-# 25 Thank you
-slides[25]=(page(25, f'''{cover_deco}<div class="cover-center"><div class="mark">{big_plane}</div><div class="word"><span>Thank </span><span class="accent-word">You</span></div></div>''', cls='cover thanks', header=False, footer=False),
+# 25 Live Demo video slide
+steps = ["Secure Login","Traveler Home","AI Trip Plan","Search Flights","Trips &amp; Budget","My Bookings"]
+steps_html=''.join(f'<li><span class="n">{i+1}</span>{t}</li>' for i,t in enumerate(steps))
+body25=f'''<div class="video-card"><img src="shots/video_poster.jpg" alt="FlyMate live demo video"></div>
+<div class="video-side">
+  <span class="chip">LIVE DEMO · 30 SECONDS</span>
+  <h1>Live Demo</h1>
+  <div class="accent"></div>
+  <p class="video-sub">Watch the complete traveler flow — from secure login to a full trip plan in 30 seconds.</p>
+  <ul class="demo-steps">{steps_html}</ul>
+</div>'''
+slides[25]=(page(25, body25),
+ "Play the 30-second live demo video embedded on this slide. It shows the real FlyMate app: Welcome popup, secure traveler login, Home page, AI Travel Assistant building a Beijing trip plan, Search Flights results, Trips & Budget with Stay & Explore, My Bookings, and the FlyMate end card.")
+# 26 Thank you
+slides[26]=(page(26, f'''{cover_deco}<div class="cover-center"><div class="mark">{big_plane}</div><div class="word"><span>Thank </span><span class="accent-word">You</span></div></div>''', cls='cover thanks', header=False, footer=False),
  "Thank you for your attention. We are ready for your questions.")
 
 # write html + notes
