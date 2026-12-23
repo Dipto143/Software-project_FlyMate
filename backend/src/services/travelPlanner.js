@@ -26,13 +26,14 @@ function mapAreaScore(area, interests = []) {
 }
 
 function flightsForRoute(db, originCode, destCode, date) {
+  // The AI planner budgets in USD; only USD-priced flights are considered.
   const exact = db.prepare(
-    `${FLIGHT_SELECT} WHERE o.iata_code = ? AND d.iata_code = ? AND substr(f.departure_at, 1, 10) = ?
+    `${FLIGHT_SELECT} WHERE o.iata_code = ? AND d.iata_code = ? AND f.currency = 'USD' AND substr(f.departure_at, 1, 10) = ?
      ORDER BY f.base_fare ASC, (f.transit_airport_id IS NOT NULL) ASC, f.departure_at ASC LIMIT 24`
   ).all(originCode, destCode, date).map(mapFlight);
   if (exact.length) return { flights: exact, adjustedDate: null };
   const near = db.prepare(
-    `${FLIGHT_SELECT} WHERE o.iata_code = ? AND d.iata_code = ? AND ABS(julianday(substr(f.departure_at, 1, 10)) - julianday(?)) <= 7
+    `${FLIGHT_SELECT} WHERE o.iata_code = ? AND d.iata_code = ? AND f.currency = 'USD' AND ABS(julianday(substr(f.departure_at, 1, 10)) - julianday(?)) <= 7
      ORDER BY ABS(julianday(substr(f.departure_at, 1, 10)) - julianday(?)) ASC, f.base_fare ASC LIMIT 24`
   ).all(originCode, destCode, date, date).map(mapFlight);
   if (!near.length) return { flights: [], adjustedDate: null };
@@ -44,7 +45,7 @@ function autoDestinations(db, originCode, date) {
   const run = (d) => db.prepare(
     `SELECT d.iata_code, d.city, d.country, MIN(f.base_fare) AS min_fare, f.currency, COUNT(*) AS flight_count
      FROM flights f JOIN airports o ON o.id = f.origin_airport_id JOIN airports d ON d.id = f.destination_airport_id
-     WHERE o.iata_code = ? AND d.iata_code <> ? AND substr(f.departure_at, 1, 10) = ?
+     WHERE o.iata_code = ? AND d.iata_code <> ? AND f.currency = 'USD' AND substr(f.departure_at, 1, 10) = ?
      GROUP BY d.id, f.currency ORDER BY min_fare ASC LIMIT 40`
   ).all(originCode, originCode, d);
   let rows = run(date);
@@ -52,7 +53,7 @@ function autoDestinations(db, originCode, date) {
   if (!rows.length) {
     const nearest = db.prepare(
       `SELECT substr(f.departure_at, 1, 10) AS date FROM flights f JOIN airports o ON o.id = f.origin_airport_id
-       WHERE o.iata_code = ? AND ABS(julianday(substr(f.departure_at, 1, 10)) - julianday(?)) <= 7
+       WHERE o.iata_code = ? AND f.currency = 'USD' AND ABS(julianday(substr(f.departure_at, 1, 10)) - julianday(?)) <= 7
        GROUP BY substr(f.departure_at, 1, 10)
        ORDER BY ABS(julianday(substr(f.departure_at, 1, 10)) - julianday(?)) ASC LIMIT 1`
     ).get(originCode, date, date);
@@ -98,7 +99,17 @@ export function buildTravelPlan(db, input) {
   let fixedFlight = null;
   if (input.flightId) {
     const fixedRow = db.prepare(`${FLIGHT_SELECT} WHERE f.id = ?`).get(input.flightId);
-    if (fixedRow) fixedFlight = mapFlight(fixedRow);
+    if (!fixedRow) {
+      const err = new Error('Selected flight was not found'); err.status = 404; err.code = 'FLIGHT_NOT_FOUND';
+      err.details = [{ field: 'flightId', message: 'Choose a flight that exists' }]; throw err;
+    }
+    fixedFlight = mapFlight(fixedRow);
+    if (fixedFlight.currency !== 'USD') {
+      const err = new Error('AI Travel Assistant currently plans only USD-priced flights');
+      err.status = 400; err.code = 'UNSUPPORTED_CURRENCY';
+      err.details = [{ field: 'flightId', message: 'Choose a USD flight or a different flight option' }];
+      throw err;
+    }
   }
 
   let destAirport = null;

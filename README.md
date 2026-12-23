@@ -25,7 +25,7 @@ All flight, stay, area and price records are locally seeded/curated planning dat
 - **Frontend:** React 18, Vite, Material UI (MUI 6), React Router, Axios
 - **Backend:** Node.js 20, Express.js 4, JWT (`jsonwebtoken`), bcryptjs, Zod validation, Swagger UI
 - **Database:** SQLite 3 (`better-sqlite3`) with `PRAGMA foreign_keys = ON`, 11 tables in 3NF (8 baseline + bookings/payments + policies), optional flight transit airport + layover minutes (`transit_airport_id`, `layover_minutes`), CHECK constraints, indexes, date-range triggers and additive `ensureMigrations()` upgrades
-- **Testing:** Vitest + Supertest (8 unit tests, 22 API test suites / 30 tests, 275 assertions; 26 functional test cases)
+- **Testing:** Vitest + Supertest (**33/33 tests pass — 8 unit tests + 25 API test suites / 286 assertions**), **34/34 functional test cases**, **16/16 browser E2E flows**, 4 Phase 4 defects fixed & verified
 
 ## Implemented features (final application)
 
@@ -46,7 +46,7 @@ All flight, stay, area and price records are locally seeded/curated planning dat
 - **Welcome To FlyMate popup:** when the sign-in page opens, a colourful animated **“Welcome To FlyMate”** splash card (710 px wide, plane route + progress bar) appears for ~2 seconds, then fades out automatically, smoothly scrolls to the login section and pulses the login card (click / Esc / Enter skips early; `frontend/src/components/WelcomePopup.jsx`).
 - **Dynamic travel-themed landing background:** layered sky gradient, animated colour orbs & sun glow, drifting clouds, floating hot-air balloons, dotted world map, flowing flight-route arcs, moving airplanes along curved paths, pulsing city pins (DAC/PEK/LHR/JFK/SYD), birds, sparkles and a slow-rotating compass rose (`frontend/src/components/TravelBackground.jsx` + CSS animations; respects `prefers-reduced-motion`).
 - **Appearance settings — ☀️ White / 🌙 Dark mode:** compact toggle in the top-right of every top bar (Traveler & Admin app shell, landing page, policies page). Choice is persisted in `localStorage` (`flymate_theme_mode`), applied via `ThemeModeProvider` + `body.theme-dark`, with a full MUI light/dark theme (`createAppTheme(mode)`) and `frontend/src/dark.css` overrides for cards, tables, inputs, menus, dialogs, alerts and hero banners.
-- **API docs:** all **55 REST operations** — 41 baseline + 12 booking/payment/refund/change/policies/deals/calendar extensions + **2 AI Travel Assistant / Stay & Explore operations** — documented in `backend/src/swagger.js` and explorable in Swagger UI at `/api/docs` (D-2 Design Report v1.1 documents the 53 endpoints available at Phase 3 sign-off; the two AI/guide operations were added afterwards). Tests: 30/30 pass. Swagger UI includes Bearer auth for 50 protected operations (5 public: register, login, deals, policies list/detail).
+- **API docs:** all **55 REST operations** — 41 baseline + 12 booking/payment/refund/change/policies/deals/calendar extensions + **2 AI Travel Assistant / Stay & Explore operations** — documented in `backend/src/swagger.js` and explorable in Swagger UI at `/api/docs` (D-2 Design Report v1.1 documents the 53 endpoints available at Phase 3 sign-off; the two AI/guide operations were added afterwards). Tests: **33/33 pass (286 assertions)**. Swagger UI includes Bearer auth for 50 protected operations (5 public: register, login, deals, policies list/detail).
 
 ## Quick start (local demo)
 
@@ -114,7 +114,11 @@ FlyMate/
 ├── docs/OTA_INSPIRED_FEATURES.md # deals, price calendar, policies, refund/change, theme
 ├── FlyMate_D1_SRS.docx/.pdf           # Phase 1 D-1 SRS
 ├── FlyMate_D2_Design_Report.docx/.pdf # Phase 2 D-2 design report
-├── FlyMate_D3_Test_Report.docx/.pdf   # Phase 4 D-3 test report
+├── FlyMate_D3_Test_Report.docx/.pdf   # Phase 4 baseline D-3 test report
+├── Phase4_Testing_Report_Abrar_Abdullah.pdf     # Phase 4 individual testing reports (PDF only)
+├── Phase4_Testing_Report_Mahamud_Nadem.pdf
+├── Phase4_Testing_Report_Sagor_Anup_Chandra.pdf
+├── Phase4_Testing_Report_MONDOL_DIPTO.pdf
 ├── Phase3_Development_Report_Abrar_Abdullah.pdf     # 19-page PDF (editable DOCX also produced)
 ├── Phase3_Development_Report_Mahamud_Nadem.pdf
 ├── Phase3_Development_Report_Sagor_Anup_Chandra.pdf
@@ -151,11 +155,11 @@ Four individual **Phase 3 — Development** reports (Sessions 6–11, 12 hours) 
 
 ```bash
 cd backend
-npm test        # 30/30 tests pass — 8 unit tests (34 assertions) + 22 API suites (241 assertions) = 275 assertions
+npm test        # 33/33 tests pass — 8 unit tests (34 assertions) + 25 API suites (252 assertions) = 286 assertions
 npm run seed    # reset deterministic database (recommended after manual testing)
 ```
 
-Latest API tests include the AI Travel Assistant and Stay/Explore endpoints: destination + transit guide generation (hotels/areas/layover tips), auto-destination planning, fixed-transit-flight re-planning, validation errors (budget below $50, missing flights), and flight `transit` fields in flight listings.
+Latest API tests include the AI Travel Assistant and Stay/Explore endpoints: destination + transit guide generation (hotels/areas/layover tips), auto-destination planning, fixed-transit-flight re-planning, validation errors (budget below $50, missing flights), and flight `transit` fields in flight listings. Phase 4 regression tests additionally cover transit-airport validation (P4-01), unknown `flightId` rejection (P4-02), and non-USD flight handling in the USD planner (P4-03).
 
 Frontend production build:
 
@@ -190,9 +194,41 @@ Status: **v1.1 — updated to match the implemented application at Phase 3 sign-
 | Nine colourful desktop wireframes (1280 × 900) | `wireframes/png/01_landing_login.png` … `09_admin_flights.png` |
 | Editable wireframe sources | `wireframes/src/*.html` |
 
+## Phase 4 Testing & individual testing reports (PDF only)
+
+Phase 4 Testing (Sessions 12–14, 6 hours) verified the final Phase 3 system: a test plan with scope/approach/entry-exit criteria, equivalence/boundary/scenario-based case design, **34 functional test cases (TC-01…TC-34)** in the six-field template, **8 unit tests (UT-01…UT-08, 34 assertions)**, **25 API suites (252 assertions)**, **16 headless-Chrome E2E flows (F01–F16)** for Traveler and Admin, performance and database-integrity checks, honest bug reporting, fixes, regression and code freeze.
+
+| Phase 4 measure | Result |
+| --- | --- |
+| Automated tests | **33 / 33 passed** — 8 unit tests (34 assertions) + 25 API suites (252 assertions) = **286 assertions** |
+| Functional test cases | **34 / 34 passed** after fixes (first cycle 30 pass / 4 fail → 100% after regression); 26 baseline + 8 new AI/Stay/Explore/transit cases |
+| Browser E2E flows | **16 / 16 passed** — Traveler + Admin, light/dark, 1280×900 / 1440×1000, **0 application console errors** |
+| Performance (NFR-04) | 20/20 flight searches ≤ 2 s; average **3.0 ms**, p95 **3.6 ms**, max **4.2 ms** on 500 seeded flights |
+| Database integrity | `PRAGMA integrity_check = ok`; `foreign_key_check` empty; clean deterministic seed (4 users, 24 airlines, 86 airports, 500 flights incl. 6 transit, 3 trips, 1 confirmed booking, 5 policies) |
+| Defects | 4 logged, **4 fixed & Verified** (3 Major API, 1 Minor UI), 0 open Critical/High/Major |
+| Freeze | Regression green; README + reports updated; local annotated tag `v1.0-test`; GitHub push/owner upload pending |
+
+**Phase 4 defects found, fixed and regression-verified**
+
+| ID | Severity | Defect | Fix & verification |
+| --- | --- | --- | --- |
+| P4-01 | Major (API) | `GET /api/travel-guide?destination=PEK&transit=PEK` accepted the destination as its own transit airport (200 duplicate guide) | `routes/assistant.js` rejects transit === destination with 400 `INVALID_TRANSIT`; regression test + TC-30 retest pass |
+| P4-02 | Major (API) | `POST /api/assistant/plan` with an unknown `flightId` silently ignored it and returned a generic plan | `travelPlanner.js` throws 404 `FLIGHT_NOT_FOUND`; regression test + TC-31 retest pass |
+| P4-03 | Major (API) | AI planner treated a non-USD (EUR) flight fare as USD in breakdown/auto-destination ranking | Planner SQL restricted to `currency = 'USD'`; fixed non-USD flight returns 400 `UNSUPPORTED_CURRENCY`; regression test with EUR flight + TC-32 retest pass |
+| P4-04 | Minor (UI) | AI Assistant main-plan loading stored string `'main'` as state → MUI Button received string `disabled`, causing React console warnings | `AIAssistantPanel.jsx` now sets boolean `loading` and numeric `flightBusy`; rebuilt; 16 browser flows pass with 0 console errors |
+
+**Individual Phase 4 Testing reports — PDF only (14 pages each):** each report covers every Phase 4 slide (inputs/activities/DoD, S12–S14 schedule, testing pyramid, test-design methods, six-field functional cases TC-01…TC-34, results summary, unit tests UT-01…UT-08, API testing, bug report/defect log P4-01…P4-04, regression/code-freeze checklist, D-3 checkpoints, evidence screenshots, 6-hour individual work log, reflection and sign-off):
+
+| Member | Student ID | Phase 4 focus | PDF report |
+| --- | --- | --- | --- |
+| Abrar Abdullah | 202353080124 | Test planning, requirements coverage & D-3 review | `Phase4_Testing_Report_Abrar_Abdullah.pdf` |
+| Mahamud Nadem | 202353080023 | Backend API testing, database integrity & defect fixes | `Phase4_Testing_Report_Mahamud_Nadem.pdf` |
+| Sagor Anup Chandra | 202353080061 | Frontend E2E testing, UI validation & defect fix | `Phase4_Testing_Report_Sagor_Anup_Chandra.pdf` |
+| Mondol Dipto | 202353080143 | Test execution, performance, repository & code freeze | `Phase4_Testing_Report_MONDOL_DIPTO.pdf` |
+
 ## Phase 4 deliverable (D-3 — Test Report)
 
-Status: **Final v1.0 (complete — Phase 4 baseline)**. *Current repository test suite has been extended to 30/30 tests / 275 assertions after adding AI Travel Assistant and Stay & Explore coverage; the D-3 report itself records the Phase 4 baseline of 28/28 tests / 241 assertions and 26 functional cases.*
+Status: **Final v1.0 (complete — baseline report)**. *The combined D-3 report records the earlier baseline (28/28 automated tests / 241 assertions, 26 functional cases). After the Phase 4 test cycle and AI/Stay & Explore/transit extensions, the current repository has **33/33 tests / 286 assertions**, **34 functional cases**, **16 browser flows** and **4 defects fixed** — recorded in the four individual PDF-only Phase 4 Testing reports above and in the updated test suites. The D-3 file is kept unchanged as the baseline deliverable.*
 
 | Artifact | File |
 | --- | --- |
@@ -212,4 +248,5 @@ The UI uses a **colourful multi-accent palette matching the training requirement
 - The AI Travel Assistant is a deterministic local planner (budget/time/date/interests rules over FlyMate flight data + curated guides); it requires no external AI key, internet API or third-party service.
 - Default admin, traveler and blocked accounts are created by `npm run seed`; credentials are listed above and shown on the login card for convenience. Re-run `npm run seed` after manual demos to reset the deterministic state.
 - Run the backend and frontend side by side; Vite proxies `/api` requests to port 5050 (`http://127.0.0.1:5173` frontend, `http://localhost:5050` API), so the browser uses a single origin during the demo.
-- Never commit `backend/.env` or database files; `.env.example` documents required variables. GitHub push requires repository-owner authentication.
+- Never commit `backend/.env` or database files; `.env.example` documents required variables. GitHub push requires repository-owner authentication / browser upload.
+- Phase 4 froze the code after regression: local tag `v1.0-test` marks the frozen commit; no new features should be added after freeze without re-running the full regression suite (33/33 tests, 34 functional cases, 16 browser flows).

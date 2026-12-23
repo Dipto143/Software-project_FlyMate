@@ -54,11 +54,10 @@ export default function AIAssistantPanel({ defaultOrigin = 'DAC' }) {
     }));
   };
 
-  const runPlan = async (extra = {}, replace = true) => {
-    const setBusy = extra.flightId ? setFlightBusy : setLoading;
-    const idKey = extra.flightId ? extra.flightId : 'main';
-    setBusy(idKey);
-    if (!extra.flightId) { setError(''); setTripMessage(''); }
+  const runPlan = async (extra = {}) => {
+    const busyKey = extra.flightId;
+    if (busyKey) setFlightBusy(busyKey); else setLoading(true);
+    if (!busyKey) { setError(''); setTripMessage(''); }
     try {
       const payload = {
         origin: form.origin,
@@ -76,12 +75,10 @@ export default function AIAssistantPanel({ defaultOrigin = 'DAC' }) {
       if (extra.flightId) setTripMessage('');
       return data.plan;
     } catch (err) {
-      const msg = getApiError(err, 'Could not build your travel plan');
-      if (extra.flightId) setError(msg);
-      else setError(msg);
+      setError(getApiError(err, 'Could not build your travel plan'));
       return null;
     } finally {
-      setBusy(null);
+      if (busyKey) setFlightBusy(null); else setLoading(false);
     }
   };
 

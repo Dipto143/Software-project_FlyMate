@@ -42,6 +42,9 @@ export function assistantRouter(db) {
       if (transit) {
         const transitAirport = resolveAirport(db, transit);
         if (!transitAirport) throw notFound('Transit airport not found', 'TRANSIT_NOT_FOUND');
+        if (transitAirport.id === airport.id) {
+          throw badRequest('Transit airport must differ from the destination', [{ field: 'transit', message: 'Choose a transit airport different from the destination' }], 'INVALID_TRANSIT');
+        }
         transitGuide = buildTransitGuide(db, transitAirport, layover);
       }
       res.json({ guide, transit: transitGuide });

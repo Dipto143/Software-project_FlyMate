@@ -560,3 +560,43 @@ describe('Phase 3 AI Travel Assistant & stay/explore suggestions', () => {
     expect(mu.transit.layoverMinutes).toBe(125);
   });
 });
+
+describe('Phase 4 testing — AI planner & transit validation defects', () => {
+  it('rejects a transit airport that is the same as the destination (P4-01)', async () => {
+    const res = await request(app).get('/api/travel-guide?destination=PEK&transit=PEK&layover=120').set(auth(demoToken));
+    expect(res.status).toBe(400);
+    expect(res.body.error.code).toBe('INVALID_TRANSIT');
+    const valid = await request(app).get('/api/travel-guide?destination=PEK&transit=PVG&layover=120').set(auth(demoToken));
+    expect(valid.status).toBe(200);
+    expect(valid.body.transit.airportCode).toBe('PVG');
+  });
+
+  it('returns 404 for an unknown flightId instead of silently auto-planning (P4-02)', async () => {
+    const res = await request(app).post('/api/assistant/plan').set(auth(demoToken)).send({ origin: 'DAC', destination: 'PEK', date: '2026-12-28', days: 4, budget: 1500, flightId: 999999 });
+    expect(res.status).toBe(404);
+    expect(res.body.error.code).toBe('FLIGHT_NOT_FOUND');
+  });
+
+  it('keeps AI planner budgets USD-only and rejects non-USD fixed flights (P4-03)', async () => {
+    const airports = db.prepare("SELECT iata_code, id FROM airports WHERE iata_code IN ('DAC','AKL')").all();
+    const ids = Object.fromEntries(airports.map((a) => [a.iata_code, a.id]));
+    const airline = db.prepare("SELECT id FROM airlines WHERE code = 'CA'").get();
+    const created = await request(app).post('/api/admin/flights').set(auth(adminToken)).send({
+      airlineId: airline.id, originAirportId: ids.DAC, destinationAirportId: ids.AKL,
+      flightNumber: 'CA888', departureAt: '2027-02-10T08:00:00.000Z', arrivalAt: '2027-02-10T14:00:00.000Z',
+      cabinClass: 'Economy', baseFare: 100, currency: 'EUR',
+    });
+    expect(created.status).toBe(201);
+    const flightId = created.body.flight.id;
+    try {
+      const fixed = await request(app).post('/api/assistant/plan').set(auth(demoToken)).send({ origin: 'DAC', destination: 'AKL', date: '2027-02-10', days: 3, budget: 1500, flightId });
+      expect(fixed.status).toBe(400);
+      expect(fixed.body.error.code).toBe('UNSUPPORTED_CURRENCY');
+      const route = await request(app).post('/api/assistant/plan').set(auth(demoToken)).send({ origin: 'DAC', destination: 'AKL', date: '2027-02-10', days: 3, budget: 1500 });
+      expect(route.status).toBe(404);
+      expect(route.body.error.code).toBe('NO_FLIGHTS');
+    } finally {
+      await request(app).delete(`/api/admin/flights/${flightId}`).set(auth(adminToken));
+    }
+  });
+});
