@@ -19,32 +19,37 @@ A full-stack smart flight and travel planning assistant.
 
 ## Project overview
 
-FlyMate is a full-stack web application that helps travelers search and compare flight records, save useful flights, plan trips and itineraries, record expenses and track trip budgets. Administrators manage the flight catalogue (flights, airlines, airports), user account status and aggregate statistics. Flight records and fares are sample demonstration data; real ticket purchase and live airline inventory are out of scope.
+FlyMate is a full-stack web application that helps travelers search and compare flight records, save useful flights, plan trips and itineraries, record expenses and track trip budgets, book flights with cabin-based refund/flight-change rules, and explore hotels and interesting areas at their destination. An **AI Travel Assistant** builds a complete budget/time/date-aware trip plan — flight, stay, areas, day-by-day itinerary and layover guidance — that can be saved as a trip in one click. Administrators manage the flight catalogue (flights with optional transit/layover data, airlines, airports), user account status and aggregate statistics.
+
+All flight, stay, area and price records are locally seeded/curated planning data for this course project — not live airline or hotel inventory. Booking/payment is a locally processed extension (no real payment gateway, card data or airline ticket), and AI suggestions/estimates are indicative planning outputs; confirm real rates, visas and availability before any real travel.
 
 ## Technology stack
 
 - **Frontend:** React 18, Vite, Material UI (MUI 6), React Router, Axios
 - **Backend:** Node.js 20, Express.js 4, JWT (`jsonwebtoken`), bcryptjs, Zod validation, Swagger UI
-- **Database:** SQLite 3 (`better-sqlite3`) with `PRAGMA foreign_keys = ON`, 11 tables in 3NF (8 baseline + bookings/payments + policies), CHECK constraints and date-range triggers
-- **Testing:** Vitest + Supertest (8 unit tests, 20 API test suites / 28 tests, 241 assertions; 26 functional test cases)
+- **Database:** SQLite 3 (`better-sqlite3`) with `PRAGMA foreign_keys = ON`, 11 tables in 3NF (8 baseline + bookings/payments + policies), optional flight transit airport + layover minutes (`transit_airport_id`, `layover_minutes`), CHECK constraints, indexes, date-range triggers and additive `ensureMigrations()` upgrades
+- **Testing:** Vitest + Supertest (8 unit tests, 22 API test suites / 30 tests, 275 assertions; 26 functional test cases)
 
-## Implemented features (Phase 3 — working app)
+## Implemented features (final application)
 
 - **Authentication & RBAC:** Traveler registration, login with JWT, logout, password hashing with bcrypt, blocked-account protection, role and ownership checks.
 - **Flight discovery:** **One way / Round trip** toggle (round trip adds return date validation and separate Outbound/Return result tabs); search by origin, destination and date; searchable airport dropdowns + one-click origin/destination swap; 7-day price calendar; filter by airline, cabin class and price; sort; pagination; smart fallback; 2–4 flight side-by-side comparison; save/remove saved flights.
 - **Trip planning:** Trip CRUD with date validation; itinerary activity CRUD within trip dates; expense CRUD with non-negative amounts; automatic budget summary (`remaining = planned − expenses`).
 - **Profile:** View and update own name/email; role and status changes rejected.
-- **Demo booking & mock payment (optional extension):** clearly-labelled demo booking (passenger, 1–4 seats, total = fare × seats), mock checkout (card/bKash/PayPal/bank-transfer), simulated failure/retry, cancel, **cabin-based refund policy** (`RFD-…`), **flight change** (up to 2 changes, same route/currency, $0–$50 fee). No real charge, card data or ticket. Passenger details include **passport number, passport expiry (valid on/after departure) and nationality**, stored with the demo booking and shown in receipts/My Bookings. See `docs/DEMO_BOOKING_PAYMENT.md`.
-- **Modern OTA-inspired features (demo data only — no live third-party API):** **Popular flight deals** strip on landing page, **7-day price calendar** on flight search, **Policy Center** (`/policies`, 5 seeded policies), refund & flight-change policies, and a **colourful blue/teal/green/purple/orange multi-accent theme matching the training requirement deck**. See `docs/OTA_INSPIRED_FEATURES.md`.
+- **Booking, payment, refund & flight change (optional extension):** passenger details including **passport number, passport expiry (valid on/after departure) and nationality**, 1–4 seats, total = base fare × seats, payment methods (Credit/Debit Card, bKash, PayPal, Bank Transfer — stored as payment method labels only; no real card data, OTP or credentials collected), payment attempt history (`TXN-…` reference on success, failed attempt retained for retry), cancellation, **cabin-based refund policy** (`RFD-…` refund reference; First 0%, Business 10%, Premium Economy 20%, Economy 30% fee), and **flight change** (up to 2 per booking, same route/currency, First $0 / Business $20 / Premium Economy $35 / Economy $50 fee). No real charge or airline ticket is issued. See `docs/DEMO_BOOKING_PAYMENT.md`.
+- **OTA-inspired discovery features (locally generated data — no live third-party API):** **Popular flight deals** strip on landing page, **7-day price calendar** on flight search, **Policy Center** (`/policies`, 5 seeded policies: Refund, Flight Change, Baggage, Booking & Payment, Privacy & Security), refund & flight-change rules, and a **colourful blue/teal/green/purple/orange multi-accent theme matching the training requirement deck**. See `docs/OTA_INSPIRED_FEATURES.md`.
 - **Profile photo upload (My Profile):** click the avatar / **Upload photo** button to pick a JPG/PNG/WebP/GIF (up to 3 MB); image is centre-cropped to a 256×256 square, previewed instantly, stored per account in `localStorage` (`flymate_avatar_<userId>`), shown in the profile card and in the top-bar avatar, with Change/Remove options and validation errors.
+- **AI Travel Assistant (Traveler Home top section + sidebar “🤖 AI Assistant” → `/assistant`):** enter origin, optional destination (**Let AI pick destination** chooses an affordable destination from available departures), start date, trip length (1–14 days), budget (USD), travellers (1–4) and interests (*Culture, Food, Nature, Shopping, Nightlife, Family*). The **built-in deterministic planner** (no external AI key or API required) combines live FlyMate flight rows with curated destination guides and cost rules to generate: recommended flight with alternatives to re-plan (including transit flights), **budget breakdown** (flights / stay / food / local transport / entries, within or over-budget progress bar), **AI-picked stay** by budget tier, matching **areas & activities**, **day-by-day itinerary**, and tips. **＋ Add plan to My Trips** saves the trip and all itinerary items as activities in one click. API: `POST /api/assistant/plan` (`{ origin, destination?, date, days, budget, travelers, interests?, flightId? }`), Bearer auth required.
+- **Stay & Explore auto-suggestions (destinations & transit points):** destination guides auto-load for the searched route destination (Flight Search), booking/confirmation, selected trip destination (Trips) and inside AI plans. Curated guides cover major cities (Beijing, Dhaka, Nanjing, Shanghai, Guangzhou, Kunming, Chengdu, Xi'an, Wuhan, Seoul, Tokyo, Bangkok, Singapore, Hong Kong, Kuala Lumpur, Dubai, London, New York, Sydney, Delhi, Doha, Istanbul, Paris, Frankfurt) with a generated fallback for all other airports. Each guide shows **auto-suggested hotels** (tier, area, rating, nightly USD estimate, perks, best-for), **interesting areas & things to do** (type, area, entry cost, duration, best time, why) and local food ideas. On the **Trips** page, **+ Add to itinerary** adds a suggested hotel/area as an activity dated at the trip start. API: `GET /api/travel-guide?destination=PEK&transit=PVG&layover=125` (Bearer auth).
+- **Transit / layover support:** flights carry optional `transit_airport_id` + `layover_minutes` (exposed as `transit: { airport, layoverMinutes }` in `mapFlight`; admin flight create/update also accepts optional `transitAirportId` / `layoverMinutes`). Six seeded connecting flights — **MU564** via PVG, **CA102** via CTU, **MU215** via PVG, **MU2030** via KMG, **CZ8318** via CAN, **MU2824** via PVG — show a **“1 stop · via … · layover”** chip and **🛬 Layover guide →** button in search results. Selecting one (or choosing it in AI plans) automatically adds a **layover guide for the transit city**: airport transit hotels with day-use & overnight estimates, capsule/lounge options, short nearby areas with duration feasibility notes, and advice based on layover length (stay airside on short connections; city visit only on long layovers if visa/entry rules allow).
 - **Traveler Home page (`/home`):** Colourful homepage hero — **"Book Your Travel Assistant"** with airplane + travellers-with-luggage illustration, quick feature cards (search, saved, bookings, trips, expenses, policies) and popular flight deals. Traveler login lands here and **Home** is the first sidebar item.
 - **Administration:** Admin dashboard with the colourful **"Book Your Travel Assistant"** homepage hero (airplane + travellers-with-luggage illustration), statistics overview, quick actions and scope note; flight CRUD with referential delete restrictions; airline and airport CRUD; user listing and block/unblock.
 - **Colourful UI:** gradient hero, gradient primary buttons, violet/blue brand, colour-coded stat and budget cards, pastel badges, role-specific sidebar navigation, loading/empty/error states, dialogs for forms and destructive confirmations.
 - **Profile settings (My Profile → Settings):** preference card with **Language** (English, বাংলা, हिन्दी, 中文, 日本語, العربية), **Country or Region** (10 countries with flag + dial code) and **Currency** (11 currencies with symbols). Saved per account in `localStorage` (`flymate_settings_<userId>`), with unsaved-changes indicator, Reset to defaults, saved-preference summary on the profile card, and dark-mode styling.
-- **Welcome To FlyMate popup:** when the sign-in page opens, a colourful animated **“Welcome To FlyMate”** splash card appears for ~2 seconds with a flying-plane progress bar; it then fades out automatically, smoothly scrolls to the login section and pulses the login card to draw attention (click / Esc / Enter skips it early; `frontend/src/components/WelcomePopup.jsx`).
+- **Welcome To FlyMate popup:** when the sign-in page opens, a colourful animated **“Welcome To FlyMate”** splash card (710 px wide, plane route + progress bar) appears for ~2 seconds, then fades out automatically, smoothly scrolls to the login section and pulses the login card (click / Esc / Enter skips early; `frontend/src/components/WelcomePopup.jsx`).
 - **Dynamic travel-themed landing background:** layered sky gradient, animated colour orbs & sun glow, drifting clouds, floating hot-air balloons, dotted world map, flowing flight-route arcs, moving airplanes along curved paths, pulsing city pins (DAC/PEK/LHR/JFK/SYD), birds, sparkles and a slow-rotating compass rose (`frontend/src/components/TravelBackground.jsx` + CSS animations; respects `prefers-reduced-motion`).
 - **Appearance settings — ☀️ White / 🌙 Dark mode:** compact toggle in the top-right of every top bar (Traveler & Admin app shell, landing page, policies page). Choice is persisted in `localStorage` (`flymate_theme_mode`), applied via `ThemeModeProvider` + `body.theme-dark`, with a full MUI light/dark theme (`createAppTheme(mode)`) and `frontend/src/dark.css` overrides for cards, tables, inputs, menus, dialogs, alerts and hero banners.
-- **API docs:** all 53 REST endpoints (41 baseline + 12 extension endpoints) documented in D-2 Design Report v1.1 and explorable in Swagger UI at `/api/docs`.
+- **API docs:** all **55 REST operations** — 41 baseline + 12 booking/payment/refund/change/policies/deals/calendar extensions + **2 AI Travel Assistant / Stay & Explore operations** — documented in `backend/src/swagger.js` and explorable in Swagger UI at `/api/docs` (D-2 Design Report v1.1 documents the 53 endpoints available at Phase 3 sign-off; the two AI/guide operations were added afterwards). Tests: 30/30 pass. Swagger UI includes Bearer auth for 50 protected operations (5 public: register, login, deals, policies list/detail).
 
 ## Quick start (local demo)
 
@@ -55,7 +60,7 @@ Prerequisites: **Node.js 20+** and npm. No separate database server is required 
 cd backend && npm install && cd ..
 cd frontend && npm install && cd ..
 
-# 2. Create the demo database (4 users, 24 airlines, 86 airports, 500 flights, sample trips, 1 demo booking, 5 policies)
+# 2. Seed/reset the database (4 users, 24 airlines, 86 airports, 500 flights incl. 6 with transit/layover, 3 trips, 4 activities, 6 expenses, 4 saved flights, 1 confirmed booking + payment, 5 policies)
 cd backend && npm run seed && cd ..
 
 # 3. Start backend API (port 5050) and frontend (port 5173) in two terminals
@@ -72,13 +77,13 @@ Or run `./start.sh` from the project root to start both servers (uses `/tmp/node
 | Role | Email | Password |
 | --- | --- | --- |
 | Administrator | `admin@flymate.com` | `Admin123!` |
-| Demo Traveler (MONDOL DIPTO) | `dipto@example.com` | `Traveler123` |
-| Demo Traveler | `mahamud@example.com` | `Traveler123` |
-| Blocked demo account | `blocked@example.com` | `Traveler123` |
+| Traveler (MONDOL DIPTO) | `dipto@example.com` | `Traveler123` |
+| Traveler | `mahamud@example.com` | `Traveler123` |
+| Blocked account (authorisation test) | `blocked@example.com` | `Traveler123` |
 
 - Swagger UI: `http://localhost:5050/api/docs`
 - Health check: `http://localhost:5050/api/health`
-- Frontend routes: `/` landing/auth, `/flights`, `/flights/compare`, `/saved`, `/trips`, `/trips/:id/expenses`, `/profile`; admin routes `/admin`, `/admin/flights`, `/admin/catalogue`, `/admin/users`.
+- Frontend routes: `/` landing/auth (popup → login), `/login`, `/register`, `/policies` (public); `/home`, `/assistant` (**AI Travel Assistant**), `/flights` (one-way/round-trip + Stay & Explore + layover guide), `/flights/compare`, `/saved`, `/bookings`, `/bookings/new`, `/bookings/:id/pay`, `/bookings/:id/change`, `/trips`, `/trips/:id/expenses`, `/profile` (traveler); `/admin`, `/admin/flights`, `/admin/catalogue`, `/admin/users` (admin).
 
 ## Project structure
 
@@ -88,18 +93,18 @@ FlyMate/
 │   ├── src/
 │   │   ├── app.js, server.js, config.js, db.js, seed.js, swagger.js
 │   │   ├── middleware/      # auth, validation, error handling
-│   │   ├── routes/          # auth, profile, catalogue, flights, savedFlights, trips, bookings, policies, admin
-│   │   ├── services/        # budget, flight mapping/query helpers, booking policy (refund/change)
+│   │   ├── routes/          # auth, profile, catalogue, flights, savedFlights, trips, bookings, policies, admin, assistant
+│   │   ├── services/        # flights, budget, bookingPolicy, travelGuide (stays/areas/transit), travelPlanner (AI plan)
 │   │   └── utils/           # errors, validation helpers
 │   ├── tests/               # Vitest unit tests + Supertest API tests
 │   └── .env.example
 ├── frontend/                # React 18 + Vite + MUI SPA
 │   ├── src/
 │   │   ├── api/             # Axios client + interceptors
-│   │   ├── components/      # Layout, ProtectedRoute, UI helpers
-│   │   ├── contexts/        # AuthContext
-│   │   ├── pages/           # Landing, FlightSearch, Compare, SavedFlights, Trips, Expenses, Profile, Bookings, ChangeFlight, Policies, Admin pages
-│   │   ├── utils/           # formatting + constants
+│   │   ├── components/      # Layout, ProtectedRoute, UI helpers, SearchableSelect, AIAssistantPanel, TravelGuidePanel, WelcomePopup, TravelBackground, ThemeModeSwitch
+│   │   ├── contexts/        # AuthContext, ThemeModeContext (persisted white/dark)
+│   │   ├── pages/           # Landing, TravelerHome, Assistant, FlightSearch, Compare, SavedFlights, Trips, Expenses, Profile, Bookings, ChangeFlight, Policies, Admin pages
+│   │   ├── utils/           # formatting helpers, avatar photo storage/crop helpers
 │   │   ├── theme.js, index.css, dark.css   # MUI light/dark theme + dark overrides
 │   └── vite.config.js       # dev proxy /api -> http://localhost:5050
 ├── database/
@@ -113,33 +118,47 @@ FlyMate/
 ├── FlyMate_D1_SRS.docx/.pdf           # Phase 1 D-1 SRS
 ├── FlyMate_D2_Design_Report.docx/.pdf # Phase 2 D-2 design report
 ├── FlyMate_D3_Test_Report.docx/.pdf   # Phase 4 D-3 test report
-├── Phase3_Development_Report_Abrar_Abdullah.docx/.pdf
-├── Phase3_Development_Report_Mahamud_Nadem.docx/.pdf
-├── Phase3_Development_Report_Sagor_Anup_Chandra.docx/.pdf
-├── Phase3_Development_Report_MONDOL_DIPTO.docx/.pdf
+├── Phase3_Development_Report_Abrar_Abdullah.pdf     # 19-page PDF (editable DOCX also produced)
+├── Phase3_Development_Report_Mahamud_Nadem.pdf
+├── Phase3_Development_Report_Sagor_Anup_Chandra.pdf
+├── Phase3_Development_Report_MONDOL_DIPTO.pdf
 ├── Day2_Work_Report_Mondol_Dipto.docx/.pdf
-├── Day2_Work_Report_Abrar_Abdullah.docx/.pdf
+├── Day2_Work_Report_Abrar_Abdullah.pdf
 ├── start.sh
 └── README.md
 ```
 
 ### Phase 3 individual development reports
 
-Four individual **Phase 3 — Development** reports (Sessions 6–11, 12 hours) follow the Phase 3 Development slide deck slide-by-slide: database schema and seed, Express layered architecture, JWT and bcrypt security, CRUD/validation/pagination/search, unified responses and global error handling, React/MUI frontend architecture, Axios integration, forms/loading/error/empty states, end-to-end integration for both roles, and Git checkpoints. Each report is 19 pages (DOCX + PDF) and includes the member's 12-hour work log, deliverables, problems solved, reflection and sign-off:
+Four individual **Phase 3 — Development** reports (Sessions 6–11, 12 hours) follow the Phase 3 Development slide deck slide-by-slide: database schema and seed, Express layered architecture, JWT and bcrypt security, CRUD/validation/pagination/search, unified responses and global error handling, React/MUI frontend architecture, Axios integration, forms/loading/error/empty states, end-to-end integration for both roles, and Git checkpoints. Each report is **19 pages** (PDF deliverable; editable DOCX sources were generated during preparation) and includes the member's 12-hour work log, deliverables, problems solved, reflection and sign-off:
 
 | Member | Student ID | Phase 3 role | Report |
 | --- | --- | --- | --- |
-| Abrar Abdullah | 202353080124 | Requirements, documentation and design review | `Phase3_Development_Report_Abrar_Abdullah.docx/.pdf` |
-| Mahamud Nadem | 202353080023 | Backend REST API and database implementation | `Phase3_Development_Report_Mahamud_Nadem.docx/.pdf` |
-| Sagor Anup Chandra | 202353080061 | Frontend UI/UX and API integration | `Phase3_Development_Report_Sagor_Anup_Chandra.docx/.pdf` |
-| Mondol Dipto | 202353080143 | Testing, repository management, integration & deployment | `Phase3_Development_Report_MONDOL_DIPTO.docx/.pdf` |
+| Abrar Abdullah | 202353080124 | Requirements, documentation and design review | `Phase3_Development_Report_Abrar_Abdullah.pdf` |
+| Mahamud Nadem | 202353080023 | Backend REST API and database implementation | `Phase3_Development_Report_Mahamud_Nadem.pdf` |
+| Sagor Anup Chandra | 202353080061 | Frontend UI/UX and API integration | `Phase3_Development_Report_Sagor_Anup_Chandra.pdf` |
+| Mondol Dipto | 202353080143 | Testing, repository management, integration & deployment | `Phase3_Development_Report_MONDOL_DIPTO.pdf` |
+
+## AI Travel Assistant & transit-aware Stay/Explore API
+
+| Operation | Endpoint | Purpose |
+| --- | --- | --- |
+| Destination/transit guide | `GET /api/travel-guide?destination=PEK&transit=PVG&layover=125` | Auto-suggests hotels, interesting areas and food ideas for a destination (city or IATA code); when `transit` (+ optional `layover` minutes) is supplied, also returns airport transit hotels (day-use & overnight), capsule/lounge options, short nearby areas and layover advice for the transit point. |
+| AI travel plan | `POST /api/assistant/plan` | Body: `{ origin?: "DAC", destination?: "PEK", date: "2026-12-28", days: 5, budget: 1500, travelers: 1, interests?: ["Culture","Food"], flightId?: 3 }`. Omitting `destination` lets the planner pick an affordable destination from available departures; omitting `flightId` selects the cheapest/direct-preferring flight, while passing an alternative flight re-plans around that flight (including its layover guide). Returns recommended flight + alternatives, hotel, selected areas, budget lines/total/remaining, day-by-day itinerary, tips, destination guide and optional transit guide. |
+
+**How the AI plan is calculated:** nights = `days − 1`; rooms = `ceil(travelers / 2)`; flight cost = `baseFare × travelers`; travel style (`Budget` / `Balanced` / `Comfort`) is chosen from the remaining per-person-per-day budget and drives food and local-transport estimates; the best hotel tier that fits the remaining budget is picked (cheapest fallback if over); areas are ranked by interest match (Culture, Food, Nature, Shopping, Nightlife, Family), then entry cost and duration, and selected while they fit the activity budget; total = flights + stay + food + local transport + activities. All outputs are indicative estimates in USD based on seeded/sample flight fares and curated guide data — no external LLM, payment or booking service is called.
+
+**Seed data supporting these features:** 500 flights (including the 6 transit flights above), 24 airlines, 86 airports; guide profiles for 24 major cities plus a generated fallback for every airport; 4 users, 3 trips, 4 activities, 6 expenses, 4 saved flights, 1 confirmed booking with payment (`FM-7K2M9Q`, `TXN-9F2A6C81`) and 5 policies.
 
 ## Testing
 
 ```bash
 cd backend
-npm test        # 8 unit tests + 20 API test suites (28 tests, 241 assertions), all passing
+npm test        # 30/30 tests pass — 8 unit tests (34 assertions) + 22 API suites (241 assertions) = 275 assertions
+npm run seed    # reset deterministic database (recommended after manual testing)
 ```
+
+Latest API tests include the AI Travel Assistant and Stay/Explore endpoints: destination + transit guide generation (hotels/areas/layover tips), auto-destination planning, fixed-transit-flight re-planning, validation errors (budget below $50, missing flights), and flight `transit` fields in flight listings.
 
 Frontend production build:
 
@@ -162,7 +181,7 @@ The SRS contains document control, scope, 3 roles + permission matrix, 14 FR, 9 
 
 ## Phase 2 deliverable (D-2 — System Design)
 
-Status: **v1.1 — updated to match the final implemented application** (11 tables, 53 endpoints, extension ER, passport/mock payment/refund/change/policies/deals/calendar design and final colourful UI).
+Status: **v1.1 — updated to match the implemented application at Phase 3 sign-off** (11 tables, 53 endpoints, extension ER, passport/booking payment/refund/change/policies/deals/calendar design and final colourful UI). *Note: two AI Travel Assistant / Stay & Explore endpoints and flight transit columns were added after this report; current Swagger UI exposes 55 operations and the schema includes optional `transit_airport_id` / `layover_minutes` columns.*
 
 | Artifact | File |
 | --- | --- |
@@ -176,7 +195,7 @@ Status: **v1.1 — updated to match the final implemented application** (11 tabl
 
 ## Phase 4 deliverable (D-3 — Test Report)
 
-Status: **Final v1.0 (complete)**.
+Status: **Final v1.0 (complete — Phase 4 baseline)**. *Current repository test suite has been extended to 30/30 tests / 275 assertions after adding AI Travel Assistant and Stay & Explore coverage; the D-3 report itself records the Phase 4 baseline of 28/28 tests / 241 assertions and 26 functional cases.*
 
 | Artifact | File |
 | --- | --- |
@@ -191,7 +210,10 @@ The UI uses a **colourful multi-accent palette matching the training requirement
 
 ## Notes for the live defense
 
-- Demo flight data is clearly labelled on the landing page, search results and comparison screens.
-- Default admin and traveler accounts are created by `npm run seed`; credentials are listed above and shown on the login card for convenience.
-- Run the backend and frontend side by side; Vite proxies `/api` requests to port 5050, so the browser uses a single origin during the demo.
-- Never commit `backend/.env` or database files; `.env.example` documents required variables.
+- Flight, hotel/area, price and policy records are locally seeded/curated course-project data (not live airline/hotel inventory); airport/hotel/stay names and area suggestions are planning hints with indicative estimates. Confirm real rates, visas and availability before real travel.
+- Booking/payment endpoints store only booking details, payment method labels and status/reference strings (`TXN-…`, `RFD-…`); no real payment gateway, card number, CVV, OTP or bank credential is collected. No airline ticket is issued.
+- The AI Travel Assistant is a deterministic local planner (budget/time/date/interests rules over FlyMate flight data + curated guides); it requires no external AI key, internet API or third-party service.
+- Default admin, traveler and blocked accounts are created by `npm run seed`; credentials are listed above and shown on the login card for convenience. Re-run `npm run seed` after manual demos to reset the deterministic state.
+- Run the backend and frontend side by side; Vite proxies `/api` requests to port 5050 (`http://127.0.0.1:5173` frontend, `http://localhost:5050` API), so the browser uses a single origin during the demo.
+- Never commit `backend/.env` or database files; `.env.example` documents required variables. GitHub push requires repository-owner authentication.
+
