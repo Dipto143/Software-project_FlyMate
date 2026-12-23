@@ -117,6 +117,7 @@ FlyMate/
 ├── FlyMate_D3_Test_Report.docx/.pdf   # Phase 4 baseline D-3 test report
 ├── FlyMate_D4_Presentation_Slides.pptx   # D-4 Presentation — 25 screenshot-focused slides + speaker notes
 ├── FlyMate_D4_Presentation_Slides.pdf    # D-4 PDF preview of all 25 slides
+├── FlyMate_D4_Live_Demo_30s.mp4          # 30-second live app demo video (play at the end of the presentation)
 ├── Phase4_Testing_Report_Abrar_Abdullah.pdf     # Phase 4 individual testing reports (PDF only)
 ├── Phase4_Testing_Report_Mahamud_Nadem.pdf
 ├── Phase4_Testing_Report_Sagor_Anup_Chandra.pdf
@@ -237,6 +238,7 @@ Status: **Complete** — simple, screenshot-focused final presentation ready.
 | Presentation slides (editable PPTX) | `FlyMate_D4_Presentation_Slides.pptx` | **25 slides**, 16:9, English, real website screenshots + short bold points, **speaker notes on every slide** |
 | PDF preview of slides | `FlyMate_D4_Presentation_Slides.pdf` | 25 pages, same slides for quick review/backup |
 | Presentation source | `docs/d4_build/` | HTML/CSS slide source, `notes.json`, `build_slides.py`, screenshots, team & instructor photos |
+| Live demo video (30s) | `FlyMate_D4_Live_Demo_30s.mp4` | 1600×900, 30 fps H.264 MP4 (silent) — actual app flow: Welcome popup → Login → Home → AI trip plan → Search Flights → Trips & Budget → My Bookings → FlyMate end card; play after slide 25 |
 
 **Slide deck structure (25 slides)**
 1. **Cover** — only FlyMate logo + wordmark on a full-bleed blue/teal travel-gradient theme with dashed flight path (inspired by the FlyMate Welcome popup style)
