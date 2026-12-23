@@ -126,7 +126,7 @@
 <rect x="30" y="880" width="1740" height="255" rx="12" fill="#F4F8FF" stroke="#BBD6FF" stroke-width="1.8"/>
 <text x="54" y="918" font-size="22" font-weight="700" fill="#10254F">Extension tables &amp; key rules</text>
 <text x="54" y="948" font-size="16.5" fill="#34455E">• bookings: 1—N per user and per flight; flight deletion restricted while referenced by bookings. booking_ref / refund_ref unique (FM-, RFD-).</text>
-<text x="54" y="972" font-size="16.5" fill="#34455E">• payments: 1—N attempts per booking (failed attempts kept for retry history; paid → refunded on cancellation). Mock/demo checkout only.</text>
+<text x="54" y="972" font-size="16.5" fill="#34455E">• payments: 1—N attempts per booking (failed attempts kept for retry history; paid → refunded on cancellation). Booking payment is optional extension data.</text>
 <text x="54" y="996" font-size="16.5" fill="#34455E">• bookings stores passport_number, passport_expiry (valid on/after departure) and nationality, seats 1–4, cabin-based refund fields,</text>
 <text x="54" y="1020" font-size="16.5" fill="#34455E">  and up to 2 flight changes (change_count, change_fee_total).</text>
 <text x="54" y="1044" font-size="16.5" fill="#34455E">• policies: independent public policy-center content (5 seeded documents: refund, flight change, baggage, booking/payment, privacy).</text>

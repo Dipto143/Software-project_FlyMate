@@ -60,7 +60,7 @@
 
     <rect x="710" y="408" width="480" height="84" rx="8" fill="#ffffff" stroke="#7DA7D9" stroke-width="1.8"/>
     <text x="950" y="435" text-anchor="middle" font-weight="700">Business Services</text>
-    <text x="950" y="461" text-anchor="middle" font-size="16.5">flight search/comparison · budget · mock payment</text>
+    <text x="950" y="461" text-anchor="middle" font-size="16.5">flight search/comparison · budget · bookings &amp; payments</text>
     <text x="950" y="483" text-anchor="middle" font-size="16.5">refund/change policy · catalogue &amp; user controls</text>
 
     <rect x="710" y="510" width="480" height="58" rx="8" fill="#ffffff" stroke="#7DA7D9" stroke-width="1.8"/>
@@ -103,7 +103,7 @@
     <text x="1570" y="608" text-anchor="middle" font-size="17.5">11 tables · foreign keys ON · CHECK constraints · triggers</text>
 
     <rect x="1330" y="640" width="480" height="50" rx="8" fill="#ffffff" stroke="#7FB894" stroke-width="1.8"/>
-    <text x="1570" y="672" text-anchor="middle" font-size="17.5">schema.sql + seed (500 flights, policies, demo booking)</text>
+    <text x="1570" y="672" text-anchor="middle" font-size="17.5">schema.sql + seed (500 flights, policies, booking data)</text>
   </g>
 
   <rect x="1330" y="706" width="480" height="136" rx="8" fill="#E9F5EE" stroke="#7FB894" stroke-width="1.5"/>
@@ -131,7 +131,7 @@
   <!-- Cross-cutting bar -->
   <rect x="60" y="916" width="1780" height="96" rx="10" fill="#EEF2F7" stroke="#9FB3C8" stroke-width="1.8"/>
   <text x="950" y="952" text-anchor="middle" font-size="20" font-weight="700" fill="#1F3864">Cross-cutting concerns</text>
-  <text x="950" y="988" text-anchor="middle" font-size="18" fill="#374151">JWT authentication &amp; RBAC · input validation · consistent HTTP error handling · responsive desktop UI · ≥ 15 functional test cases &amp; ≥ 5 unit tests · Swagger/Postman API testing</text>
+  <text x="950" y="988" text-anchor="middle" font-size="18" fill="#374151">JWT authentication &amp; RBAC · input validation · consistent HTTP error handling · responsive desktop UI · ≥ 26 functional test cases &amp; 28 automated tests · Swagger/Postman API testing</text>
 
   <text x="950" y="1064" text-anchor="middle" font-size="17" fill="#4B5563">Request flow: React page → Axios call with Bearer token → Express middleware (auth, role, ownership, validation) → controller/service → SQLite → JSON response → UI update</text>
 </svg>
