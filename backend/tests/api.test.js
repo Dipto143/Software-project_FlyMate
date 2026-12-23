@@ -502,3 +502,61 @@ describe('TC-26 flight change policy', () => {
     expect(pendingOpts.body.error.code).toBe('CHANGE_NOT_ALLOWED');
   });
 });
+
+describe('Phase 3 AI Travel Assistant & stay/explore suggestions', () => {
+  it('suggests hotels and areas for a destination and for a transit point', async () => {
+    const res = await request(app).get('/api/travel-guide?destination=PEK&transit=PVG&layover=125').set(auth(demoToken));
+    expect(res.status).toBe(200);
+    expect(res.body.guide.city).toBe('Beijing');
+    expect(res.body.guide.hotels.length).toBeGreaterThanOrEqual(4);
+    expect(res.body.guide.areas.some((a) => /Forbidden City/.test(a.name))).toBe(true);
+    expect(res.body.transit.airportCode).toBe('PVG');
+    expect(res.body.transit.layoverMinutes).toBe(125);
+    expect(res.body.transit.hotels.length).toBeGreaterThanOrEqual(3);
+    expect(res.body.transit.areas.length).toBeGreaterThanOrEqual(2);
+    const byCity = await request(app).get('/api/travel-guide?destination=Beijing,%20China').set(auth(demoToken));
+    expect(byCity.status).toBe(200);
+    expect(byCity.body.guide.city).toBe('Beijing');
+    const missing = await request(app).get('/api/travel-guide?destination=ZZZ').set(auth(demoToken));
+    expect(missing.status).toBe(404);
+    const unauth = await request(app).get('/api/travel-guide?destination=PEK');
+    expect(unauth.status).toBe(401);
+  });
+
+  it('plans a trip automatically from budget, date and time, and includes transit guidance when the flight has a layover', async () => {
+    const auto = await request(app).post('/api/assistant/plan').set(auth(demoToken)).send({ origin: 'DAC', date: '2026-12-28', days: 5, budget: 1500, travelers: 1, interests: ['Culture', 'Food'] });
+    expect(auto.status).toBe(200);
+    const p = auto.body.plan;
+    expect(p.destinationSuggested).toBe(true);
+    expect(p.destination.iataCode).toBeTruthy();
+    expect(p.flight.flightNumber).toBeTruthy();
+    expect(p.hotel.name).toBeTruthy();
+    expect(p.selectedAreas.length).toBeGreaterThanOrEqual(2);
+    expect(p.itinerary.length).toBeGreaterThanOrEqual(5);
+    expect(p.itinerary[0].activityDate).toBe(p.startDate);
+    expect(p.costs.estimatedTotal).toBeGreaterThan(0);
+    expect(p.guide.hotels.length).toBeGreaterThanOrEqual(4);
+    expect(p.startDate <= p.endDate).toBe(true);
+
+    const transitFlight = db.prepare("SELECT id FROM flights WHERE flight_number = 'MU564'").get();
+    const fixed = await request(app).post('/api/assistant/plan').set(auth(demoToken)).send({ origin: 'DAC', destination: 'PEK', date: '2026-12-28', days: 4, budget: 1800, travelers: 2, flightId: transitFlight.id });
+    expect(fixed.status).toBe(200);
+    expect(fixed.body.plan.flight.flightNumber).toBe('MU564');
+    expect(fixed.body.plan.flight.transit.airport.iataCode).toBe('PVG');
+    expect(fixed.body.plan.transit.airportCode).toBe('PVG');
+    expect(fixed.body.plan.transit.hotels.length).toBeGreaterThanOrEqual(3);
+    expect(fixed.body.plan.transit.areas.length).toBeGreaterThanOrEqual(2);
+
+    const badBudget = await request(app).post('/api/assistant/plan').set(auth(demoToken)).send({ date: '2026-12-28', budget: 20 });
+    expect(badBudget.status).toBe(400);
+    const noFlights = await request(app).post('/api/assistant/plan').set(auth(demoToken)).send({ origin: 'DAC', destination: 'AKL', date: '2026-12-28', budget: 2000, days: 3 });
+    expect(noFlights.status).toBe(404);
+
+    // Layover flight is exposed by flight APIs
+    const flights = await request(app).get('/api/flights?origin=DAC&destination=PEK&date=2026-12-28').set(auth(demoToken));
+    expect(flights.status).toBe(200);
+    const mu = flights.body.data.find((f) => f.flightNumber === 'MU564');
+    expect(mu.transit.airport.iataCode).toBe('PVG');
+    expect(mu.transit.layoverMinutes).toBe(125);
+  });
+});

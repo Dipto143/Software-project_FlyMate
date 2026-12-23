@@ -91,6 +91,17 @@ export const openApiSpec = {
     ], responses: { '200': { description: 'Daily lowest fares' }, '400': { description: 'Validation error' } } } },
     '/policies': { get: { tags: ['Policies'], summary: 'List policy documents (public)', responses: { '200': { description: 'Policies' } } } },
     '/policies/{slug}': { get: { tags: ['Policies'], summary: 'Get a policy by slug (public)', parameters: [{ name: 'slug', in: 'path', required: true, schema: { type: 'string' }, example: 'refund-policy' }], responses: { '200': { description: 'Policy' }, '404': { description: 'Not found' } } } },
+    '/travel-guide': { get: { tags: ['AI Assistant'], summary: 'Auto-suggested hotels and interesting areas for a destination (optional transit/layover guide)', security: [{ bearerAuth: [] }], parameters: [
+      { name: 'destination', in: 'query', required: true, schema: { type: 'string' }, example: 'PEK' },
+      { name: 'transit', in: 'query', schema: { type: 'string' }, example: 'PVG' },
+      { name: 'layover', in: 'query', schema: { type: 'integer', minimum: 30, maximum: 1440 }, example: 125 },
+    ], responses: { '200': { description: 'Destination guide plus optional transit layover guide' }, '400': { description: 'Validation error' }, '404': { description: 'Destination or transit airport not found' } } } },
+    '/assistant/plan': { post: { tags: ['AI Assistant'], summary: 'AI Travel Assistant — build a budget/time/date-aware plan with flights, stays, areas and layover guidance', security: [{ bearerAuth: [] }], requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['date', 'budget'], properties: {
+      origin: { type: 'string', example: 'DAC' }, destination: { type: 'string', example: 'PEK', description: 'Optional — omit to let AI pick an affordable destination' },
+      date: { type: 'string', example: '2026-12-28' }, days: { type: 'integer', minimum: 1, maximum: 14, default: 5 }, budget: { type: 'number', minimum: 50 },
+      travelers: { type: 'integer', minimum: 1, maximum: 4, default: 1 }, interests: { type: 'array', items: { type: 'string', enum: ['Culture', 'Food', 'Nature', 'Shopping', 'Nightlife', 'Family'] } },
+      flightId: { type: 'integer', description: 'Optional specific flight id to re-plan with its transit/layover guidance' },
+    } } } } }, responses: { '200': { description: 'Generated travel plan: flight, hotel, areas, budget breakdown, day-by-day itinerary, tips and transit guide' }, '400': { description: 'Validation error' }, '404': { description: 'No flights / destination not found' } } } },
     '/bookings': {
       get: { tags: ['Bookings'], summary: 'List own bookings with flight, payment and refund/change info', security: [{ bearerAuth: [] }], responses: { '200': { description: 'Bookings' } } },
       post: { tags: ['Bookings'], summary: 'Create a booking (pending_payment)', security: [{ bearerAuth: [] }], requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['flightId', 'passengerName', 'seats'], properties: { flightId: { type: 'integer' }, passengerName: { type: 'string' }, seats: { type: 'integer', minimum: 1, maximum: 4 } } } } } }, responses: { '201': { description: 'Booking created' }, '400': { description: 'Validation error' }, '404': { description: 'Flight not found' } } },

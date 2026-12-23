@@ -21,6 +21,8 @@ const flightCore = {
   cabinClass: z.enum(CABINS),
   baseFare: z.coerce.number().min(0, 'Base fare must be non-negative'),
   currency: CURRENCY,
+  transitAirportId: z.preprocess(emptyToUndefined, z.coerce.number().int().positive().nullable().optional()),
+  layoverMinutes: z.preprocess(emptyToUndefined, z.coerce.number().int().min(30, 'Layover must be at least 30 minutes').max(1440, 'Layover cannot exceed 24 hours').nullable().optional()),
 };
 const flightCreateSchema = z.object(flightCore).strict();
 const flightUpdateSchema = z.object(flightCore).partial().strict();
@@ -74,12 +76,23 @@ export function adminRouter(db) {
     if (data.originAirportId === data.destinationAirportId) {
       throw badRequest('Origin and destination airports must differ', [{ field: 'destinationAirportId', message: 'Destination must differ from origin' }]);
     }
+    const transitId = data.transitAirportId ?? null;
+    let layover = null;
+    if (transitId != null) {
+      if (transitId === data.originAirportId || transitId === data.destinationAirportId) {
+        throw badRequest('Transit airport must differ from origin and destination', [{ field: 'transitAirportId', message: 'Choose a different transit airport' }]);
+      }
+      const transit = db.prepare('SELECT id FROM airports WHERE id = ?').get(transitId);
+      if (!transit) throw badRequest('Transit airport not found', [{ field: 'transitAirportId', message: 'Referenced transit airport does not exist' }]);
+      if (data.layoverMinutes == null) throw badRequest('Layover minutes are required when a transit airport is selected', [{ field: 'layoverMinutes', message: 'Provide the layover duration' }]);
+      layover = data.layoverMinutes;
+    }
     const dep = new Date(data.departureAt);
     const arr = new Date(data.arrivalAt);
     if (arr.getTime() <= dep.getTime()) {
       throw badRequest('Arrival time must be later than departure time', [{ field: 'arrivalAt', message: 'Arrival must be later than departure' }]);
     }
-    return { ...data, departureAt: dep.toISOString(), arrivalAt: arr.toISOString(), baseFare: roundMoney(data.baseFare) };
+    return { ...data, transitAirportId: transitId, layoverMinutes: layover, departureAt: dep.toISOString(), arrivalAt: arr.toISOString(), baseFare: roundMoney(data.baseFare) };
   };
 
   router.get('/flights', validate({ query: adminFlightQuery }), (req, res, next) => {
@@ -110,9 +123,9 @@ export function adminRouter(db) {
       const data = validateFlightData(req.body);
       try {
         const info = db.prepare(
-          `INSERT INTO flights (airline_id, origin_airport_id, destination_airport_id, flight_number, departure_at, arrival_at, cabin_class, base_fare, currency)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
-        ).run(data.airlineId, data.originAirportId, data.destinationAirportId, data.flightNumber, data.departureAt, data.arrivalAt, data.cabinClass, data.baseFare, data.currency);
+          `INSERT INTO flights (airline_id, origin_airport_id, destination_airport_id, transit_airport_id, layover_minutes, flight_number, departure_at, arrival_at, cabin_class, base_fare, currency)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        ).run(data.airlineId, data.originAirportId, data.destinationAirportId, data.transitAirportId, data.layoverMinutes, data.flightNumber, data.departureAt, data.arrivalAt, data.cabinClass, data.baseFare, data.currency);
         res.status(201).json({ flight: fetchFlightById(db, info.lastInsertRowid) });
       } catch (err) {
         if (err.code === 'SQLITE_CONSTRAINT_UNIQUE') throw conflict('A flight with this airline, flight number and departure time already exists', 'FLIGHT_DUPLICATE');
@@ -129,6 +142,8 @@ export function adminRouter(db) {
         airlineId: req.body.airlineId ?? existing.airline_id,
         originAirportId: req.body.originAirportId ?? existing.origin_airport_id,
         destinationAirportId: req.body.destinationAirportId ?? existing.destination_airport_id,
+        transitAirportId: req.body.transitAirportId !== undefined ? req.body.transitAirportId : (existing.transit_airport_id ?? null),
+        layoverMinutes: req.body.layoverMinutes !== undefined ? req.body.layoverMinutes : (existing.layover_minutes ?? null),
         flightNumber: req.body.flightNumber ?? existing.flight_number,
         departureAt: req.body.departureAt ?? existing.departure_at,
         arrivalAt: req.body.arrivalAt ?? existing.arrival_at,
@@ -139,9 +154,9 @@ export function adminRouter(db) {
       const data = validateFlightData(merged);
       try {
         db.prepare(
-          `UPDATE flights SET airline_id = ?, origin_airport_id = ?, destination_airport_id = ?, flight_number = ?, departure_at = ?, arrival_at = ?, cabin_class = ?, base_fare = ?, currency = ?
+          `UPDATE flights SET airline_id = ?, origin_airport_id = ?, destination_airport_id = ?, transit_airport_id = ?, layover_minutes = ?, flight_number = ?, departure_at = ?, arrival_at = ?, cabin_class = ?, base_fare = ?, currency = ?
            WHERE id = ?`
-        ).run(data.airlineId, data.originAirportId, data.destinationAirportId, data.flightNumber, data.departureAt, data.arrivalAt, data.cabinClass, data.baseFare, data.currency, existing.id);
+        ).run(data.airlineId, data.originAirportId, data.destinationAirportId, data.transitAirportId, data.layoverMinutes, data.flightNumber, data.departureAt, data.arrivalAt, data.cabinClass, data.baseFare, data.currency, existing.id);
         res.json({ flight: fetchFlightById(db, existing.id) });
       } catch (err) {
         if (err.code === 'SQLITE_CONSTRAINT_UNIQUE') throw conflict('A flight with this airline, flight number and departure time already exists', 'FLIGHT_DUPLICATE');
@@ -244,7 +259,7 @@ export function adminRouter(db) {
     try {
       const existing = db.prepare('SELECT id FROM airports WHERE id = ?').get(req.params.id);
       if (!existing) throw notFound('Airport not found', 'AIRPORT_NOT_FOUND');
-      const referenced = db.prepare('SELECT 1 FROM flights WHERE origin_airport_id = ? OR destination_airport_id = ? LIMIT 1').get(existing.id, existing.id);
+      const referenced = db.prepare('SELECT 1 FROM flights WHERE origin_airport_id = ? OR destination_airport_id = ? OR transit_airport_id = ? LIMIT 1').get(existing.id, existing.id, existing.id);
       if (referenced) throw conflict('Airport is referenced by flights and cannot be deleted', 'AIRPORT_REFERENCED');
       db.prepare('DELETE FROM airports WHERE id = ?').run(existing.id);
       res.status(204).end();

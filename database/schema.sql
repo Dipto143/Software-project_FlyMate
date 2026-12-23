@@ -42,6 +42,8 @@ CREATE TABLE IF NOT EXISTS flights (
   airline_id           INTEGER NOT NULL REFERENCES airlines(id) ON DELETE RESTRICT ON UPDATE CASCADE,
   origin_airport_id    INTEGER NOT NULL REFERENCES airports(id) ON DELETE RESTRICT ON UPDATE CASCADE,
   destination_airport_id INTEGER NOT NULL REFERENCES airports(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+  transit_airport_id   INTEGER REFERENCES airports(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+  layover_minutes      INTEGER CHECK (layover_minutes IS NULL OR layover_minutes BETWEEN 30 AND 1440),
   flight_number        TEXT    NOT NULL CHECK (length(trim(flight_number)) BETWEEN 2 AND 12),
   departure_at         TEXT    NOT NULL CHECK (departure_at GLOB '????-??-??T??:??*'),
   arrival_at           TEXT    NOT NULL CHECK (arrival_at GLOB '????-??-??T??:??*'),
@@ -51,6 +53,8 @@ CREATE TABLE IF NOT EXISTS flights (
   currency             TEXT    NOT NULL DEFAULT 'USD' CHECK (length(currency) = 3),
   CHECK (origin_airport_id <> destination_airport_id),
   CHECK (arrival_at > departure_at),
+  CHECK (transit_airport_id IS NULL OR (transit_airport_id <> origin_airport_id AND transit_airport_id <> destination_airport_id)),
+  CHECK ((transit_airport_id IS NULL AND layover_minutes IS NULL) OR (transit_airport_id IS NOT NULL AND layover_minutes IS NOT NULL)),
   UNIQUE (airline_id, flight_number, departure_at)
 );
 

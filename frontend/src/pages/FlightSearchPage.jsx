@@ -7,6 +7,7 @@ import {
 import api, { getApiError } from '../api/client.js';
 import { PageHeader, LoadingBox, EmptyState } from '../components/UI.jsx';
 import AirportAutocomplete from '../components/SearchableSelect.jsx';
+import TravelGuidePanel from '../components/TravelGuidePanel.jsx';
 import { CABIN_CLASSES, formatCurrency, formatDate, formatDuration, formatTime } from '../utils/format.js';
 
 const DEFAULT_FORM = {
@@ -59,12 +60,16 @@ export default function FlightSearchPage() {
   const [selectedIds, setSelectedIds] = useState([]);
   const [savingId, setSavingId] = useState(null);
   const [calendar, setCalendar] = useState([]);
+  const [selectedTransitId, setSelectedTransitId] = useState(null);
 
   const isRound = tripType === 'round_trip';
   const displayResults = isRound && activeLeg === 'return' ? returnResults : results;
   const displayPagination = isRound && activeLeg === 'return' ? returnPagination : pagination;
   const activeNotice = notices[isRound ? activeLeg : 'outbound'];
   const nights = isRound ? nightsBetween(form.date, form.returnDate) : 0;
+  const transitFlights = displayResults.filter((f) => f.transit);
+  const activeTransitFlight = transitFlights.find((f) => f.id === selectedTransitId) || transitFlights[0] || null;
+  const guideDestination = isRound && activeLeg === 'return' ? form.origin : form.destination;
 
   const buildFlightParams = (criteria, page, keys) => {
     const params = { page, limit: 10, sort: criteria.sort || 'departure_asc' };
@@ -530,7 +535,26 @@ export default function FlightSearchPage() {
                         <Typography sx={{ fontSize: 13, fontWeight: 800, color: '#10254F' }}>{f.airline.name}</Typography>
                         <Typography sx={{ fontSize: 11.5, color: '#586B86' }}>{f.flightNumber}</Typography>
                       </TableCell>
-                      <TableCell sx={{ fontWeight: 600 }}>{f.origin.iataCode} → {f.destination.iataCode}</TableCell>
+                      <TableCell sx={{ fontWeight: 600 }}>
+                        {f.origin.iataCode} → {f.destination.iataCode}
+                        {f.transit && (
+                          <Box sx={{ mt: 0.5 }}>
+                            <Chip
+                              label={`1 stop · via ${f.transit.airport.iataCode} · ${Math.floor(f.transit.layoverMinutes / 60)}h ${f.transit.layoverMinutes % 60}m`}
+                              size="small"
+                              sx={{ bgcolor: '#FFF0DC', color: '#A15C07', fontWeight: 800, fontSize: 10, height: 20 }}
+                            />
+                            <Button
+                              size="small"
+                              variant="text"
+                              onClick={() => { setSelectedTransitId(f.id); window.setTimeout(() => document.getElementById('stay-explore')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); }}
+                              sx={{ display: 'block', minHeight: 0, p: 0, mt: 0.2, fontSize: 10.5, fontWeight: 800, textTransform: 'none' }}
+                            >
+                              🛬 Layover guide →
+                            </Button>
+                          </Box>
+                        )}
+                      </TableCell>
                       <TableCell>
                         <Typography sx={{ fontSize: 12.5, fontWeight: 700 }}>{formatTime(f.departureAt)}</Typography>
                         <Typography sx={{ fontSize: 11, color: '#586B86' }}>{formatDate(f.departureAt)}</Typography>
@@ -560,6 +584,15 @@ export default function FlightSearchPage() {
           </TableContainer>
         )}
       </Card>
+
+      <Box id="stay-explore" sx={{ mt: 2.4, scrollMarginTop: 80 }}>
+        <TravelGuidePanel
+          destination={guideDestination}
+          transit={activeTransitFlight?.transit?.airport?.iataCode}
+          layover={activeTransitFlight?.transit?.layoverMinutes}
+          title="Stay & Explore — auto suggestions"
+        />
+      </Box>
 
       {!loading && displayResults.length > 0 && (
         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5, justifyContent: 'space-between', alignItems: 'center', mt: 2 }}>

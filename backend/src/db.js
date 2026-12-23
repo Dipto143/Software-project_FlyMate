@@ -25,6 +25,10 @@ export function ensureMigrations(db) {
   for (const [name, ddl] of additions) {
     if (!bookingCols.has(name)) db.exec(`ALTER TABLE bookings ADD COLUMN ${name} ${ddl}`);
   }
+  // Optional transit / layover support for connecting flights.
+  const flightCols = new Set(db.prepare('PRAGMA table_info(flights)').all().map((c) => c.name));
+  if (!flightCols.has('transit_airport_id')) db.exec('ALTER TABLE flights ADD COLUMN transit_airport_id INTEGER REFERENCES airports(id)');
+  if (!flightCols.has('layover_minutes')) db.exec('ALTER TABLE flights ADD COLUMN layover_minutes INTEGER');
   return db;
 }
 

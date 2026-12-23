@@ -238,17 +238,17 @@ export function seedDatabase(db) {
   for (const [code, name, city, country, tz] of AIRPORTS) airportIds[code] = airportStmt.run(code, name, city, country, tz).lastInsertRowid;
 
   const flightStmt = db.prepare(
-    `INSERT INTO flights (airline_id, origin_airport_id, destination_airport_id, flight_number, departure_at, arrival_at, cabin_class, base_fare, currency)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    `INSERT INTO flights (airline_id, origin_airport_id, destination_airport_id, transit_airport_id, layover_minutes, flight_number, departure_at, arrival_at, cabin_class, base_fare, currency)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
   );
 
   // Specific demo flights matching the wireframes/demo scenarios
   const featured = [
     ['CA', 'DAC', 'PEK', 'CA106', '2026-12-28', 9 * 60 + 20, 385, 'Economy', 680.0],
     ['CZ', 'DAC', 'PEK', 'CZ392', '2026-12-28', 10 * 60 + 10, 440, 'Economy', 645.0],
-    ['MU', 'DAC', 'PEK', 'MU564', '2026-12-28', 13 * 60 + 5, 435, 'Economy', 712.5],
+    ['MU', 'DAC', 'PEK', 'MU564', '2026-12-28', 13 * 60 + 5, 560, 'Economy', 712.5, 'PVG', 125],
     ['BG', 'DAC', 'PEK', 'BG087', '2026-12-28', 15 * 60 + 40, 445, 'Business', 1140.0],
-    ['CA', 'DAC', 'PEK', 'CA102', '2026-12-28', 19 * 60 + 30, 385, 'Economy', 698.0],
+    ['CA', 'DAC', 'PEK', 'CA102', '2026-12-28', 19 * 60 + 30, 505, 'Economy', 698.0, 'CTU', 110],
     ['SQ', 'DAC', 'SIN', 'SQ447', '2027-01-03', 23 * 60 + 55, 265, 'Economy', 420.0],
     ['EK', 'DAC', 'DXB', 'EK585', '2027-01-12', 20 * 60 + 15, 340, 'Business', 890.0],
     ['CA', 'PEK', 'DAC', 'CA105', '2027-01-05', 10 * 60 + 0, 390, 'Economy', 665.0],
@@ -262,10 +262,10 @@ export function seedDatabase(db) {
     ['CZ', 'DAC', 'CAN', 'CZ612', '2026-12-28', 11 * 60 + 5, 350, 'Economy', 560.0],
     ['CA', 'DAC', 'CAN', 'CA1531', '2026-12-28', 16 * 60 + 20, 370, 'Economy', 590.0],
     ['CA', 'DAC', 'CTU', 'CA430', '2026-12-28', 10 * 60 + 15, 320, 'Economy', 540.0],
-    ['MU', 'DAC', 'XIY', 'MU2030', '2026-12-28', 12 * 60 + 40, 330, 'Economy', 520.0],
+    ['MU', 'DAC', 'XIY', 'MU2030', '2026-12-28', 12 * 60 + 40, 420, 'Economy', 520.0, 'KMG', 100],
     ['MU', 'DAC', 'KMG', 'MU5708', '2026-12-28', 14 * 60 + 0, 310, 'Economy', 545.0],
     ['CA', 'DAC', 'HGH', 'CA715', '2026-12-28', 9 * 60 + 50, 340, 'Economy', 565.0],
-    ['CZ', 'DAC', 'WUH', 'CZ8318', '2026-12-28', 15 * 60 + 10, 325, 'Economy', 550.0],
+    ['CZ', 'DAC', 'WUH', 'CZ8318', '2026-12-28', 15 * 60 + 10, 455, 'Economy', 550.0, 'CAN', 130],
     ['CX', 'DAC', 'HKG', 'CX912', '2026-12-28', 8 * 60 + 55, 245, 'Economy', 480.0],
     ['KE', 'DAC', 'ICN', 'KE654', '2026-12-28', 11 * 60 + 30, 390, 'Economy', 620.0],
     ['JL', 'DAC', 'NRT', 'JL732', '2026-12-28', 23 * 60 + 10, 410, 'Economy', 780.0],
@@ -277,19 +277,20 @@ export function seedDatabase(db) {
     // Beijing -> Dhaka return flights on the same demo date (Air China Economy under $645)
     ['CA', 'PEK', 'DAC', 'CA109', '2026-12-28', 8 * 60 + 40, 390, 'Economy', 610.0],
     ['CA', 'PEK', 'DAC', 'CA111', '2026-12-28', 14 * 60 + 20, 395, 'Economy', 635.0],
-    ['MU', 'PEK', 'DAC', 'MU215', '2026-12-28', 10 * 60 + 30, 420, 'Economy', 560.0],
+    ['MU', 'PEK', 'DAC', 'MU215', '2026-12-28', 10 * 60 + 30, 540, 'Economy', 560.0, 'PVG', 130],
     ['CZ', 'PEK', 'DAC', 'CZ371', '2026-12-28', 13 * 60 + 15, 430, 'Economy', 585.0],
     ['CA', 'PEK', 'DAC', 'CA113', '2026-12-29', 9 * 60 + 10, 390, 'Economy', 620.0],
     ['CA', 'PEK', 'DAC', 'CA115', '2026-12-30', 16 * 60 + 5, 395, 'Economy', 640.0],
     // Nanjing -> Dhaka return flights for same-date swap searches
     ['CA', 'NKG', 'DAC', 'CA712', '2026-12-28', 11 * 60 + 15, 490, 'Economy', 615.0],
-    ['MU', 'NKG', 'DAC', 'MU2824', '2026-12-28', 13 * 60 + 40, 495, 'Economy', 590.0],
+    ['MU', 'NKG', 'DAC', 'MU2824', '2026-12-28', 13 * 60 + 40, 600, 'Economy', 590.0, 'PVG', 120],
     ['CZ', 'NKG', 'DAC', 'CZ6518', '2026-12-28', 15 * 60 + 30, 500, 'Economy', 630.0],
     ['CA', 'NKG', 'DAC', 'CA714', '2026-12-29', 10 * 60 + 50, 490, 'Economy', 625.0],
   ];
   const flightIds = {};
-  for (const [airline, origin, dest, number, date, depMin, durationMin, cabin, fare] of featured) {
-    const info = flightStmt.run(airlineIds[airline], airportIds[origin], airportIds[dest], number, isoAt(date, depMin), isoAt(date, depMin + durationMin), cabin, fare, 'USD');
+  for (const [airline, origin, dest, number, date, depMin, durationMin, cabin, fare, transitCode, layoverMin] of featured) {
+    const transitId = transitCode ? airportIds[transitCode] : null;
+    const info = flightStmt.run(airlineIds[airline], airportIds[origin], airportIds[dest], transitId ?? null, transitId ? layoverMin : null, number, isoAt(date, depMin), isoAt(date, depMin + durationMin), cabin, fare, 'USD');
     flightIds[number] = info.lastInsertRowid;
   }
 
@@ -325,7 +326,7 @@ export function seedDatabase(db) {
     if (cabin === 'First') fare *= 3.8;
     if (cabin === 'Premium Economy') fare *= 1.45;
     fare = Math.round(fare * 100) / 100;
-    const info = flightStmt.run(airlineIds[airline], airportIds[origin], airportIds[dest], flightNumber, isoAt(date, depMin), isoAt(date, depMin + durationMin), cabin, fare, 'USD');
+    const info = flightStmt.run(airlineIds[airline], airportIds[origin], airportIds[dest], null, null, flightNumber, isoAt(date, depMin), isoAt(date, depMin + durationMin), cabin, fare, 'USD');
     used.add(key);
     flightIds[`gen-${info.lastInsertRowid}`] = info.lastInsertRowid;
   }

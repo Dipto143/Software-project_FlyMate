@@ -2,13 +2,16 @@ import { deriveDurationMinutes } from '../utils/validation.js';
 
 export const FLIGHT_SELECT = `
   SELECT f.id, f.flight_number, f.departure_at, f.arrival_at, f.cabin_class, f.base_fare, f.currency,
+         f.transit_airport_id, f.layover_minutes,
          al.id AS airline_id, al.code AS airline_code, al.name AS airline_name,
          o.id AS origin_id, o.iata_code AS origin_iata, o.name AS origin_name, o.city AS origin_city, o.country AS origin_country,
-         d.id AS destination_id, d.iata_code AS destination_iata, d.name AS destination_name, d.city AS destination_city, d.country AS destination_country
+         d.id AS destination_id, d.iata_code AS destination_iata, d.name AS destination_name, d.city AS destination_city, d.country AS destination_country,
+         t.id AS transit_id, t.iata_code AS transit_iata, t.name AS transit_name, t.city AS transit_city, t.country AS transit_country
   FROM flights f
   JOIN airlines al ON al.id = f.airline_id
   JOIN airports o ON o.id = f.origin_airport_id
   JOIN airports d ON d.id = f.destination_airport_id
+  LEFT JOIN airports t ON t.id = f.transit_airport_id
 `;
 
 export function mapFlight(row) {
@@ -24,6 +27,10 @@ export function mapFlight(row) {
     cabinClass: row.cabin_class,
     baseFare: Number(row.base_fare),
     currency: row.currency,
+    transit: row.transit_airport_id ? {
+      airport: { id: row.transit_id, iataCode: row.transit_iata, name: row.transit_name, city: row.transit_city, country: row.transit_country },
+      layoverMinutes: row.layover_minutes,
+    } : null,
   };
 }
 

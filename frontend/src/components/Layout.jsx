@@ -10,6 +10,7 @@ import { AVATAR_EVENT, getAvatar } from '../utils/avatar.js';
 
 const TRAVELER_NAV = [
   { to: '/home', label: 'Home', icon: '🏠', end: true },
+  { to: '/assistant', label: 'AI Assistant', icon: '🤖' },
   { to: '/flights', label: 'Search Flights', icon: '✈️' },
   { to: '/saved', label: 'Saved Flights', icon: '🔖' },
   { to: '/bookings', label: 'My Bookings', icon: '🎫' },

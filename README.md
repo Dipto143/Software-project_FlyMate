@@ -23,7 +23,7 @@ FlyMate is a full-stack web application that helps travelers search and compare 
 - **Frontend:** React 18, Vite, Material UI (MUI 6), React Router, Axios
 - **Backend:** Node.js 20, Express.js 4, JWT (`jsonwebtoken`), bcryptjs, Zod validation, Swagger UI
 - **Database:** SQLite 3 (`better-sqlite3`) with `PRAGMA foreign_keys = ON`, 11 tables in 3NF (8 baseline + bookings/payments + policies), CHECK constraints and date-range triggers
-- **Testing:** Vitest + Supertest (8 unit tests, 20 API test suites / 28 tests, 241 assertions; 26 functional test cases)
+- **Testing:** Vitest + Supertest (8 unit tests, 22 API test suites / 30 tests, 275 assertions; 26 functional test cases)
 
 ## Implemented features (Phase 3 — working app)
 
@@ -34,6 +34,9 @@ FlyMate is a full-stack web application that helps travelers search and compare 
 - **Demo booking & mock payment (optional extension):** clearly-labelled demo booking (passenger, 1–4 seats, total = fare × seats), mock checkout (card/bKash/PayPal/bank-transfer), simulated failure/retry, cancel, **cabin-based refund policy** (`RFD-…`), **flight change** (up to 2 changes, same route/currency, $0–$50 fee). No real charge, card data or ticket. Passenger details include **passport number, passport expiry (valid on/after departure) and nationality**, stored with the demo booking and shown in receipts/My Bookings. See `docs/DEMO_BOOKING_PAYMENT.md`.
 - **Modern OTA-inspired features (demo data only — no live third-party API):** **Popular flight deals** strip on landing page, **7-day price calendar** on flight search, **Policy Center** (`/policies`, 5 seeded policies), refund & flight-change policies, and a **colourful blue/teal/green/purple/orange multi-accent theme matching the training requirement deck**. See `docs/OTA_INSPIRED_FEATURES.md`.
 - **Profile photo upload (My Profile):** click the avatar / **Upload photo** button to pick a JPG/PNG/WebP/GIF (up to 3 MB); image is centre-cropped to a 256×256 square, previewed instantly, stored per account in `localStorage` (`flymate_avatar_<userId>`), shown in the profile card and in the top-bar avatar, with Change/Remove options and validation errors.
+- **AI Travel Assistant (`/home` top section + `/ai-assistant` nav → `/assistant`):** enter origin, optional destination (or let AI pick an affordable destination), start date, trip length (days), budget (USD), travellers and interests — the built-in planner combines real FlyMate flight data with curated stays, areas and cost estimates to generate a flight recommendation (with alternatives to re-plan), budget breakdown (flights/stay/food/local transport/activities, within or over budget), hotel pick, day-by-day itinerary and tips. One click saves the whole plan as a trip with itinerary activities in **My Trips**.
+- **Stay & Explore auto-suggestions:** destination guides auto-load for the searched route destination (Flight Search), destination summary (Booking/confirmation), selected trip destination (Trips), and inside AI plans. Each guide shows auto-suggested hotels (tier, area, rating, nightly rate, perks), interesting nearby areas/attractions (type, area, entry cost, duration, best time, why) and local food ideas, with **+ Add to itinerary** actions on the Trips page.
+- **Transit/layover support:** flights can carry an optional transit airport + layover duration (`transit_airport_id`, `layover_minutes` on `flights`; included in `mapFlight` as `transit`). Seeded connecting flights (e.g. MU564 via PVG, CA102 via CTU, MU215 via PVG, MU2030 via KMG, CZ8318 via CAN, MU2824 via PVG) show a “1 stop · via …” chip and **Layover guide** button in search results. When selected, the same hotel/interesting-area suggestions are generated for the transit city (airport transit hotels with day-use starting prices, short nearby areas and layover time/visa advice) alongside destination suggestions. Public API: `GET /api/travel-guide?destination=&transit=&layover=`; AI planner: `POST /api/assistant/plan`.
 - **Traveler Home page (`/home`):** Colourful homepage hero — **"Book Your Travel Assistant"** with airplane + travellers-with-luggage illustration, quick feature cards (search, saved, bookings, trips, expenses, policies) and popular flight deals. Traveler login lands here and **Home** is the first sidebar item.
 - **Administration:** Admin dashboard with the colourful **"Book Your Travel Assistant"** homepage hero (airplane + travellers-with-luggage illustration), statistics overview, quick actions and scope note; flight CRUD with referential delete restrictions; airline and airport CRUD; user listing and block/unblock.
 - **Colourful UI:** gradient hero, gradient primary buttons, violet/blue brand, colour-coded stat and budget cards, pastel badges, role-specific sidebar navigation, loading/empty/error states, dialogs for forms and destructive confirmations.
@@ -41,7 +44,7 @@ FlyMate is a full-stack web application that helps travelers search and compare 
 - **Welcome To FlyMate popup:** when the sign-in page opens, a colourful animated **“Welcome To FlyMate”** splash card appears for ~2 seconds with a flying-plane progress bar; it then fades out automatically, smoothly scrolls to the login section and pulses the login card to draw attention (click / Esc / Enter skips it early; `frontend/src/components/WelcomePopup.jsx`).
 - **Dynamic travel-themed landing background:** layered sky gradient, animated colour orbs & sun glow, drifting clouds, floating hot-air balloons, dotted world map, flowing flight-route arcs, moving airplanes along curved paths, pulsing city pins (DAC/PEK/LHR/JFK/SYD), birds, sparkles and a slow-rotating compass rose (`frontend/src/components/TravelBackground.jsx` + CSS animations; respects `prefers-reduced-motion`).
 - **Appearance settings — ☀️ White / 🌙 Dark mode:** compact toggle in the top-right of every top bar (Traveler & Admin app shell, landing page, policies page). Choice is persisted in `localStorage` (`flymate_theme_mode`), applied via `ThemeModeProvider` + `body.theme-dark`, with a full MUI light/dark theme (`createAppTheme(mode)`) and `frontend/src/dark.css` overrides for cards, tables, inputs, menus, dialogs, alerts and hero banners.
-- **API docs:** all 53 REST endpoints (41 baseline + 12 extension endpoints) documented in D-2 Design Report v1.1 and explorable in Swagger UI at `/api/docs`.
+- **API docs:** all 55 REST endpoints (41 baseline + 12 extension endpoints + 2 AI Travel Assistant / Stay & Explore endpoints) documented in D-2 Design Report v1.1 / Swagger and explorable in Swagger UI at `/api/docs`.
 
 ## Quick start (local demo)
 
@@ -135,7 +138,7 @@ Four individual **Phase 3 — Development** reports (Sessions 6–11, 12 hours) 
 
 ```bash
 cd backend
-npm test        # 8 unit tests + 20 API test suites (28 tests, 241 assertions), all passing
+npm test        # 8 unit tests + 22 API test suites (30 tests, 275 assertions), all passing
 ```
 
 Frontend production build:

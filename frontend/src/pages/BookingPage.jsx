@@ -7,6 +7,7 @@ import {
 import api, { getApiError } from '../api/client.js';
 import { useAuth } from '../contexts/AuthContext.jsx';
 import { PageHeader, LoadingBox, ConfirmDialog } from '../components/UI.jsx';
+import TravelGuidePanel from '../components/TravelGuidePanel.jsx';
 import { formatCurrency, formatDate, formatDuration, formatTime } from '../utils/format.js';
 
 const METHODS = [
@@ -121,6 +122,17 @@ export default function BookingPage() {
   const currentFlight = booking?.flight || flight;
   const total = booking ? booking.totalAmount : (currentFlight ? currentFlight.baseFare * Number(form.seats || 1) : 0);
 
+  const guidePanel = currentFlight ? (
+    <TravelGuidePanel
+      destination={currentFlight.destination.iataCode}
+      transit={currentFlight.transit?.airport?.iataCode}
+      layover={currentFlight.transit?.layoverMinutes}
+      title="Stay & Explore at destination"
+      collapsible
+      defaultOpen
+    />
+  ) : null;
+
   const FlightSummary = currentFlight ? (
     <Card sx={{ borderTop: '4px solid #2363EA' }}>
       <CardContent>
@@ -194,6 +206,7 @@ export default function BookingPage() {
               </CardContent>
             </Card>
           </Box>
+          {guidePanel}
           <ConfirmDialog
             open={refundOpen}
             title="Request refund?"
@@ -234,6 +247,7 @@ export default function BookingPage() {
               <Button variant="contained" sx={{ mt: 2 }} onClick={() => navigate('/bookings')}>My bookings</Button>
             </CardContent></Card>
           </Box>
+          {guidePanel}
         </Box>
       );
     }
@@ -285,6 +299,7 @@ export default function BookingPage() {
             </Box>
           </Card>
         </Box>
+        {guidePanel}
       </Box>
     );
   }
@@ -364,6 +379,7 @@ export default function BookingPage() {
             </Box>
           </Card>
         </Box>
+        {guidePanel}
       </Box>
     );
   }

@@ -7,6 +7,7 @@ import {
 import api, { getApiError } from '../api/client.js';
 import { PageHeader, LoadingBox, EmptyState, ConfirmDialog } from '../components/UI.jsx';
 import { formatCurrency, formatDate } from '../utils/format.js';
+import TravelGuidePanel from '../components/TravelGuidePanel.jsx';
 
 const CURRENCIES = ['USD', 'EUR', 'GBP', 'CNY', 'BDT', 'SGD', 'AED'];
 const EMPTY_TRIP = { title: '', destination: '', startDate: '', endDate: '', plannedBudget: '500', currency: 'USD' };
@@ -180,6 +181,28 @@ export default function TripsPage() {
     }
   };
 
+  const addGuideItem = async (item) => {
+    if (!detail) return;
+    const isHotel = item.kind === 'hotel' || item.kind === 'transit-hotel';
+    const title = isHotel ? `Stay at ${item.name}` : item.name;
+    const notesParts = isHotel
+      ? [item.tier, item.distance, item.dayUseUSD != null ? `day-use from $${item.dayUseUSD}` : `~$${item.nightlyUSD}/night`, item.perks?.join(', '), 'Suggested via Stay & Explore']
+      : [item.type, item.area, item.bestTime ? `best ${item.bestTime}` : '', item.entryUSD ? `~$${item.entryUSD}` : 'Free entry', item.why, item.transitNote, 'Suggested via Stay & Explore'];
+    try {
+      await api.post(`/trips/${detail.id}/activities`, {
+        title: String(title).slice(0, 120),
+        activityDate: detail.startDate,
+        startTime: isHotel ? '15:00' : '10:00',
+        location: String(item.area || detail.destination).slice(0, 150),
+        notes: notesParts.filter(Boolean).join(' · ').slice(0, 1000),
+      });
+      await loadDetail(detail.id);
+      setMessage(`${isHotel ? 'Stay' : 'Area'} “${String(item.name).slice(0, 60)}” added to your itinerary.`);
+    } catch (err) {
+      throw new Error(getApiError(err, 'Could not add suggestion to itinerary'));
+    }
+  };
+
   const budget = detail?.budgetSummary;
 
   return (
@@ -261,7 +284,7 @@ export default function TripsPage() {
           </Box>
 
           {/* ============ SECTION 2 + 3: TRIP DETAIL, BUDGET & ITINERARY ============ */}
-          {detailLoading || !detail ? <LoadingBox label="Loading trip details…" /> : (() => {
+          {!detail ? <LoadingBox label="Loading trip details…" /> : (() => {
             const theme = tripTheme(detail, trips.findIndex((t) => t.id === detail.id));
             const planned = budget?.plannedBudget ?? detail.plannedBudget;
             const spent = budget?.totalExpenses ?? detail.totalExpenses;
@@ -322,6 +345,16 @@ export default function TripsPage() {
                       <Typography sx={{ fontSize: 21, fontWeight: 900, color: remaining >= 0 ? '#0A8F66' : '#E8590C', mt: 0.4 }}>{formatCurrency(remaining, detail.currency)}</Typography>
                       <Typography sx={{ fontSize: 11, fontWeight: 700, color: remaining >= 0 ? '#0A8F66' : '#E8590C' }}>{remaining >= 0 ? '✓ On track' : '⚠ Over budget'}</Typography>
                     </Box>
+                  </Box>
+
+                  {/* Stay & Explore — auto hotel & area suggestions for this destination */}
+                  <Box sx={{ mb: 2.2 }}>
+                    <TravelGuidePanel
+                      destination={detail.destination}
+                      onAdd={addGuideItem}
+                      addLabel="Add to itinerary"
+                      title="Stay & Explore — auto suggestions"
+                    />
                   </Box>
 
                   {/* SECTION 3: itinerary */}

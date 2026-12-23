@@ -4,6 +4,7 @@ import { Box, Button, Card, Chip, Typography } from '@mui/material';
 import api from '../api/client.js';
 import { useAuth } from '../contexts/AuthContext.jsx';
 import { formatCurrency, formatDate } from '../utils/format.js';
+import AIAssistantPanel from '../components/AIAssistantPanel.jsx';
 
 const FEATURES = [
   { icon: '✈️', title: 'Search Flights', text: 'Search flights by route & date, compare fares and book.', to: '/flights', color: '#2363EA', tint: '#DCE9FF' },
@@ -61,6 +62,11 @@ export default function TravelerHomePage() {
           />
         </Box>
       </Card>
+
+      {/* AI Travel Assistant — top section */}
+      <Box id="ai-assistant" sx={{ mb: 2.4 }}>
+        <AIAssistantPanel />
+      </Box>
 
       {/* Quick feature cards */}
       <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: 1.6, mb: 2.4 }}>
