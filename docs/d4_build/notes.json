@@ -19,10 +19,11 @@
   "slide18": "Administrators can add, edit, delete, search and filter flights, with protection against deleting referenced records.",
   "slide19": "The catalogue page manages airlines and airports used by flights, with add, edit and delete actions.",
   "slide20": "Administrators can search users and block or unblock accounts; normal travelers cannot access admin routes.",
-  "slide21": "FlyMate uses a three-tier architecture: React frontend, Express REST API and SQLite database, connected by JSON APIs with JWT and bcrypt security.",
-  "slide22": "This is the ER diagram. The database has eleven tables in third normal form, with primary keys, foreign keys and three extension tables for bookings, payments and policies.",
-  "slide23": "Key advantages of FlyMate and the problems it solves: unified search and compare, clear trip budget, stay and area suggestions, layover guidance, secure access and transparent booking rules.",
-  "slide24": "For future work, we plan to integrate live airline and hotel APIs, add a real payment gateway, deploy on the cloud with CI/CD, build a mobile/PWA version, add an AI chatbot and support multi-currency and languages.",
-  "slide25": "Play the 30-second live demo video embedded on this slide. It shows the real FlyMate app: Welcome popup, secure traveler login, Home page, AI Travel Assistant building a Beijing trip plan, Search Flights results, Trips & Budget with Stay & Explore, My Bookings, and the FlyMate end card.",
-  "slide26": "Thank you for your attention. We are ready for your questions."
+  "slide21": "This is the UML use case diagram. It shows the system boundary, three actors (Visitor, Traveler and Administrator) and eleven use cases. Login UC-02 creates an authenticated session; after that the traveler can search and compare flights, save flights, manage trips and expenses, manage bookings and profile, while the administrator manages flights, catalogue, users and statistics.",
+  "slide22": "FlyMate uses a three-tier architecture: React frontend, Express REST API and SQLite database, connected by JSON APIs with JWT and bcrypt security.",
+  "slide23": "This is the ER diagram. The database has eleven tables in third normal form, with primary keys, foreign keys and three extension tables for bookings, payments and policies.",
+  "slide24": "Key advantages of FlyMate and the problems it solves: unified search and compare, clear trip budget, stay and area suggestions, layover guidance, secure access and transparent booking rules.",
+  "slide25": "For future work, we plan to integrate live airline and hotel APIs, add a real payment gateway, deploy on the cloud with CI/CD, build a mobile/PWA version, add an AI chatbot and support multi-currency and languages.",
+  "slide26": "Play the 30-second live demo video embedded on this slide. It shows the real FlyMate app: Welcome popup, secure traveler login, Home page, AI Travel Assistant building a Beijing trip plan, Search Flights results, Trips & Budget with Stay & Explore, My Bookings, and the FlyMate end card.",
+  "slide27": "Thank you for your attention. We are ready for your questions."
 }

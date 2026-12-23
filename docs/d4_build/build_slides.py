@@ -2,7 +2,7 @@ import os, json
 
 BASE = "/Users/mac/Downloads/FlyMate"
 BUILD = os.path.join(BASE, "docs/d4_build")
-TOTAL = 26
+TOTAL = 27
 
 PLANE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#fff"/></svg>'
 
@@ -219,15 +219,19 @@ seq = [
 ]
 for n,title,img,chip,bullets,note in seq:
     slides[n]=shot_page(n,title,img,bullets,chip,note)
-# 21 Architecture
-slides[21]=shot_page(21,"System Architecture","../../diagrams/flymate_architecture_diagram.png",
+# 21 Use Case Diagram (UML)
+slides[21]=shot_page(21,"Use Case Diagram","../../diagrams/flymate_use_case_diagram.png",
+    ["3 Actors: Visitor, Traveler, Administrator","11 Use Cases (UC-01 to UC-11)","Login (UC-02) unlocks protected use cases","Admin-only: flights, catalogue, users, stats"],"UML · USE CASE",
+    "This is the UML use case diagram. It shows the system boundary, three actors (Visitor, Traveler and Administrator) and eleven use cases. Login UC-02 creates an authenticated session; after that the traveler can search and compare flights, save flights, manage trips and expenses, manage bookings and profile, while the administrator manages flights, catalogue, users and statistics.")
+# 22 Architecture
+slides[22]=shot_page(22,"System Architecture","../../diagrams/flymate_architecture_diagram.png",
     ["React SPA → Express REST API → SQLite","JWT + bcrypt Authentication","55 REST APIs · Swagger UI"],"SYSTEM DESIGN",
     "FlyMate uses a three-tier architecture: React frontend, Express REST API and SQLite database, connected by JSON APIs with JWT and bcrypt security.")
-# 22 ER
-slides[22]=shot_page(22,"ER Diagram","../../diagrams/flymate_er_diagram.png",
+# 23 ER
+slides[23]=shot_page(23,"ER Diagram","../../diagrams/flymate_er_diagram.png",
     ["8 Core + 3 Extension = 11 Tables","Primary &amp; Foreign Keys · 3NF","Bookings · Payments · Policies Extension"],"DATABASE",
     "This is the ER diagram. The database has eleven tables in third normal form, with primary keys, foreign keys and three extension tables for bookings, payments and policies.")
-# 23 Advantages & Problems Solved
+# 24 Advantages & Problems Solved
 adv = ["All-in-one travel workspace","AI plan from budget, date &amp; time","Destination + layover guidance","Secure JWT + role-based access","55 documented REST APIs"]
 prob = [("Fragmented flight search","Unified search &amp; compare"),("Total trip cost unclear","Automatic budget breakdown"),("No idea where to stay &amp; visit","Stay &amp; Explore suggestions"),("Layover confusion","Transit hotels, areas &amp; tips"),("Unclear booking &amp; refund rules","Clear receipts, fees &amp; policies")]
 adv_html=''.join(f'<li><span class="ic" style="background:#DCF7EA;color:#0A7A5B">✓</span><div>{a}</div></li>' for a in adv)
@@ -239,8 +243,8 @@ body23=f'''<div class="adv-grid">
    <div class="adv-card orange"><h2>🛠️ Problems Solved</h2><ul class="adv-list">{prob_html}</ul></div>
  </div>
 </div>'''
-slides[23]=(page(23,body23),"Key advantages of FlyMate and the problems it solves: unified search and compare, clear trip budget, stay and area suggestions, layover guidance, secure access and transparent booking rules.")
-# 24 Future work
+slides[24]=(page(24,body23),"Key advantages of FlyMate and the problems it solves: unified search and compare, clear trip budget, stay and area suggestions, layover guidance, secure access and transparent booking rules.")
+# 25 Future work
 fut = [
     ("✈️","Live Airline &amp; Hotel APIs","Real-time inventory and prices","#2363EA","#E8F1FF"),
     ("💳","Payment Gateway Integration","Stripe · bKash · SSLCommerz","#F97216","#FFF0DC"),
@@ -254,8 +258,8 @@ body24=f'''<div class="future-wrap">
  <div class="fut-title"><span class="chip">NEXT STEPS</span><h1>Future Work &amp; Implementation Ideas</h1><div class="accent"></div></div>
  <div class="fut-grid">{fut_html}</div>
 </div>'''
-slides[24]=(page(24,body24),"For future work, we plan to integrate live airline and hotel APIs, add a real payment gateway, deploy on the cloud with CI/CD, build a mobile/PWA version, add an AI chatbot and support multi-currency and languages.")
-# 25 Live Demo video slide
+slides[25]=(page(25,body24),"For future work, we plan to integrate live airline and hotel APIs, add a real payment gateway, deploy on the cloud with CI/CD, build a mobile/PWA version, add an AI chatbot and support multi-currency and languages.")
+# 26 Live Demo video slide
 steps = ["Secure Login","Traveler Home","AI Trip Plan","Search Flights","Trips &amp; Budget","My Bookings"]
 steps_html=''.join(f'<li><span class="n">{i+1}</span>{t}</li>' for i,t in enumerate(steps))
 body25=f'''<div class="video-card"><img src="shots/video_poster.jpg" alt="FlyMate live demo video"></div>
@@ -266,10 +270,10 @@ body25=f'''<div class="video-card"><img src="shots/video_poster.jpg" alt="FlyMat
   <p class="video-sub">Watch the complete traveler flow — from secure login to a full trip plan in 30 seconds.</p>
   <ul class="demo-steps">{steps_html}</ul>
 </div>'''
-slides[25]=(page(25, body25),
+slides[26]=(page(26, body25),
  "Play the 30-second live demo video embedded on this slide. It shows the real FlyMate app: Welcome popup, secure traveler login, Home page, AI Travel Assistant building a Beijing trip plan, Search Flights results, Trips & Budget with Stay & Explore, My Bookings, and the FlyMate end card.")
-# 26 Thank you
-slides[26]=(page(26, f'''{cover_deco}<div class="cover-center"><div class="mark">{big_plane}</div><div class="word"><span>Thank </span><span class="accent-word">You</span></div></div>''', cls='cover thanks', header=False, footer=False),
+# 27 Thank you
+slides[27]=(page(27, f'''{cover_deco}<div class="cover-center"><div class="mark">{big_plane}</div><div class="word"><span>Thank </span><span class="accent-word">You</span></div></div>''', cls='cover thanks', header=False, footer=False),
  "Thank you for your attention. We are ready for your questions.")
 
 # write html + notes

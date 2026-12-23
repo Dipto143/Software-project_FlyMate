@@ -115,8 +115,8 @@ FlyMate/
 ├── FlyMate_D1_SRS.docx/.pdf           # Phase 1 D-1 SRS
 ├── FlyMate_D2_Design_Report.docx/.pdf # Phase 2 D-2 design report
 ├── FlyMate_D3_Test_Report.docx/.pdf   # Phase 4 baseline D-3 test report
-├── FlyMate_D4_Presentation_Slides.pptx   # D-4 Presentation — 26 slides incl. embedded 30s live demo video + speaker notes
-├── FlyMate_D4_Presentation_Slides.pdf    # D-4 PDF preview of all 26 slides
+├── FlyMate_D4_Presentation_Slides.pptx   # D-4 Presentation — 27 slides incl. Use Case UML slide + embedded 30s live demo video + speaker notes
+├── FlyMate_D4_Presentation_Slides.pdf    # D-4 PDF preview of all 27 slides
 ├── FlyMate_D4_Live_Demo_30s.mp4          # 30-second live app demo video (play at the end of the presentation)
 ├── FlyMate_Final_Report.pdf              # Final course report (46 pages: cover, abstract, TOC, 8 sections, references, appendices A–F incl. key source-code listings; team contribution matrix)
 ├── Phase4_Testing_Report_Abrar_Abdullah.pdf     # Phase 4 individual testing reports (PDF only)
@@ -236,12 +236,12 @@ Status: **Complete** — simple, screenshot-focused final presentation ready.
 
 | Artifact | File | Notes |
 | --- | --- | --- |
-| Presentation slides (editable PPTX) | `FlyMate_D4_Presentation_Slides.pptx` | **26 slides**, 16:9, English, real website screenshots + short bold points, **embedded 30-second live demo video on slide 25 (before Thank You)**, **speaker notes on every slide** |
-| PDF preview of slides | `FlyMate_D4_Presentation_Slides.pdf` | 26 pages, same slides for quick review/backup (video slide shows poster frame) |
+| Presentation slides (editable PPTX) | `FlyMate_D4_Presentation_Slides.pptx` | **27 slides**, 16:9, English, real website screenshots + short bold points, **Use Case UML diagram on slide 21**, **embedded 30-second live demo video on slide 26 (before Thank You)**, **speaker notes on every slide** |
+| PDF preview of slides | `FlyMate_D4_Presentation_Slides.pdf` | 27 pages, same slides for quick review/backup (video slide shows poster frame) |
 | Presentation source | `docs/d4_build/` | HTML/CSS slide source, `notes.json`, `build_slides.py`, screenshots, team & instructor photos |
-| Live demo video (30s) | `FlyMate_D4_Live_Demo_30s.mp4` | 1600×900, 30 fps H.264 MP4 (silent) — actual app flow: Welcome popup → Login → Home → AI trip plan → Search Flights → Trips & Budget → My Bookings → FlyMate end card; **embedded on slide 25 (click to play) and also available as standalone file** |
+| Live demo video (30s) | `FlyMate_D4_Live_Demo_30s.mp4` | 1600×900, 30 fps H.264 MP4 (silent) — actual app flow: Welcome popup → Login → Home → AI trip plan → Search Flights → Trips & Budget → My Bookings → FlyMate end card; **embedded on slide 26 (click to play) and also available as standalone file** |
 
-**Slide deck structure (26 slides)**
+**Slide deck structure (27 slides)**
 1. **Cover** — only FlyMate logo + wordmark on a full-bleed blue/teal travel-gradient theme with dashed flight path (inspired by the FlyMate Welcome popup style)
 2. **Course Instructor & Our Team** — Prof. Tan Ling (谈玲) · Professor, Supervisor of Doctorate Candidates, School of Computer Science and Software, NUIST · four member photo cards in order: **Abrar Abdullah (202353080124)**, **MONDOL DIPTO (202353080143)**, **Mahamud Nadem (202353080023)**, **Sagor Anup Chandra (202353080061)** with each member's individual project role
 3. **Login & Welcome** — real landing/login screenshot; travel-themed landing, welcome popup → login focus, JWT + role-based access
@@ -249,14 +249,15 @@ Status: **Complete** — simple, screenshot-focused final presentation ready.
 5. **AI Travel Assistant** — budget/date/days/interests → flight, hotel, areas, budget breakdown, day plan, transit & layover guidance
 6–16. **Traveler / User Interface screenshots (serial order first)** — Search Flights · Compare Flights · Saved Flights · Trips & Itinerary · Expenses & Budget · Profile & Settings · My Bookings · Book Flight · Payment · Help & Policies · Change Flight
 17–20. **Admin Panel screenshots (after all user UI slides)** — Admin Dashboard · Manage Flights · Airlines & Airports · Manage Users
-21. **System Architecture** — React SPA → Express REST API → SQLite diagram, JWT + bcrypt, 55 REST APIs / Swagger UI
-22. **ER Diagram** — 8 core + 3 extension = 11 tables (3NF), PK/FK, bookings · payments · policies extension
-23. **Advantages & Problems Solved** — key advantages beside the problem each one solves
-24. **Future Work & Implementation Ideas** — 6 idea cards (live airline/hotel APIs, payment gateway, cloud deployment, mobile/PWA, AI chatbot & recommendations, multi-currency & languages)
-25. **Live Demo (video slide, before Thank You)** — poster frame + embedded 30-second MP4 of the real app flow (Welcome popup → secure login → Traveler Home → AI trip plan → Search Flights → Trips & Budget → My Bookings → FlyMate end card) with 6-step outline; click video in slideshow to play
-26. **Thank You** — FlyMate logo + wordmark closing slide
+21. **Use Case Diagram (UML)** — system boundary with 3 actors (Visitor, Traveler, Administrator) and 11 use cases (UC-01 to UC-11); UC-02 login unlocks protected use cases; admin-only use cases for flights, catalogue, users and statistics
+22. **System Architecture** — React SPA → Express REST API → SQLite diagram, JWT + bcrypt, 55 REST APIs / Swagger UI
+23. **ER Diagram** — 8 core + 3 extension = 11 tables (3NF), PK/FK, bookings · payments · policies extension
+24. **Advantages & Problems Solved** — key advantages beside the problem each one solves
+25. **Future Work & Implementation Ideas** — 6 idea cards (live airline/hotel APIs, payment gateway, cloud deployment, mobile/PWA, AI chatbot & recommendations, multi-currency & languages)
+26. **Live Demo (video slide, before Thank You)** — poster frame + embedded 30-second MP4 of the real app flow (Welcome popup → secure login → Traveler Home → AI trip plan → Search Flights → Trips & Budget → My Bookings → FlyMate end card) with 6-step outline; click video in slideshow to play
+27. **Thank You** — FlyMate logo + wordmark closing slide
 
-**Design:** minimal text, large real screenshots, short bold highlight bullets, clean professional light background for content slides, English only. Redundant meta labels/badges (top-right course tag, page-footer course/date line, "NUIST FACULTY PROFILE" badge, team-subtitle line) are removed. All Traveler/User Interface slides are placed before all Admin Panel slides. The 30-second live demo video is embedded on slide 25, immediately before the Thank You slide. **Live defense:** 10-minute demo + 5-minute Q&A. Run `cd backend && npm run seed` before starting; app at `http://127.0.0.1:5173`, API at `http://localhost:5050`, Swagger at `/api/docs`. Speaker notes for every slide are embedded in the PPTX (View → Notes) and stored in `docs/d4_build/notes.json`.
+**Design:** minimal text, large real screenshots, short bold highlight bullets, clean professional light background for content slides, English only. Redundant meta labels/badges (top-right course tag, page-footer course/date line, "NUIST FACULTY PROFILE" badge, team-subtitle line) are removed. All Traveler/User Interface slides are placed before all Admin Panel slides. The 30-second live demo video is embedded on slide 26, immediately before the Thank You slide. **Live defense:** 10-minute demo + 5-minute Q&A. Run `cd backend && npm run seed` before starting; app at `http://127.0.0.1:5173`, API at `http://localhost:5050`, Swagger at `/api/docs`. Speaker notes for every slide are embedded in the PPTX (View → Notes) and stored in `docs/d4_build/notes.json`.
 
 ## Final Project Report — FlyMate_Final_Report.pdf
 
@@ -294,4 +295,4 @@ The UI uses a **colourful multi-accent palette matching the training requirement
 - Run the backend and frontend side by side; Vite proxies `/api` requests to port 5050 (`http://127.0.0.1:5173` frontend, `http://localhost:5050` API), so the browser uses a single origin during the demo.
 - Never commit `backend/.env` or database files; `.env.example` documents required variables. GitHub push requires repository-owner authentication / browser upload.
 - Phase 4 froze the code after regression: local tag `v1.0-test` marks the frozen commit; no new features should be added after freeze without re-running the full regression suite (33/33 tests, 34 functional cases, 16 browser flows).
-- **D-4 defense:** use `FlyMate_D4_Presentation_Slides.pptx` (26 screenshot-focused slides with short bold points, embedded 30s live demo video on slide 25, and speaker notes) and `FlyMate_D4_Presentation_Slides.pdf` preview. Simple flow: logo cover → instructor/team → login → home activities → AI Assistant → user UI screenshots → admin screenshots → architecture → ER diagram → advantages & problems solved → future work → live demo video (slide 25) → thank you (slide 26). Instructor profile/photo on slide 2 is from `https://faculty.nuist.edu.cn/tanling/zh_CN/index.htm`; team photos supplied by the members. Presentation is in English as required by the course.
+- **D-4 defense:** use `FlyMate_D4_Presentation_Slides.pptx` (27 slides with short bold points, Use Case UML diagram on slide 21, embedded 30s live demo video on slide 26, and speaker notes) and `FlyMate_D4_Presentation_Slides.pdf` preview. Simple flow: logo cover → instructor/team → login → home activities → AI Assistant → user UI screenshots → admin screenshots → use case UML diagram (slide 21) → architecture → ER diagram → advantages & problems solved → future work → live demo video (slide 26) → thank you (slide 27). Instructor profile/photo on slide 2 is from `https://faculty.nuist.edu.cn/tanling/zh_CN/index.htm`; team photos supplied by the members. Presentation is in English as required by the course.
