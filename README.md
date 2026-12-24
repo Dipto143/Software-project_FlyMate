@@ -112,9 +112,9 @@ FlyMate/
 ├── docs/screenshots/        # 16 app screenshots at 1280 × 900 (refreshed 23 Dec 2026 with realistic labels)
 ├── docs/DEMO_BOOKING_PAYMENT.md # addendum for optional booking/payment extension
 ├── docs/OTA_INSPIRED_FEATURES.md # deals, price calendar, policies, refund/change, theme
-├── FlyMate_D1_SRS.docx/.pdf           # Phase 1 D-1 SRS
-├── FlyMate_D2_Design_Report.docx/.pdf # Phase 2 D-2 design report
-├── FlyMate_D3_Test_Report.docx/.pdf   # Phase 4 baseline D-3 test report
+├── FlyMate_D1_SRS.pdf                 # Final SRS (17 pages, Group 14 PDF format)
+├── FlyMate_D2_Design_Report.pdf       # Final System Design Report (19 pages, Group 14 PDF format)
+├── FlyMate_D3_Test_Report.pdf         # Final Test Report (15 pages, Group 14 PDF format)
 ├── FlyMate_D4_Presentation_Slides.pptx   # D-4 Presentation — 27 slides incl. Use Case UML slide + embedded 30s live demo video + speaker notes
 ├── FlyMate_D4_Presentation_Slides.pdf    # D-4 PDF preview of all 27 slides
 ├── FlyMate_D4_Live_Demo_30s.mp4          # 30-second live app demo video (play at the end of the presentation)
@@ -258,6 +258,16 @@ Status: **Complete** — simple, screenshot-focused final presentation ready.
 27. **Thank You** — FlyMate logo + wordmark closing slide
 
 **Design:** minimal text, large real screenshots, short bold highlight bullets, clean professional light background for content slides, English only. Redundant meta labels/badges (top-right course tag, page-footer course/date line, "NUIST FACULTY PROFILE" badge, team-subtitle line) are removed. All Traveler/User Interface slides are placed before all Admin Panel slides. The 30-second live demo video is embedded on slide 26, immediately before the Thank You slide. **Live defense:** 10-minute demo + 5-minute Q&A. Run `cd backend && npm run seed` before starting; app at `http://127.0.0.1:5173`, API at `http://localhost:5050`, Swagger at `/api/docs`. Speaker notes for every slide are embedded in the PPTX (View → Notes) and stored in `docs/d4_build/notes.json`.
+
+## Final D-1 / D-2 / D-3 Reports — SRS, System Design & Test Report
+
+Status: **Complete — final PDF versions ready for submission** (same Group 14 report format: NUIST + CIE logo cover, Abstract, Contents, Lists, Abbreviations, Times/Calibri styling, running header and centered page numbers).
+
+| Deliverable | File | Pages | Contents |
+| --- | --- | --- | --- |
+| D-1 Software Requirements Specification (SRS) — v2.0 Final | `FlyMate_D1_SRS.pdf` | 17 | Scope, actors, numbered FR requirements (auth/profile, flight discovery, trips/budget, AI Travel Assistant, Stay & Explore/transit, booking/payment/refund/change, policies, admin), external interfaces, NFRs, business rules, data requirements, acceptance/traceability and sign-off |
+| D-2 System Design Report — v2.0 Final | `FlyMate_D2_Design_Report.pdf` | 19 | Three-tier architecture, 11-table database + ER diagrams, 55 REST operations, backend services and AI planner pipeline, booking rules, frontend routes/components, security design, UI design, design trade-offs and traceability |
+| D-3 Test Report — v2.0 Final | `FlyMate_D3_Test_Report.pdf` | 15 | Test strategy/environment/seed data, 8 unit tests (34 assertions) + 25 API tests (252 assertions) = 33/33 tests / 286 assertions, 34/34 functional cases, 16/16 browser E2E flows, performance/integrity/security results, defect log P4-01–P4-04 with fixes, requirements coverage and team sign-off |
 
 ## Final Project Report — FlyMate_Final_Report.pdf
 
