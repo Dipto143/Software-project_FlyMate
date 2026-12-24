@@ -148,7 +148,7 @@ slides[1] = (page(1, f'''{cover_deco}<div class="cover-center"><div class="mark"
 
 # ---------- 2 INSTRUCTOR & TEAM ----------
 team = [
-    ("01","Abrar Abdullah","202353080124",["Requirements, documentation","&amp; design review"],"#2363EA","#DCE9FF","teammate_1_abrar.jpg"),
+    ("01","Abrar Abdullah","202353080124",["Model-based system design","&amp; documentation review"],"#2363EA","#DCE9FF","teammate_1_abrar.jpg"),
     ("02","MONDOL DIPTO","202353080143",["Testing, repository management,","integration &amp; deployment"],"#F97216","#FFE6D2","teammate_2_mondol_dipto.jpg"),
     ("03","Mahamud Nadem","202353080023",["Backend REST API &amp;","database implementation"],"#14B7A5","#D5F7F2","teammate_3_mahamud_nadem.jpg"),
     ("04","Sagor Anup Chandra","202353080061",["Frontend UI/UX &amp;","API integration"],"#8C5BF4","#EADFFF","teammate_4_sagor_anup_chandra.jpg"),
@@ -167,7 +167,7 @@ body2=f'''<div class="instr"><div class="glow"></div><div class="glow2"></div>
 <div class="team-head"><h2>Meet Our Team</h2></div>
 <div class="team-grid">{cards}</div>'''
 slides[2] = (page(2, body2, cls='team-slide'),
- "Our instructor is Prof. Tan Ling from the School of Computer Science and Software at NUIST — Professor and Supervisor of Doctorate Candidates. Our four members are Abrar Abdullah, MONDOL DIPTO, Mahamud Nadem and Sagor Anup Chandra, with their individual project roles shown under their photos.")
+ "Our instructor is Prof. Tan Ling from the School of Computer Science and Software at NUIST — Professor and Supervisor of Doctorate Candidates. Our four members and roles are: Abrar Abdullah — model-based system design and documentation review; MONDOL DIPTO — testing, repository management, integration and deployment; Mahamud Nadem — backend REST API and database implementation; Sagor Anup Chandra — frontend UI/UX and API integration.")
 
 # ---------- screenshot page helper ----------
 def shot_page(n, title, img, bullets, chip, note, tall=False):

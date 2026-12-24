@@ -9,7 +9,7 @@
 
 | No. | Student name | Student ID | Proposed primary responsibility |
 | --- | --- | --- | --- |
-| 1 | Abrar Abdullah | 202353080124 | Requirements, documentation and design review |
+| 1 | Abrar Abdullah | 202353080124 | Model-based system design and documentation review |
 | 2 | Mahamud Nadem | 202353080023 | Backend REST API and database implementation |
 | 3 | Sagor Anup Chandra | 202353080061 | Frontend UI/UX and API integration |
 | 4 | Mondol Dipto | 202353080143 | Testing, repository management and deployment |
@@ -139,7 +139,7 @@ Four individual **Phase 3 — Development** reports (Sessions 6–11, 12 hours) 
 
 | Member | Student ID | Phase 3 role | Report |
 | --- | --- | --- | --- |
-| Abrar Abdullah | 202353080124 | Requirements, documentation and design review | `Phase3_Development_Report_Abrar_Abdullah.pdf` |
+| Abrar Abdullah | 202353080124 | Model-based system design and documentation review | `Phase3_Development_Report_Abrar_Abdullah.pdf` |
 | Mahamud Nadem | 202353080023 | Backend REST API and database implementation | `Phase3_Development_Report_Mahamud_Nadem.pdf` |
 | Sagor Anup Chandra | 202353080061 | Frontend UI/UX and API integration | `Phase3_Development_Report_Sagor_Anup_Chandra.pdf` |
 | Mondol Dipto | 202353080143 | Testing, repository management, integration & deployment | `Phase3_Development_Report_MONDOL_DIPTO.pdf` |
@@ -239,7 +239,7 @@ Status: **Complete** — simple, screenshot-focused final presentation ready.
 | Presentation slides (editable PPTX) | `FlyMate_D4_Presentation_Slides.pptx` | **27 slides**, 16:9, English, real website screenshots + short bold points, **Use Case UML diagram on slide 21**, **embedded 30-second live demo video on slide 26 (before Thank You)**, **speaker notes on every slide** |
 | PDF preview of slides | `FlyMate_D4_Presentation_Slides.pdf` | 27 pages, same slides for quick review/backup (video slide shows poster frame) |
 | Presentation source | `docs/d4_build/` | HTML/CSS slide source, `notes.json`, `build_slides.py`, screenshots, team & instructor photos |
-| Live demo video (30s) | `FlyMate_D4_Live_Demo_30s.mp4` | 1600×900, 30 fps H.264 MP4 (silent) — actual app flow: Welcome popup → Login → Home → AI trip plan → Search Flights → Trips & Budget → My Bookings → FlyMate end card; **embedded on slide 26 (click to play) and also available as standalone file** |
+| Live demo video (30s) | `FlyMate_D4_Live_Demo_30s.mp4` | 1600×900, 30 fps H.264/AAC MP4 (with subtle original background music) — actual app flow: Welcome popup → Login → Home → AI trip plan → Search Flights → Trips & Budget → My Bookings → FlyMate end card; **embedded on slide 26 (click to play) and also available as standalone file** |
 
 **Slide deck structure (27 slides)**
 1. **Cover** — only FlyMate logo + wordmark on a full-bleed blue/teal travel-gradient theme with dashed flight path (inspired by the FlyMate Welcome popup style)
@@ -269,7 +269,7 @@ Status: **Complete — final course report ready for submission.**
 
 **Contents:** Cover → Abstract & keywords → Table of Contents (with page numbers) → List of Figures and Tables → 1. Introduction (background, problem, objectives, scope, **Team Organisation and Contribution Matrix — Table 1**, report organisation) → 2. Related Work and Literature Review → 3. System Analysis and Requirements (stakeholders, functional/non-functional requirements, feasibility, use-case diagram) → 4. System Design (three-tier architecture, 11-table database and ER diagrams, REST API/security, booking rules, AI Travel Assistant, Stay & Explore + transit, UI design) → 5. Implementation (environment, backend, database/seed, frontend, modules, UI walkthrough with screenshots) → 6. Testing and Quality Assurance (33 automated tests / 286 assertions, 34 functional cases, 16 E2E flows, 4 defects fixed, performance/integrity) → 7. Results and Discussion (objectives vs outcomes, challenges/solutions, team collaboration, limitations & future work) → 8. Conclusion → References (17 sources) → Appendices A–F (API inventory, database schema summary, test evidence/defect log, run instructions/demo accounts, deliverables/repository/presentation evidence, and **Appendix F — Key Source Code Listings** with database schema, backend auth/policy/services, frontend routing/API client and unit-test code excerpts).
 
-**Team contribution table (Table 1)** maps each member to primary role, responsibilities, code/deliverable evidence and 25% share: Abrar Abdullah (requirements/documentation/design review), MONDOL DIPTO (testing/repository/integration/deployment), Mahamud Nadem (backend REST API & database), Sagor Anup Chandra (frontend UI/UX & API integration).
+**Team contribution table (Table 1)** maps each member to primary role, responsibilities, code/deliverable evidence and 25% share: Abrar Abdullah (model-based system design/documentation review), MONDOL DIPTO (testing/repository/integration/deployment), Mahamud Nadem (backend REST API & database), Sagor Anup Chandra (frontend UI/UX & API integration).
 
 ## Phase 4 deliverable (D-3 — Test Report)
 
