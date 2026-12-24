@@ -1,19 +1,27 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><title>FlyMate D-4 · Slide 27</title><link rel="stylesheet" href="style.css"></head>
-<body><div class="slide cover thanks">
-
-<svg class="deco" viewBox="0 0 1600 900" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-<defs>
- <radialGradient id="warm" cx=".84" cy=".10" r=".58"><stop stop-color="#FFD58A" stop-opacity=".38"/><stop offset="1" stop-color="#FFD58A" stop-opacity="0"/></radialGradient>
- <radialGradient id="cool" cx=".10" cy=".90" r=".58"><stop stop-color="#35E0CF" stop-opacity=".26"/><stop offset="1" stop-color="#35E0CF" stop-opacity="0"/></radialGradient>
-</defs>
-<rect width="1600" height="900" fill="url(#warm)"/>
-<rect width="1600" height="900" fill="url(#cool)"/>
-<g fill="#fff" opacity=".07"><circle cx="210" cy="170" r="130"/><circle cx="1430" cy="760" r="190"/><circle cx="1310" cy="120" r="70"/><circle cx="760" cy="820" r="90"/></g>
-<g fill="#fff" opacity=".11"><ellipse cx="292" cy="516" rx="100" ry="34"/><ellipse cx="356" cy="500" rx="62" ry="32"/><ellipse cx="1255" cy="256" rx="92" ry="30"/><ellipse cx="1308" cy="242" rx="56" ry="26"/></g>
-<path d="M -40 728 C 260 474, 620 330, 980 432 S 1500 708, 1660 566" stroke="#fff" stroke-opacity=".36" stroke-width="3" stroke-dasharray="5 17" stroke-linecap="round"/>
-<path d="M -60 800 C 340 614, 760 654, 1140 774 S 1520 818, 1660 696" stroke="#C7ECFF" stroke-opacity=".24" stroke-width="2.5" stroke-dasharray="4 14" stroke-linecap="round"/>
-<g transform="translate(1340 600) rotate(22)"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#fff" opacity=".9" transform="scale(2.0)"/></g>
-<g transform="translate(176 706) rotate(-14)"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#fff" opacity=".42" transform="scale(1.2)"/></g>
-</svg><div class="cover-center"><div class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#fff"/></svg></div><div class="word"><span>Thank </span><span class="accent-word">You</span></div></div>
-
+<body><div class="slide ">
+<div class="hdr"><div class="logo"><div class="mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#fff"/></svg></div><div class="word">FlyMate</div></div></div>
+<div class="qa-wrap">
+  <div class="qa-head">
+    <div><span class="chip">PEER Q&amp;A · GROUPS 18–22</span><h1>Question &amp; Answer</h1>
+    <div class="qa-sub">Questions from our classmates, answered clearly by Group 17.</div></div>
+  </div>
+  <div class="qa-list"><div class="qa-item" style="--qa:#2363EA;--qabg:#EAF2FF">
+  <div class="qa-badge">Group 18</div>
+  <div class="qa-body"><div class="qa-q">How are security measures handled?</div><div class="qa-a"><b>Passwords are hashed with bcrypt, login uses an 8-hour JWT, and every private API enforces role and ownership checks — with Zod validation and parameterized SQL.</b></div></div>
+</div><div class="qa-item" style="--qa:#0F9E88;--qabg:#E1F8F3">
+  <div class="qa-badge">Group 19</div>
+  <div class="qa-body"><div class="qa-q">What is special about your AI Travel Assistant?</div><div class="qa-a"><b>It turns budget, date and interests into a complete trip — flight, hotel, areas, cost breakdown, day plan and layover guidance — with no external AI key.</b></div></div>
+</div><div class="qa-item" style="--qa:#6B57D9;--qabg:#EFEAFE">
+  <div class="qa-badge">Group 20</div>
+  <div class="qa-body"><div class="qa-q">How do you protect user accounts and admin access?</div><div class="qa-a"><b>Passwords are never exposed, blocked users are rejected, and admin APIs and routes require the admin role — travelers cannot access admin pages or other users' data.</b></div></div>
+</div><div class="qa-item" style="--qa:#D9660B;--qabg:#FFF0DF">
+  <div class="qa-badge">Group 21</div>
+  <div class="qa-body"><div class="qa-q">Why is your database design strong?</div><div class="qa-a"><b>11 normalized 3NF tables in pure SQL, with primary/foreign keys, CHECK/UNIQUE constraints, triggers, indexes and explicit migrations — no ORM hiding the logic.</b></div></div>
+</div><div class="qa-item" style="--qa:#0A7A5B;--qabg:#DFF7EC">
+  <div class="qa-badge">Group 22</div>
+  <div class="qa-body"><div class="qa-q">How do you prove the system is reliable?</div><div class="qa-a"><b>33/33 automated tests (286 assertions), 34/34 functional cases and 16/16 browser E2E flows pass — four real defects were found, fixed and regression-tested.</b></div></div>
+</div></div>
+</div>
+<div class="foot"><div class="pg">27 / 28</div></div>
 </div></body></html>

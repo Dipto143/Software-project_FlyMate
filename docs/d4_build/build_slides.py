@@ -2,7 +2,7 @@ import os, json
 
 BASE = "/Users/mac/Downloads/FlyMate"
 BUILD = os.path.join(BASE, "docs/d4_build")
-TOTAL = 27
+TOTAL = 28
 
 PLANE = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="#fff"/></svg>'
 
@@ -108,6 +108,18 @@ body{font-family:'Helvetica Neue',Helvetica,Arial,-apple-system,sans-serif;color
 .demo-steps{list-style:none;display:flex;flex-direction:column;gap:12px}
 .demo-steps li{display:flex;align-items:center;gap:11px;font-size:16.5px;font-weight:800;color:#1B3A64}
 .demo-steps .n{width:28px;height:28px;border-radius:50%;background:#EAF2FF;color:#1B4BB8;font-size:12.5px;font-weight:900;display:flex;align-items:center;justify-content:center;border:1px solid #CFE0FA;flex-shrink:0}
+/* ============ Q&A slide ============ */
+.qa-wrap{position:absolute;left:56px;right:56px;top:96px;bottom:46px}
+.qa-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+.qa-head h1{font-size:34px;font-weight:900;letter-spacing:-.7px;color:#0F2247;margin-top:8px;line-height:1.05}
+.qa-sub{font-size:14px;font-weight:700;color:#5B6F88;margin-top:5px}
+.qa-list{display:flex;flex-direction:column;gap:14px;margin-top:21px}
+.qa-item{display:flex;gap:18px;align-items:center;background:#fff;border:1px solid #D7E3F2;border-left:6px solid var(--qa,#2363EA);border-radius:16px;padding:17px 20px 17px 16px;box-shadow:0 8px 22px rgba(15,35,70,.075)}
+.qa-badge{flex:0 0 124px;border-radius:11px;background:var(--qabg,#EAF2FF);color:var(--qa,#2363EA);font-size:11.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:10px 8px;text-align:center;line-height:1.2}
+.qa-body{flex:1;min-width:0}
+.qa-q{font-size:18px;font-weight:900;color:#0F2247;line-height:1.25;letter-spacing:-.1px}
+.qa-a{font-size:14.8px;line-height:1.45;font-weight:800;color:#1B3A64;margin-top:5px}
+.qa-a b{color:#14315A;font-weight:900}
 '''
 open(os.path.join(BUILD,'style.css'),'w').write(css)
 
@@ -272,8 +284,36 @@ body25=f'''<div class="video-card"><img src="shots/video_poster.jpg" alt="FlyMat
 </div>'''
 slides[26]=(page(26, body25),
  "Play the 30-second live demo video embedded on this slide. It shows the real FlyMate app: Welcome popup, secure traveler login, Home page, AI Travel Assistant building a Beijing trip plan, Search Flights results, Trips & Budget with Stay & Explore, My Bookings, and the FlyMate end card.")
-# 27 Thank you
-slides[27]=(page(27, f'''{cover_deco}<div class="cover-center"><div class="mark">{big_plane}</div><div class="word"><span>Thank </span><span class="accent-word">You</span></div></div>''', cls='cover thanks', header=False, footer=False),
+# 27 Question & Answer slide
+qa_items = [
+    ("Group 18", "#2363EA", "#EAF2FF", "How are security measures handled?",
+     "Passwords are hashed with bcrypt, login uses an 8-hour JWT, and every private API enforces role and ownership checks — with Zod validation and parameterized SQL."),
+    ("Group 19", "#0F9E88", "#E1F8F3", "What is special about your AI Travel Assistant?",
+     "It turns budget, date and interests into a complete trip — flight, hotel, areas, cost breakdown, day plan and layover guidance — with no external AI key."),
+    ("Group 20", "#6B57D9", "#EFEAFE", "How do you protect user accounts and admin access?",
+     "Passwords are never exposed, blocked users are rejected, and admin APIs and routes require the admin role — travelers cannot access admin pages or other users' data."),
+    ("Group 21", "#D9660B", "#FFF0DF", "Why is your database design strong?",
+     "11 normalized 3NF tables in pure SQL, with primary/foreign keys, CHECK/UNIQUE constraints, triggers, indexes and explicit migrations — no ORM hiding the logic."),
+    ("Group 22", "#0A7A5B", "#DFF7EC", "How do you prove the system is reliable?",
+     "33/33 automated tests (286 assertions), 34/34 functional cases and 16/16 browser E2E flows pass — four real defects were found, fixed and regression-tested."),
+]
+qa_html = ''
+for grp, col, bg, q, a in qa_items:
+    qa_html += f'''<div class="qa-item" style="--qa:{col};--qabg:{bg}">
+  <div class="qa-badge">{grp}</div>
+  <div class="qa-body"><div class="qa-q">{q}</div><div class="qa-a"><b>{a}</b></div></div>
+</div>'''
+body27 = f'''<div class="qa-wrap">
+  <div class="qa-head">
+    <div><span class="chip">PEER Q&amp;A · GROUPS 18–22</span><h1>Question &amp; Answer</h1>
+    <div class="qa-sub">Questions from our classmates, answered clearly by Group 17.</div></div>
+  </div>
+  <div class="qa-list">{qa_html}</div>
+</div>'''
+slides[27]=(page(27, body27),
+ "Question and answer session with Group 18 to Group 22. Group 18 — how are security measures handled: bcrypt password hashing, eight-hour JWT, role and ownership checks, Zod validation and parameterized SQL. Group 19 — what is special about our AI Travel Assistant: a deterministic local planner producing flight, hotel, areas, cost breakdown, itinerary and layover guidance with no external AI key. Group 20 — how user accounts and admin access are protected: hashes are never exposed, blocked accounts are rejected, admin APIs and routes require admin role, and ownership is enforced. Group 21 — why our database design is strong: 11 normalized 3NF tables in pure SQL with keys, constraints, triggers, indexes and explicit migrations. Group 22 — how we prove reliability: 33/33 tests with 286 assertions, 34 functional cases, 16 E2E flows and four defects found, fixed and regression-tested.")
+# 28 Thank you
+slides[28]=(page(28, f'''{cover_deco}<div class="cover-center"><div class="mark">{big_plane}</div><div class="word"><span>Thank </span><span class="accent-word">You</span></div></div>''', cls='cover thanks', header=False, footer=False),
  "Thank you for your attention. We are ready for your questions.")
 
 # write html + notes
