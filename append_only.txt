@@ -1,58 +1,73 @@
--- ------------------------------------------------------------
--- OPTIONAL PHASE 3 EXTENSION: demo booking and mock payment
--- No real payment is processed and no real ticket is issued.
--- ------------------------------------------------------------
+  // Demo trip, activities, expenses and saved flights for the demo Traveler
+  const tripInfo = db.prepare(
+    `INSERT INTO trips (user_id, title, destination, start_date, end_date, planned_budget, currency)
+     VALUES (?, 'Winter in Beijing', 'Beijing, China', '2026-12-28', '2027-01-05', 1500.00, 'USD')`
+  ).run(demoId);
+  const tripId = tripInfo.lastInsertRowid;
+  db.prepare(
+    `INSERT INTO trips (user_id, title, destination, start_date, end_date, planned_budget, currency)
+     VALUES (?, 'Spring Break in Seoul', 'Seoul, South Korea', '2027-03-20', '2027-03-27', 1100.00, 'USD')`
+  ).run(demoId);
+  db.prepare(
+    `INSERT INTO trips (user_id, title, destination, start_date, end_date, planned_budget, currency)
+     VALUES (?, 'Summer in Tokyo', 'Tokyo, Japan', '2027-07-10', '2027-07-18', 2000.00, 'USD')`
+  ).run(demoId);
 
-CREATE TABLE IF NOT EXISTS bookings (
-  id             INTEGER PRIMARY KEY AUTOINCREMENT,
-  booking_ref    TEXT    NOT NULL UNIQUE,
-  user_id        INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE ON UPDATE CASCADE,
-  flight_id      INTEGER NOT NULL REFERENCES flights(id) ON DELETE RESTRICT ON UPDATE CASCADE,
-  passenger_name TEXT    NOT NULL CHECK (length(trim(passenger_name)) BETWEEN 1 AND 120),
-  passport_number TEXT   NOT NULL CHECK (length(passport_number) BETWEEN 5 AND 20),
-  passport_expiry TEXT   NOT NULL CHECK (passport_expiry GLOB '????-??-??'),
-  nationality    TEXT    NOT NULL CHECK (length(trim(nationality)) BETWEEN 2 AND 60),
-  seats          INTEGER NOT NULL CHECK (seats BETWEEN 1 AND 4),
-  total_amount   NUMERIC NOT NULL CHECK (total_amount >= 0),
-  currency       TEXT    NOT NULL CHECK (length(currency) = 3),
-  status         TEXT    NOT NULL DEFAULT 'pending_payment'
-                         CHECK (status IN ('pending_payment', 'confirmed', 'cancelled')),
-  refund_amount  NUMERIC,
-  refund_fee     NUMERIC,
-  refund_ref     TEXT,
-  change_count   INTEGER NOT NULL DEFAULT 0,
-  change_fee_total NUMERIC NOT NULL DEFAULT 0,
-  updated_at     TEXT,
-  created_at     TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
-);
+  const actStmt = db.prepare('INSERT INTO trip_activities (trip_id, title, activity_date, start_time, location, notes) VALUES (?, ?, ?, ?, ?, ?)');
+  actStmt.run(tripId, 'Arrive at Beijing Capital Airport', '2026-12-28', '17:45', 'Terminal 3', 'Flight CA 106');
+  actStmt.run(tripId, 'Forbidden City & Tiananmen Square', '2026-12-29', '09:00', 'Dongcheng District', 'Book tickets in advance');
+  actStmt.run(tripId, 'Great Wall at Mutianyu', '2026-12-30', '07:30', 'Huairou District', 'Bring a warm jacket');
+  actStmt.run(tripId, 'New Year lunch at Houhai', '2027-01-01', '12:30', 'Xicheng District', 'Reservation for 4');
 
-CREATE TABLE IF NOT EXISTS payments (
-  id              INTEGER PRIMARY KEY AUTOINCREMENT,
-  payment_ref     TEXT    NOT NULL UNIQUE,
-  booking_id      INTEGER NOT NULL REFERENCES bookings(id) ON DELETE CASCADE ON UPDATE CASCADE,
-  amount          NUMERIC NOT NULL CHECK (amount >= 0),
-  currency        TEXT    NOT NULL CHECK (length(currency) = 3),
-  method          TEXT    NOT NULL CHECK (method IN ('card', 'bkash', 'paypal', 'bank_transfer')),
-  status          TEXT    NOT NULL CHECK (status IN ('paid', 'failed', 'refunded')),
-  transaction_ref TEXT    NOT NULL,
-  paid_at         TEXT,
-  created_at      TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
-);
+  const expStmt = db.prepare('INSERT INTO expenses (trip_id, category, description, amount, expense_date) VALUES (?, ?, ?, ?, ?)');
+  expStmt.run(tripId, 'Transport', 'Airport taxi to hotel', 45.0, '2026-12-28');
+  expStmt.run(tripId, 'Accommodation', 'Hotel check-in 2 nights', 320.0, '2026-12-28');
+  expStmt.run(tripId, 'Tickets', 'Forbidden City entry', 20.0, '2026-12-29');
+  expStmt.run(tripId, 'Food', 'Breakfast and lunch', 34.0, '2026-12-30');
+  expStmt.run(tripId, 'Tickets', 'Mutianyu Great Wall tour', 115.0, '2026-12-30');
+  expStmt.run(tripId, 'Food', 'Peking duck dinner', 86.0, '2026-12-30');
 
-CREATE INDEX IF NOT EXISTS idx_bookings_user ON bookings (user_id);
-CREATE INDEX IF NOT EXISTS idx_bookings_flight ON bookings (flight_id);
-CREATE INDEX IF NOT EXISTS idx_payments_booking ON payments (booking_id);
+  const savedStmt = db.prepare('INSERT INTO saved_flights (user_id, flight_id, saved_at) VALUES (?, ?, ?)');
+  for (const [num, ts] of [['CA106', '2026-12-21T10:00:00.000Z'], ['CZ392', '2026-12-21T10:05:00.000Z'], ['SQ447', '2026-12-20T08:30:00.000Z'], ['EK585', '2026-12-19T14:15:00.000Z']]) {
+    savedStmt.run(demoId, flightIds[num], ts);
+  }
 
+  // Seeded confirmed booking + payment for the demo traveler
+  const demoBooking = db.prepare(
+    `INSERT INTO bookings (booking_ref, user_id, flight_id, passenger_name, passport_number, passport_expiry, nationality, seats, total_amount, currency, status, created_at)
+     VALUES ('FM-7K2M9Q', ?, ?, 'MONDOL DIPTO', 'A01234567', '2031-06-30', 'Bangladeshi', 1, 680.00, 'USD', 'confirmed', '2026-12-21T09:00:00.000Z')`
+  ).run(demoId, flightIds.CA106);
+  db.prepare(
+    `INSERT INTO payments (payment_ref, booking_id, amount, currency, method, status, transaction_ref, paid_at, created_at)
+     VALUES ('PAY-4C8H2M', ?, 680.00, 'USD', 'card', 'paid', 'TXN-9F2A6C81', '2026-12-21T09:01:00.000Z', '2026-12-21T09:01:00.000Z')`
+  ).run(demoBooking.lastInsertRowid);
 
--- ------------------------------------------------------------
--- Policy center (Trip.com-inspired demo policy content)
--- ------------------------------------------------------------
+  const policyStmt = db.prepare('INSERT INTO policies (slug, title, summary, content, updated_at) VALUES (?, ?, ?, ?, ?)');
+  for (const p of POLICIES) policyStmt.run(p.slug, p.title, p.summary, p.content, '2026-12-22T00:00:00.000Z');
 
-CREATE TABLE IF NOT EXISTS policies (
-  id         INTEGER PRIMARY KEY AUTOINCREMENT,
-  slug       TEXT    NOT NULL UNIQUE,
-  title      TEXT    NOT NULL,
-  summary    TEXT    NOT NULL,
-  content    TEXT    NOT NULL,
-  updated_at TEXT    NOT NULL
-);
+  return {
+    users: db.prepare('SELECT COUNT(*) AS n FROM users').get().n,
+    airlines: db.prepare('SELECT COUNT(*) AS n FROM airlines').get().n,
+    airports: db.prepare('SELECT COUNT(*) AS n FROM airports').get().n,
+    flights: db.prepare('SELECT COUNT(*) AS n FROM flights').get().n,
+    trips: db.prepare('SELECT COUNT(*) AS n FROM trips').get().n,
+    activities: db.prepare('SELECT COUNT(*) AS n FROM trip_activities').get().n,
+    expenses: db.prepare('SELECT COUNT(*) AS n FROM expenses').get().n,
+    savedFlights: db.prepare('SELECT COUNT(*) AS n FROM saved_flights').get().n,
+    bookings: db.prepare('SELECT COUNT(*) AS n FROM bookings').get().n,
+    payments: db.prepare('SELECT COUNT(*) AS n FROM payments').get().n,
+    policies: db.prepare('SELECT COUNT(*) AS n FROM policies').get().n,
+    adminId, demoId, demoUserId: demoId,
+  };
+}
+
+const isMain = process.argv[1] && process.argv[1].endsWith('seed.js');
+if (isMain) {
+  const db = openDb();
+  initSchema(db);
+  const counts = seedDatabase(db);
+  console.log('FlyMate database seeded:', counts);
+  console.log(`Admin login: ${config.adminEmail} / ${config.adminPassword}`);
+  console.log(`Traveler login: ${config.demoEmail} / ${config.demoPassword}`);
+  db.close();
+}
