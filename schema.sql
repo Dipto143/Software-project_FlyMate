@@ -167,3 +167,61 @@ BEGIN
   SELECT RAISE(ABORT, 'trip date range conflicts with existing activities or expenses');
 END;
 
+-- ------------------------------------------------------------
+-- OPTIONAL PHASE 3 EXTENSION: demo booking and mock payment
+-- No real payment is processed and no real ticket is issued.
+-- ------------------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS bookings (
+  id             INTEGER PRIMARY KEY AUTOINCREMENT,
+  booking_ref    TEXT    NOT NULL UNIQUE,
+  user_id        INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE ON UPDATE CASCADE,
+  flight_id      INTEGER NOT NULL REFERENCES flights(id) ON DELETE RESTRICT ON UPDATE CASCADE,
+  passenger_name TEXT    NOT NULL CHECK (length(trim(passenger_name)) BETWEEN 1 AND 120),
+  passport_number TEXT   NOT NULL CHECK (length(passport_number) BETWEEN 5 AND 20),
+  passport_expiry TEXT   NOT NULL CHECK (passport_expiry GLOB '????-??-??'),
+  nationality    TEXT    NOT NULL CHECK (length(trim(nationality)) BETWEEN 2 AND 60),
+  seats          INTEGER NOT NULL CHECK (seats BETWEEN 1 AND 4),
+  total_amount   NUMERIC NOT NULL CHECK (total_amount >= 0),
+  currency       TEXT    NOT NULL CHECK (length(currency) = 3),
+  status         TEXT    NOT NULL DEFAULT 'pending_payment'
+                         CHECK (status IN ('pending_payment', 'confirmed', 'cancelled')),
+  refund_amount  NUMERIC,
+  refund_fee     NUMERIC,
+  refund_ref     TEXT,
+  change_count   INTEGER NOT NULL DEFAULT 0,
+  change_fee_total NUMERIC NOT NULL DEFAULT 0,
+  updated_at     TEXT,
+  created_at     TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+
+CREATE TABLE IF NOT EXISTS payments (
+  id              INTEGER PRIMARY KEY AUTOINCREMENT,
+  payment_ref     TEXT    NOT NULL UNIQUE,
+  booking_id      INTEGER NOT NULL REFERENCES bookings(id) ON DELETE CASCADE ON UPDATE CASCADE,
+  amount          NUMERIC NOT NULL CHECK (amount >= 0),
+  currency        TEXT    NOT NULL CHECK (length(currency) = 3),
+  method          TEXT    NOT NULL CHECK (method IN ('card', 'bkash', 'paypal', 'bank_transfer')),
+  status          TEXT    NOT NULL CHECK (status IN ('paid', 'failed', 'refunded')),
+  transaction_ref TEXT    NOT NULL,
+  paid_at         TEXT,
+  created_at      TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_bookings_user ON bookings (user_id);
+CREATE INDEX IF NOT EXISTS idx_bookings_flight ON bookings (flight_id);
+CREATE INDEX IF NOT EXISTS idx_payments_booking ON payments (booking_id);
+
+
+-- ------------------------------------------------------------
+-- Policy center (Trip.com-inspired demo policy content)
+-- ------------------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS policies (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  slug       TEXT    NOT NULL UNIQUE,
+  title      TEXT    NOT NULL,
+  summary    TEXT    NOT NULL,
+  content    TEXT    NOT NULL,
+  updated_at TEXT    NOT NULL
+);
